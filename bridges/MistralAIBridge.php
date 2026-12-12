@@ -20,7 +20,7 @@ class MistralAIBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI . 'news/');
         $limit = $this->getInput('limit');
@@ -33,7 +33,7 @@ class MistralAIBridge extends BridgeAbstract
         }
     }
 
-    private function parsePage($url)
+    private function parsePage($url): void
     {
         $html = getSimpleHTMLDOMCached($url, 7 * 24 * 60 * 60);
         $title = $html->find('h1.hero-title', 0)->plaintext;

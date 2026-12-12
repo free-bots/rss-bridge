@@ -57,14 +57,13 @@ class KemonoBridge extends BridgeAbstract
     private function getJson(string $endpoint)
     {
         $api = $this->baseURI() . 'api/v1/' . $this->getInput('service');
-        $url = $api . $this->getInput('service') . '/user/' . $this->getInput('user');
         $header = [ 'Accept: text/css' ]; // Required by API
 
         $api_response = getContents("$api$endpoint", $header);
         return Json::decode($api_response);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $user = '/user/' . $this->getInput('user');
         $profile = $this->getJson("$user/profile");
@@ -115,8 +114,6 @@ class KemonoBridge extends BridgeAbstract
     {
         $service = $this->getInput('service');
         $user = $this->getInput('user');
-
-        $uri = $this->baseURI() . $service . '/user/' . $user;
-        return $uri;
+        return $this->baseURI() . $service . '/user/' . $user;
     }
 }

@@ -101,7 +101,7 @@ class ThePirateBayBridge extends BridgeAbstract
         '699' => 'Other',
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $keywords = explode(';', $this->getInput('q'));
 
@@ -110,7 +110,7 @@ class ThePirateBayBridge extends BridgeAbstract
         }
     }
 
-    private function processKeyword($keyword)
+    private function processKeyword($keyword): void
     {
         $keyword = trim($keyword);
         switch ($this->getInput('crit')) {
@@ -155,7 +155,7 @@ class ThePirateBayBridge extends BridgeAbstract
         }
     }
 
-    private function processTorrent($torrent)
+    private function processTorrent($torrent): void
     {
         // Extracted these trackers from the magnet links on thepiratebay.org
         $trackers = [
@@ -227,17 +227,17 @@ HTML;
         if ($size < 1024) {
             return $size . ' B';
         }
-        if ($size < pow(1024, 2)) {
+        if ($size < 1024 ** 2) {
             return round($size / 1024, 2) . ' KB';
         }
-        if ($size < pow(1024, 3)) {
-            return round($size / pow(1024, 2), 2) . ' MB';
+        if ($size < 1024 ** 3) {
+            return round($size / 1024 ** 2, 2) . ' MB';
         }
-        if ($size < pow(1024, 4)) {
-            return round($size / pow(1024, 3), 2) . ' GB';
+        if ($size < 1024 ** 4) {
+            return round($size / 1024 ** 3, 2) . ' GB';
         }
 
-        return round($size / pow(1024, 4), 2) . ' TB';
+        return round($size / 1024 ** 4, 2) . ' TB';
     }
 
     private function renderUploadDate($added)

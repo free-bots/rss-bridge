@@ -157,9 +157,7 @@ class MangaDexBridge extends BridgeAbstract
         }
 
         // Remove null keys
-        $params = array_filter($params, function ($v) {
-            return !empty($v);
-        });
+        $params = array_filter($params, fn($v): bool => !empty($v));
 
         $uri .= '?' . http_build_query($params);
 
@@ -194,7 +192,7 @@ class MangaDexBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $api_uri = $this->getAPI();
         $header = array_merge(self::HEADERS, [
@@ -209,8 +207,6 @@ class MangaDexBridge extends BridgeAbstract
 
         switch ($this->queriedContext) {
             case 'Title Chapters':
-                $this->getChapters($content);
-                break;
             case 'Search Chapters':
                 $this->getChapters($content);
                 break;
@@ -219,7 +215,7 @@ class MangaDexBridge extends BridgeAbstract
         }
     }
 
-    protected function getChapters($content)
+    protected function getChapters($content): void
     {
         foreach ($content as $chapter) {
             $item = [];

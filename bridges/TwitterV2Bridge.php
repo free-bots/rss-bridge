@@ -153,7 +153,7 @@ EOD
         return 'Twitter ' . $specific . $this->getInput($param);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // $data will contain an array of all found tweets
         $data = null;
@@ -583,8 +583,7 @@ EXTERNAL;
     {
         $uri = self::API_URI . $api . '?' . http_build_query($params);
         $result = getContents($uri, $authHeaders);
-        $data = json_decode($result);
-        return $data;
+        return json_decode($result);
     }
 
     /**
@@ -621,16 +620,13 @@ EXTERNAL;
         }
         // Fix back-to-back URLs by adding a <br>
         $reg_ex = '/\/a>\s*<a/';
-        $tweetText = preg_replace($reg_ex, '/a><br><a', $tweetText);
 
-        return $tweetText;
+        return preg_replace($reg_ex, '/a><br><a', $tweetText);
     }
 
     /**
      * Find User object for Retweeted/Quoted tweet
      * @param $tweetObject object current Tweet JSON
-     * @param $retweetedUsers
-     * @param $includesUsers
      * @return object found User
      */
     private function getTweetUser($tweetObject, $retweetedUsers, $includesUsers)
@@ -659,8 +655,6 @@ EXTERNAL;
     /**
      * Generates HTML for embedded media
      * @param $tweetObject object current Tweet JSON
-     * @param $includesMedia
-     * @param $retweetedMedia
      * @return string modified tweet text
      */
     private function createTweetMediaHTML($tweetObject, $includesMedia, $retweetedMedia)

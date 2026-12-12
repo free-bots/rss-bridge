@@ -25,7 +25,7 @@ class GettrBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $user = $this->getInput('user');
         $api = sprintf(
@@ -118,27 +118,17 @@ HTML;
             // This is typically a m3u8 which I don't know how to present in a browser
             $streamingUrl = $post->vid;
         }
-        $this->processMetadata($post);
+        $this->processMetadata();
 
         return $content;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://gettr.com/favicon.ico';
     }
 
-    /**
-     * @param stdClass $post
-     */
-    private function processMetadata(stdClass $post): void
+    private function processMetadata(): void
     {
-        // Unused metadata, maybe used later
-        $textLanguage = $post->txt_lang ?? 'en';
-        $replies = $post->cm ?? 0;
-        $likes = $post->lkbpst ?? 0;
-        $reposts = $post->shbpst ?? 0;
-        // I think a visibility of "p" means that it's public
-        $visibility = $post->vis ?? 'p';
     }
 }

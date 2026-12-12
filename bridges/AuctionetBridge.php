@@ -227,7 +227,7 @@ class AuctionetBridge extends BridgeAbstract
 
     private $title;
 
-    public function collectData()
+    public function collectData(): void
     {
         // Each page contains 48 auctions
         // So we fetch 10 pages so we decrease the likelihood
@@ -295,13 +295,11 @@ class AuctionetBridge extends BridgeAbstract
     private function getDocumentTitle($data)
     {
         $title_elem = '<title>';
-        $title_elem_length = strlen($title_elem);
         $title_start = strpos($data, $title_elem);
         $title_end = strpos($data, '</title>', $title_start);
         $title_length = $title_end - $title_start + strlen($title_elem);
-        $title = substr($data, $title_start + strlen($title_elem), $title_length);
 
-        return $title;
+        return substr($data, $title_start + strlen($title_elem), $title_length);
     }
 
     /**
@@ -309,7 +307,7 @@ class AuctionetBridge extends BridgeAbstract
      * as a HTML entities encoded JSON structure
      * which is used to hydrate the React component for the list of auctions
      */
-    private function parsePageData($data)
+    private function parsePageData($data): array
     {
         $key = 'data-react-props="';
         $keyLength = strlen($key);

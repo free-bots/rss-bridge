@@ -8,7 +8,7 @@ class TwitterEngineeringBridge extends FeedExpander
     const DESCRIPTION = 'Returns the newest articles.';
     const CACHE_TIMEOUT = 21600; // 6h
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://blog.twitter.com/engineering/en_us/blog.rss';
         $this->collectExpandableDatas($url);
@@ -43,7 +43,7 @@ class TwitterEngineeringBridge extends FeedExpander
         return $item;
     }
 
-    private static function getCategoriesFromTags($article_html)
+    private static function getCategoriesFromTags($article_html): array
     {
         $tags_list_items = [$article_html->find('.post__tags > ul > li')];
         $categories = [];
@@ -57,7 +57,7 @@ class TwitterEngineeringBridge extends FeedExpander
         return $categories;
     }
 
-    public function getName()
+    public function getName(): string
     {
         // Else the original feed returns "English (US)" as the title
         return 'Twitter Engineering Blog';

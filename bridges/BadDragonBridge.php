@@ -124,7 +124,7 @@ class BadDragonBridge extends BridgeAbstract
      *     [flop] => on
      * )
      * */
-    private function setParam($inArr, &$outArr, $param, $strFrom, $strTo = null)
+    private function setParam($inArr, &$outArr, $param, $strFrom, $strTo = null): void
     {
         if (isset($inArr[$param]) && in_array($strFrom, $inArr[$param])) {
             $outArr[($strTo ?: $strFrom)] = 'on';
@@ -225,7 +225,7 @@ class BadDragonBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Sales':

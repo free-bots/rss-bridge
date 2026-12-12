@@ -177,7 +177,7 @@ class AnfrBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $urlParts = [
             'id' => 'observatoire_2g_3g_4g',
@@ -244,7 +244,7 @@ class AnfrBridge extends BridgeAbstract
             );
         }
 
-        usort($frequenciesByStation, static fn ($a, $b) => $b['lastUpdate'] <=> $a['lastUpdate']);
+        usort($frequenciesByStation, static fn ($a, $b): int => $b['lastUpdate'] <=> $a['lastUpdate']);
 
         foreach ($frequenciesByStation as $station) {
             $title = sprintf(
@@ -255,9 +255,11 @@ class AnfrBridge extends BridgeAbstract
                 $station['address']['postCode']
             );
 
-            $array_reduce = array_reduce($station['frequencies'], static function ($carry, $frequency) {
-                return sprintf('%s<li>%s : %s</li>', $carry, $frequency['frequency'], $frequency['status']);
-            }, '');
+            $array_reduce = array_reduce(
+                $station['frequencies'],
+                static fn($carry, $frequency): string => sprintf('%s<li>%s : %s</li>', $carry, $frequency['frequency'], $frequency['status']),
+                ''
+            );
 
             $content = sprintf(
                 '<h1>Adresse complète</h1><p>%s<br>%s<br>%s</p><h1>Fréquences</h1><p><ul>%s</ul></p>',

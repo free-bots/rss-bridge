@@ -21,7 +21,7 @@ class UrlebirdBridge extends BridgeAbstract
 
     private $title;
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->getInput('query')[0]) {
             case '@':
@@ -81,8 +81,7 @@ class UrlebirdBridge extends BridgeAbstract
         $pathSegments = explode('/', $path);
         $encodedPathSegments = array_map('urlencode', $pathSegments);
         $encodedPath = implode('/', $encodedPathSegments);
-        $result = str_replace($path, $encodedPath, $url);
-        return $result;
+        return str_replace($path, $encodedPath, $url);
     }
 
     public function getName()
@@ -90,7 +89,7 @@ class UrlebirdBridge extends BridgeAbstract
         return $this->title ?: parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://urlebird.com/favicon.ico';
     }

@@ -132,7 +132,7 @@ class BlueskyBridge extends BridgeAbstract
         return $text;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $user_id = $this->getInput('user_id');
         $handle_match = preg_match('/(?:[a-zA-Z]*\.)+([a-zA-Z](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)/', $user_id, $handle_res); //gets the TLD in $handle_match[1]
@@ -494,7 +494,7 @@ class BlueskyBridge extends BridgeAbstract
         }
     }
 
-    private function getPostVideoDescription(array $video, $authorDID)
+    private function getPostVideoDescription(array $video, $authorDID): string
     {
         //https://video.bsky.app/watch/$did/$cid/thumbnail.jpg
         $videoCID = $video['ref']['$link'];
@@ -504,7 +504,7 @@ class BlueskyBridge extends BridgeAbstract
         return "<figure><video loop $thumbnail preload=\"none\" controls src=\"$videoURL\" type=\"$videoMime\"/></figure>";
     }
 
-    private function getPostImageDescription(array $image)
+    private function getPostImageDescription(array $image): string
     {
         $thumbnailUrl = $image['thumb'] ?? $image['thumbnail'];
         $fullsizeUrl = $image['fullsize'];
@@ -630,9 +630,7 @@ class BlueskyBridge extends BridgeAbstract
         $uri = 'https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=' . urlencode($did) . '&filter=' . urlencode($filter) . '&limit=30';
 
         $this->logger->debug($uri);
-
-        $response = json_decode(getContents($uri), true);
-        return $response;
+        return json_decode(getContents($uri), true);
     }
 
     //Embed for generated feeds and lists

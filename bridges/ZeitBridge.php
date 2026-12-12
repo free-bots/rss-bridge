@@ -51,7 +51,7 @@ class ZeitBridge extends FeedExpander
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('category');
         $limit = $this->getInput('limit') ?: 5;
@@ -75,9 +75,8 @@ class ZeitBridge extends FeedExpander
         }
 
         $article = defaultLinkTo($article, $item['uri']);
-        $item = $this->parseArticle($item, $article);
 
-        return $item;
+        return $this->parseArticle($item, $article);
     }
 
     private function parseArticle($item, $article)
@@ -113,9 +112,7 @@ class ZeitBridge extends FeedExpander
         // authors
         $authors = $article->find('*[itemtype*="schema.org/Person"]') ?? $article->find('.metadata__source');
         if ($authors) {
-            $item['author'] = implode(', ', array_map(function ($e) {
-                return trim($e->plaintext);
-            }, $authors));
+            $item['author'] = implode(', ', array_map(fn($e): string => trim($e->plaintext), $authors));
         }
 
         $item['content'] = '';

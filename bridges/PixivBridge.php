@@ -82,7 +82,7 @@ class PixivBridge extends BridgeAbstract
     ];
 
     // Hold the username for getName()
-    private $username = null;
+    private $username;
 
     public function getName()
     {
@@ -119,7 +119,7 @@ class PixivBridge extends BridgeAbstract
         return $uri;
     }
 
-    private function getSearchURI($mode)
+    private function getSearchURI()
     {
         switch ($this->queriedContext) {
             case 'Tag':
@@ -179,10 +179,10 @@ class PixivBridge extends BridgeAbstract
 
     private function collectWorksArray()
     {
-        $content = $this->getData($this->getSearchURI($this->getInput('mode')), true, true);
+        $content = $this->getData($this->getSearchURI(), true, true);
         if ($this->getInput('mode') == 'all') {
             $total = [];
-            foreach (self::JSON_KEY_MAP[$this->queriedContext] as $mode => $json_key) {
+            foreach (self::JSON_KEY_MAP[$this->queriedContext] as $json_key) {
                 $current = $this->getDataFromJSON($content, $json_key);
                 $total = array_merge($total, $current);
             }
@@ -194,25 +194,21 @@ class PixivBridge extends BridgeAbstract
         return $content;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->checkOptions();
         $proxy_url = $this->getOption('proxy_url');
         $proxy_url = $proxy_url ? rtrim($proxy_url, '/') : null;
 
         $content = $this->collectWorksArray();
-        $content = array_filter($content, function ($v, $k) {
-            return !array_key_exists('isAdContainer', $v);
-        }, ARRAY_FILTER_USE_BOTH);
+        $content = array_filter($content, fn($v, $k): bool => !array_key_exists('isAdContainer', $v), ARRAY_FILTER_USE_BOTH);
 
         // Sort by updateDate to get newest works
-        usort($content, function ($a, $b) {
-            return $b['updateDate'] <=> $a['updateDate'];
-        });
+        usort($content, fn($a, $b): int => $b['updateDate'] <=> $a['updateDate']);
 
         //exclude AI generated works if unchecked.
         if ($this->getInput('ai') !== true) {
-            $content = array_filter($content, function ($v) {
+            $content = array_filter($content, function ($v): bool {
                 $isAI = $v['aiType'] === 2;
                 return !$isAI;
             });
@@ -220,7 +216,7 @@ class PixivBridge extends BridgeAbstract
 
         //exclude R-18 works if unchecked.
         if ($this->getInput('mature') !== true) {
-            $content = array_filter($content, function ($v) {
+            $content = array_filter($content, function ($v): bool {
                 $isMature = $v['xRestrict'] > 0;
                 return !$isMature;
             });
@@ -272,7 +268,7 @@ class PixivBridge extends BridgeAbstract
         }
     }
 
-    private function checkOptions()
+    private function checkOptions(): void
     {
         $proxy = $this->getOption('proxy_url');
         if ($proxy) {
@@ -295,7 +291,7 @@ class PixivBridge extends BridgeAbstract
         }
     }
 
-    private function checkCookie(array $headers)
+    private function checkCookie(array $headers): void
     {
         if (array_key_exists('set-cookie', $headers)) {
             foreach ($headers['set-cookie'] as $value) {

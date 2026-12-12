@@ -20,7 +20,7 @@ class GBAtempBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
@@ -32,7 +32,7 @@ class GBAtempBridge extends BridgeAbstract
                     $time = $this->findItemDate($newsItem);
                     $author = $newsItem->find('a.username', 0)->plaintext;
                     $title = $this->decodeHtmlEntities($newsItem->find('h2.news_title', 0)->plaintext);
-                    $content = $this->fetchPostContent($url, self::URI);
+                    $content = $this->fetchPostContent($url);
                     $this->items[] = $this->buildItem($url, $title, $author, $time, $img, $content);
                     unset($newsItem); // Some items are heavy, freeing the item proactively helps saving memory
                 }
@@ -47,7 +47,7 @@ class GBAtempBridge extends BridgeAbstract
                     $time = $this->findItemDate($content);
                     $intro = '<p><b>' . ($content->find('div#review_introduction', 0)->plaintext) . '</b></p>';
                     $review = $content->find('div#review_main', 0)->innertext;
-                    $content = $this->cleanupPostContent($intro . $review, self::URI);
+                    $content = $this->cleanupPostContent($intro . $review);
                     $this->items[] = $this->buildItem($url, $title, $author, $time, $img, $content);
                     unset($reviewItem); // Free up memory
                 }
@@ -58,7 +58,7 @@ class GBAtempBridge extends BridgeAbstract
                     $title = $this->decodeHtmlEntities($tutorialItem->find('a', 1)->plaintext);
                     $time = $this->findItemDate($tutorialItem);
                     $author = $tutorialItem->find('a.username', 0)->plaintext;
-                    $content = $this->fetchPostContent($url, self::URI);
+                    $content = $this->fetchPostContent($url);
                     $this->items[] = $this->buildItem($url, $title, $author, $time, null, $content);
                     unset($tutorialItem); // Free up memory
                 }
@@ -69,7 +69,7 @@ class GBAtempBridge extends BridgeAbstract
                     $title = $this->decodeHtmlEntities($postItem->find('a', 1)->plaintext);
                     $time = $this->findItemDate($postItem);
                     $author = $postItem->find('a.username', 0)->plaintext;
-                    $content = $this->fetchPostContent($url, self::URI);
+                    $content = $this->fetchPostContent($url);
                     $this->items[] = $this->buildItem($url, $title, $author, $time, null, $content);
                     unset($postItem); // Free up memory
                 }
@@ -77,7 +77,7 @@ class GBAtempBridge extends BridgeAbstract
         }
     }
 
-    private function fetchPostContent($uri, $site_url)
+    private function fetchPostContent($uri)
     {
         $html = getSimpleHTMLDOMCached($uri);
         if (!$html) {
@@ -87,10 +87,10 @@ class GBAtempBridge extends BridgeAbstract
         if (!$var) {
             $var = $html->find('div.message-userContent article.message-body', 0);
         }
-        return $this->cleanupPostContent($var->innertext, $site_url);
+        return $this->cleanupPostContent($var->innertext);
     }
 
-    private function buildItem($uri, $title, $author, $timestamp, $thumbnail, $content)
+    private function buildItem($uri, $title, $author, $timestamp, $thumbnail, $content): array
     {
         $item = [];
         $item['uri'] = $uri;
@@ -111,7 +111,7 @@ class GBAtempBridge extends BridgeAbstract
         return trim(mb_decode_numericentity($text, $convmap, 'UTF-8'));
     }
 
-    private function cleanupPostContent($content, $site_url)
+    private function cleanupPostContent($content)
     {
         $content = defaultLinkTo($content, self::URI);
         $content = stripWithDelimiters($content, '<script', '</script>');

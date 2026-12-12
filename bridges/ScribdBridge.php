@@ -21,13 +21,13 @@ class ScribdBridge extends BridgeAbstract
     private $profileUrlRegex = '/scribd\.com\/(user\/[0-9]+\/[\w-]+)\/?/';
     private $feedName = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
         $this->feedName = $html->find('div.header', 0)->plaintext;
 
-        foreach ($html->find('ul.document_cells > li') as $index => $li) {
+        foreach ($html->find('ul.document_cells > li') as $li) {
             $item = [];
 
             $item['title'] = $li->find('div.under_title', 0)->plaintext;

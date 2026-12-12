@@ -33,12 +33,15 @@ class MagellantvBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.magellantv.com/favicon-32x32.png';
     }
 
-    private function retrieveTags($article)
+    /**
+     * @return mixed[]
+     */
+    private function retrieveTags($article): array
     {
         // Retrieve all tags from an article and store in array
         $article_tags_list = $article->find('div.articleCategory_article-category-tag__uEAXz > a');
@@ -50,7 +53,7 @@ class MagellantvBridge extends BridgeAbstract
         return $tags;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // Determine URL based on topic
         $topic = $this->getInput('topic');

@@ -17,7 +17,7 @@ class PatreonBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = $this->getCreatorPage();
         $regex = '#/api/campaigns/([0-9]+)#';
@@ -132,9 +132,9 @@ class PatreonBridge extends BridgeAbstract
                         }
                     }
                     $thumbnail = $post->attributes->thumbnail->large ?? null;
-                    $thumbnail = $thumbnail ?? $post->attributes->thumbnail->url ?? null;
-                    $thumbnail = $thumbnail ?? $post->attributes->image->thumb_url ?? null;
-                    $thumbnail = $thumbnail ?? $post->attributes->image->url ?? null;
+                    $thumbnail ??= $post->attributes->thumbnail->url ?? null;
+                    $thumbnail ??= $post->attributes->image->thumb_url ?? null;
+                    $thumbnail ??= $post->attributes->image->url ?? null;
                     $audio_filename = $audio->file_name ?? $item['title'];
                     $download_url = $audio->download_url ?? $item['uri'];
                     $item['content'] .= "<p><a href\"{$download_url}\"><img src=\"{$thumbnail}\"><br/>🎧 {$audio_filename}</a><br/>";
@@ -146,24 +146,17 @@ class PatreonBridge extends BridgeAbstract
                     break;
 
                 case 'video_embed':
-                    $thumbnail = $post->attributes->thumbnail->large ?? null;
-                    $thumbnail = $thumbnail ?? $post->attributes->thumbnail->url ?? null;
-                    $thumbnail = $thumbnail ?? $post->attributes->image->thumb_url ?? null;
-                    $thumbnail = $thumbnail ?? $post->attributes->image->url ?? null;
-                    $item['content'] .= "<p><a href=\"{$item['uri']}\">🎬 {$item['title']}<br><img src=\"{$thumbnail}\"></a></p>";
-                    break;
-
                 case 'video_external_file':
                     $thumbnail = $post->attributes->thumbnail->large ?? null;
-                    $thumbnail = $thumbnail ?? $post->attributes->thumbnail->url ?? null;
-                    $thumbnail = $thumbnail ?? $post->attributes->image->thumb_url ?? null;
-                    $thumbnail = $thumbnail ?? $post->attributes->image->url ?? null;
+                    $thumbnail ??= $post->attributes->thumbnail->url ?? null;
+                    $thumbnail ??= $post->attributes->image->thumb_url ?? null;
+                    $thumbnail ??= $post->attributes->image->url ?? null;
                     $item['content'] .= "<p><a href=\"{$item['uri']}\">🎬 {$item['title']}<br><img src=\"{$thumbnail}\"></a></p>";
                     break;
 
                 case 'image_file':
                     $item['content'] .= '<p>';
-                    foreach ($post->relationships->images->data as $key => $image) {
+                    foreach ($post->relationships->images->data as $image) {
                         $image = $this->findInclude($posts, 'media', $image->id)->attributes;
                         $image_fullres = $image->download_url ?? $image->image_urls->url ?? $image->image_urls->original ?? null;
                         $filename = $image->file_name ?? '';
@@ -213,7 +206,7 @@ class PatreonBridge extends BridgeAbstract
             if (isset($post->relationships->poll->data)) {
                 $poll = $this->findInclude($posts, 'poll', $post->relationships->poll->data->id);
                 $item['content'] .= "<p><table><tr><th><b>Poll: {$poll->attributes->question_text}</b></th></tr>";
-                foreach ($poll->relationships->choices->data as $key => $poll_option) {
+                foreach ($poll->relationships->choices->data as $poll_option) {
                     $poll_option = $this->findInclude($posts, 'poll_choice', $poll_option->id);
                     $poll_option_text = $poll_option->attributes->text_content ?? null;
                     if (isset($poll_option_text)) {
@@ -291,9 +284,7 @@ class PatreonBridge extends BridgeAbstract
             ])
         ];
 
-        $data = json_decode(getContents($url, $header, $opts));
-
-        return $data;
+        return json_decode(getContents($url, $header, $opts));
     }
 
     public function getName()

@@ -9,7 +9,7 @@ class LaTeX3ProjectNewslettersBridge extends BridgeAbstract
 		LaTeX3/expl3 development. They appear in irregular intervals and are not necessarily tied to individual
 		releases of the software (as the LaTeX3 kernel code is updated rather often).';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(static::URI . '/news/latex3-news/');
         $newsContainer = $html->find('article tbody', 0);
@@ -19,7 +19,7 @@ class LaTeX3ProjectNewslettersBridge extends BridgeAbstract
         }
     }
 
-    private function collectArticle($element)
+    private function collectArticle($element): array
     {
         $item = [];
         $item['uri'] = static::URI . $element->find('td', 1)->find('a', 0)->href;

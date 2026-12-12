@@ -34,12 +34,12 @@ class SongkickBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://assets.sk-static.com/images/nw/furniture/songkick-logo.svg';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf(self::CALENDAR_URI, $this->getInput('artistid'));
 

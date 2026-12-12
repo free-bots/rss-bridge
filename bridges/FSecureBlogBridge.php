@@ -33,7 +33,7 @@ class FSecureBlogBridge extends BridgeAbstract
         return self::URI . "/$lang";
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->items = [];
         $this->seen = [];
@@ -61,7 +61,7 @@ class FSecureBlogBridge extends BridgeAbstract
         }
     }
 
-    private function collectCategory($category)
+    private function collectCategory($category): void
     {
         $url = $this->getURI() . "/category/$category/";
         while ($url) {
@@ -79,8 +79,6 @@ class FSecureBlogBridge extends BridgeAbstract
         $html = getSimpleHTMLDOMCached($url, 60 * 60);
         $items = $html->find('section.b-blog .l-blog__content__listing div.c-listing-item');
 
-        $catName = trim($html->find('section.b-blog .c-blog-header__title', 0)->plaintext);
-
         foreach ($items as $item) {
             $url = $item->getAttribute('data-url');
             if (!$this->collectArticle($url)) {
@@ -96,7 +94,7 @@ class FSecureBlogBridge extends BridgeAbstract
 
     // Returns a boolean whether to continue collecting articles
     // i.e. date is after oldest cutoff
-    private function collectArticle($url)
+    private function collectArticle($url): bool
     {
         if (array_key_exists($url, $this->seen)) {
             return true;
@@ -114,9 +112,7 @@ class FSecureBlogBridge extends BridgeAbstract
         $img = $html->find('meta[property=og:image]', 0);
         $rssItem['enclosures'] = $img ? [$img->content] : [];
         $rssItem['author'] = trim($html->find('.c-blog-author__text a', 0)->plaintext);
-        $rssItem['categories'] = array_map(function ($link) {
-            return trim($link->plaintext);
-        }, $html->find('.b-single-header__categories .c-category-list a'));
+        $rssItem['categories'] = array_map(fn($link): string => trim($link->plaintext), $html->find('.b-single-header__categories .c-category-list a'));
         $rssItem['content'] = trim($html->find('article', 0)->innertext);
 
         $this->items[] = $rssItem;

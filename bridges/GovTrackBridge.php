@@ -24,7 +24,7 @@ class GovTrackBridge extends FeedExpander
         'limit' => self::LIMIT
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit') ?? 15;
         if ($this->getInput('feed') == 'posts') {
@@ -48,7 +48,7 @@ class GovTrackBridge extends FeedExpander
         return $item;
     }
 
-    private function collectEvent($uri, $limit)
+    private function collectEvent($uri, $limit): void
     {
         $html = getSimpleHTMLDOMCached($uri);
         preg_match('/"csrfmiddlewaretoken" value="(.*)"/', $html, $preg);

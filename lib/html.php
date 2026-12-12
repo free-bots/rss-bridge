@@ -8,7 +8,7 @@ function render(string $template, array $context = []): string
     if ($template === 'base.html.php') {
         throw new \Exception('Do not render base.html.php into itself');
     }
-    $context['messages'] = $context['messages'] ?? [];
+    $context['messages'] ??= [];
     if (Configuration::getConfig('system', 'message')) {
         $context['messages'][] = [
             'body' => Configuration::getConfig('system', 'message'),
@@ -188,9 +188,8 @@ function break_annoying_html_tags(string $html): string
 {
     $html = str_replace('<script', '<&zwnj;script', $html); // Disable scripts, but leave them visible.
     $html = str_replace('<iframe', '<&zwnj;iframe', $html);
-    $html = str_replace('<link', '<&zwnj;link', $html);
     // We leave alone object and embed so that videos can play in RSS readers.
-    return $html;
+    return str_replace('<link', '<&zwnj;link', $html);
 }
 
 /**
@@ -260,13 +259,9 @@ function defaultLinkTo($dom, $url)
 
     // Work around bug in simple_html_dom->getElementsByTagName
     if ($dom instanceof simple_html_dom) {
-        $findByTag = function ($name) use ($dom) {
-            return $dom->getElementsByTagName($name, null);
-        };
+        $findByTag = fn($name) => $dom->getElementsByTagName($name, null);
     } else {
-        $findByTag = function ($name) use ($dom) {
-            return $dom->getElementsByTagName($name);
-        };
+        $findByTag = fn($name) => $dom->getElementsByTagName($name);
     }
 
     foreach ($findByTag('img') as $image) {
@@ -436,8 +431,7 @@ function extractFromDelimiters($string, $start, $end)
 {
     if (strpos($string, $start) !== false) {
         $section_retrieved = substr($string, strpos($string, $start) + strlen($start));
-        $section_retrieved = substr($section_retrieved, 0, strpos($section_retrieved, $end));
-        return $section_retrieved;
+        return substr($section_retrieved, 0, strpos($section_retrieved, $end));
     }
     return false;
 }

@@ -20,7 +20,7 @@ class WordPressBridge extends FeedExpander
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit') ?? 10;
         if ($this->getInput('url') && substr($this->getInput('url'), 0, strlen('http')) !== 'http') {
@@ -114,8 +114,7 @@ class WordPressBridge extends FeedExpander
     {
         $content = stripWithDelimiters($content, '<script', '</script>');
         $content = preg_replace('/<div class="wpa".*/', '', $content);
-        $content = preg_replace('/<form.*\/form>/', '', $content);
-        return $content;
+        return preg_replace('/<form.*\/form>/', '', $content);
     }
 
     public function getURI()

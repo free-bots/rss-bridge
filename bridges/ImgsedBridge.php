@@ -43,7 +43,7 @@ class ImgsedBridge extends BridgeAbstract
         'https://www.imgsed.com/instagram/' => ['context' => 'Username', 'u' => 'instagram', 'post' => 'on', 'story' => 'on', 'tagged' => 'on'],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $username = $this->getInput('u');
         try {
@@ -63,7 +63,7 @@ class ImgsedBridge extends BridgeAbstract
         }
     }
 
-    private function collectPosts()
+    private function collectPosts(): void
     {
         $username = $this->getInput('u');
         $html = getSimpleHTMLDOMCached(self::URI . $username . '/');
@@ -113,7 +113,7 @@ HTML,
         }
     }
 
-    private function collectStories()
+    private function collectStories(): void
     {
         try {
             $username = $this->getInput('u');
@@ -148,7 +148,7 @@ HTML,
         }
     }
 
-    private function collectTaggeds()
+    private function collectTaggeds(): void
     {
         $username = $this->getInput('u');
         try {

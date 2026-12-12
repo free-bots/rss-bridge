@@ -71,7 +71,7 @@ class DockerHubBridge extends BridgeAbstract
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $json = getContents($this->getApiUrl());
 
@@ -187,7 +187,7 @@ EOD;
         return $url . '/tags/?&name=' . $name;
     }
 
-    private function getImagesTable($result)
+    private function getImagesTable($result): string
     {
         $data = '';
 

@@ -84,7 +84,7 @@ class CastorusBridge extends BridgeAbstract
         return $price->innertext;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $zip_filter = trim($this->getInput('zip'));
         $city_filter = trim($this->getInput('city'));
@@ -116,15 +116,13 @@ class CastorusBridge extends BridgeAbstract
             . '</p>';
 
             if (
-                isset($zip_filter)
-                && !(substr($item['title'], 0, strlen($zip_filter)) === $zip_filter)
+                !(substr($item['title'], 0, strlen($zip_filter)) === $zip_filter)
             ) {
                 continue; // Skip this item
             }
 
             if (
-                isset($city_filter)
-                && !(substr($item['title'], strpos($item['title'], ' ') + 1, strlen($city_filter)) === $city_filter)
+                !(substr($item['title'], strpos($item['title'], ' ') + 1, strlen($city_filter)) === $city_filter)
             ) {
                 continue; // Skip this item
             }

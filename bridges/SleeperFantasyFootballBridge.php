@@ -10,10 +10,10 @@ class SleeperFantasyFootballBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached(self::URI, self::CACHE_TIMEOUT);
-        foreach ($html->find('div.content > div.latest-topics > a') as $index => $a) {
+        foreach ($html->find('div.content > div.latest-topics > a') as $a) {
             $content = $a->find('div.title > p', 0)->innertext;
             $meta = $this->processString($a->find('div.desc > div.username', 0)->innertext);
             $item['title'] = $content;
@@ -29,7 +29,7 @@ class SleeperFantasyFootballBridge extends BridgeAbstract
         }
     }
 
-    protected function processString($inputString)
+    protected function processString($inputString): array
     {
         $decodedString = str_replace(['&nbsp;', '&#8226;'], [' ', '|'], $inputString);
         $splitArray = explode(' | ', $decodedString);

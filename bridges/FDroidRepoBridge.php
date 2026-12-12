@@ -43,7 +43,7 @@ class FDroidRepoBridge extends BridgeAbstract
     // Stores repo information
     private $repo;
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->repo = $this->fetchData();
         switch ($this->queriedContext) {
@@ -62,16 +62,13 @@ class FDroidRepoBridge extends BridgeAbstract
     {
         $url = $this->getURI();
         $json = getContents($url . '/index-v1.json');
-        $data = Json::decode($json);
-        return $data;
+        return Json::decode($json);
     }
 
-    private function getAllUpdates()
+    private function getAllUpdates(): void
     {
         $apps = $this->repo['apps'];
-        usort($apps, function ($a, $b) {
-            return $b[$this->getInput('sorting')] <=> $a[$this->getInput('sorting')];
-        });
+        usort($apps, fn($a, $b): int => $b[$this->getInput('sorting')] <=> $a[$this->getInput('sorting')]);
         $apps = array_slice($apps, 0, self::ITEM_LIMIT);
         foreach ($apps as $app) {
             $latest = reset($this->repo['packages'][$app['packageName']]);
@@ -127,7 +124,7 @@ EOD;
         }
     }
 
-    private function getPackage($package)
+    private function getPackage($package): void
     {
         if (!isset($this->repo['packages'][$package])) {
             throw new \Exception('Invalid Package Name');

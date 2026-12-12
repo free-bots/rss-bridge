@@ -29,7 +29,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         'Dezember' => 12,
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://nak-sued.de/static/themes/sued/images/logo.png';
     }
@@ -83,7 +83,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         return $item;
     }
 
-    private function collectDataInList($page, $customizeItemCall)
+    private function collectDataInList($page, $customizeItemCall): void
     {
         foreach ($page->find('div.flex-columns.entry') as $parent) {
             # Find title
@@ -109,7 +109,7 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
      * Collect the current broadcasts plus the most recent yearly archive.
      * Crawling every yearly archive page triggers the site's rate limit (HTTP 429).
      */
-    private function collectDataFromCurrentAndLastYear($rootURI, $customizeItemCall)
+    private function collectDataFromCurrentAndLastYear($rootURI, $customizeItemCall): void
     {
         $rootPage = getSimpleHTMLDOM($rootURI);
         $this->collectDataInList($rootPage, $customizeItemCall);
@@ -132,15 +132,13 @@ class NACSouthGermanyMediaLibraryBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         # Collect items
         $this->collectDataFromCurrentAndLastYear(self::BAYERN2_ROOT_URI, [$this, 'collectDataForBayern2']);
         $this->collectDataFromCurrentAndLastYear(self::SWR1_ROOT_URI, [$this, 'collectDataForSWR1']);
 
         # Sort items by decreasing timestamp
-        usort($this->items, function ($a, $b) {
-            return strtotime($b['timestamp']) <=> strtotime($a['timestamp']);
-        });
+        usort($this->items, fn($a, $b): int => strtotime($b['timestamp']) <=> strtotime($a['timestamp']));
     }
 }

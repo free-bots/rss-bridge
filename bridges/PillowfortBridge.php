@@ -49,7 +49,7 @@ class PillowfortBridge extends BridgeAbstract
      * This bridge uses that json file and HTML/CSS similar
      * to the Twitter bridge for formatting.
      */
-    public function collectData()
+    public function collectData(): void
     {
         $jsonSite = getContents($this->getJSONURI());
 
@@ -96,7 +96,7 @@ class PillowfortBridge extends BridgeAbstract
         return $this -> getInput('username');
     }
 
-    protected function genAvatarText($author, $avatar_url, $title)
+    protected function genAvatarText($author, $avatar_url, $title): string
     {
         $noava = $this -> getInput('noava');
 

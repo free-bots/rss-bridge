@@ -52,7 +52,7 @@ class FlaschenpostBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $categories = [];
         if ($this->getInput('water')) {
@@ -248,7 +248,7 @@ class FlaschenpostBridge extends BridgeAbstract
         return $js;
     }
 
-    private function addArticle($article, $product)
+    private function addArticle($article, $product): void
     {
         $regularPrice = $article->trackingDefaultPrice;
         $discountPrice = $article->crossedPrice;
@@ -311,7 +311,7 @@ EOD;
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://image.flaschenpost.de/CI/fp-favicon.png';
     }

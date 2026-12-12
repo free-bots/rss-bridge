@@ -20,7 +20,7 @@ class HumbleBundleBridge extends BridgeAbstract
             ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $rows = $this->readRows($this->getURI());
         $recognized = false;
@@ -178,7 +178,7 @@ class HumbleBundleBridge extends BridgeAbstract
             $seen = [];
             $tiers = $bundle['tiers'] ?? [];
             $order = array_keys($tiers);
-            usort($order, static function ($a, $b) use ($tiers) {
+            usort($order, static function ($a, $b) use ($tiers): int {
                 $priceA = $tiers[$a]['price']['amount'] ?? INF;
                 $priceB = $tiers[$b]['price']['amount'] ?? INF;
                 return ($priceA <=> $priceB) ?: ($a <=> $b);
@@ -222,7 +222,6 @@ class HumbleBundleBridge extends BridgeAbstract
 
     public function getURI()
     {
-        $uri = parent::getURI() . $this->getInput('type');
-        return $uri;
+        return parent::getURI() . $this->getInput('type');
     }
 }

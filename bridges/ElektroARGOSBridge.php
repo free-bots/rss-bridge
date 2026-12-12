@@ -29,7 +29,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * resolves relative links within the content, and then delegates the data
      * extraction to the appropriate method (currently only `collectNews` for the 'Articles' context).
      */
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI(), self::CACHE_TIMEOUT);
 
@@ -101,9 +101,7 @@ class ElektroARGOSBridge extends BridgeAbstract
 
         switch ($this->queriedContext) {
             case 'News and articles':
-                break;
             case 'Events':
-                break;
             case 'Topics and Promos':
                 break;
         }
@@ -134,7 +132,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return array An array of image URLs.
      */
-    private function extractImages($article)
+    private function extractImages($article): array
     {
         // Notice: We can have zero or more images (though it should mostly be 1)
         $elements = $article->find('img');
@@ -154,9 +152,8 @@ class ElektroARGOSBridge extends BridgeAbstract
      * Collects uri, timestamp, title, content and images in the product offers from the HTML and transforms to rss.
      *
      * @param object $html The HTML object.
-     * @return void
      */
-    private function collectNews($html)
+    private function collectNews($html): void
     {
         // Check if page contains articles and split by class
         $articles = $html->find('.com-news-feature-prerex') or
@@ -183,9 +180,8 @@ class ElektroARGOSBridge extends BridgeAbstract
      * Collects uri, timestamp, title, content and images in the promotional letter from the HTML and transforms to rss.
      *
      * @param object $html The HTML object.
-     * @return void
      */
-    private function collectEvents($html)
+    private function collectEvents($html): void
     {
         // Check if page contains articles and split by class
         $articles = $html->find('.com-news-common-prerex') or
@@ -219,9 +215,8 @@ class ElektroARGOSBridge extends BridgeAbstract
      * Collects uri, timestamp, title, content and images in the promotional letter from the HTML and transforms to rss.
      *
      * @param object $html The HTML object.
-     * @return void
      */
-    private function collectTopic($html)
+    private function collectTopic($html): void
     {
         // Check if page contains articles and split by class
         $articles = $html->find('.com-news-common-prerex') or
@@ -651,6 +646,6 @@ class ElektroARGOSBridge extends BridgeAbstract
         // first letter to uppercase
         $title = ucfirst($title);
 
-        return trim((string)$title);
+        return trim($title);
     }
 }

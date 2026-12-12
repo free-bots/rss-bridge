@@ -23,12 +23,12 @@ class DiarioDoAlentejoBridge extends BridgeAbstract
         'novembro',
         'dezembro'];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.diariodoalentejo.pt/images/favicon/apple-touch-icon.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         /* This is slow as molasses (>30s!), keep the cache timeout high to avoid killing the host */
         $html = getSimpleHTMLDOMCached($this->getURI() . '/pt/noticias-listagem.aspx');
@@ -42,12 +42,8 @@ class DiarioDoAlentejoBridge extends BridgeAbstract
             $item['title'] = $item_link->innertext;
 
             $item['timestamp'] = str_ireplace(
-                array_map(function ($name) {
-                    return ' ' . $name . ' ';
-                }, self::PT_MONTH_NAMES),
-                array_map(function ($num) {
-                    return sprintf('-%02d-', $num);
-                }, range(1, count(self::PT_MONTH_NAMES))),
+                array_map(fn($name): string => ' ' . $name . ' ', self::PT_MONTH_NAMES),
+                array_map(fn($num): string => sprintf('-%02d-', $num), range(1, count(self::PT_MONTH_NAMES))),
                 $element->find('span.date', 0)->innertext
             );
 

@@ -44,10 +44,9 @@ class RaiPlaySoundBridge extends BridgeAbstract
     {
         $url = $this->getInput('path');
         $limit = $this->getInput('limit');
-        $html = getContents($url);
         $dom = getSimpleHTMLDOM($url);
         $h1 = $dom->find('h1');
-        if (str_contains($url, '/programmi/') === true) {
+        if (str_contains($url, '/programmi/')) {
             $img = $dom->find('img.banner-image')[0]->getAttribute('src');
             $img = str_replace('/resizegd/252x252', '', $img);
         } elseif ($dom->find('#rps-player-fake img') !== null) {

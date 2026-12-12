@@ -185,13 +185,11 @@ class Vk2Bridge extends BridgeAbstract
 
     protected function getImageURLWithLargestWidth($items)
     {
-        usort($items, function ($a, $b) {
-            return $b['width'] - $a['width'];
-        });
+        usort($items, fn($a, $b) => $b['width'] - $a['width']);
         return $items[0]['url'];
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->cache->get($this->rateLimitCacheKey)) {
             throwRateLimitException();
@@ -247,7 +245,7 @@ class Vk2Bridge extends BridgeAbstract
         $this->generateFeed($r);
     }
 
-    protected function generateFeed($r)
+    protected function generateFeed($r): void
     {
         $ownerId = 0;
 

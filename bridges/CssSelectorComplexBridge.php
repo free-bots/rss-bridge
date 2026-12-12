@@ -154,7 +154,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         return $headers;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('home_page');
         $headers = $this->getHeaders();
@@ -224,9 +224,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
     {
         if (!empty($url_pattern)) {
             $url_pattern = '/' . str_replace('/', '\/', $url_pattern) . '/';
-            $links = array_filter($links, function ($url) use ($url_pattern) {
-                return preg_match($url_pattern, $url) === 1;
-            });
+            $links = array_filter($links, fn($url): bool => preg_match($url_pattern, $url) === 1);
         }
 
         if ($limit > 0 && count($links) > $limit) {
@@ -361,9 +359,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         if (is_null($article_content)) {
             throwClientException('Could not get article content at URL: ' . $entry_url);
         }
-
-        $article_content = defaultLinkTo($article_content, $entry_url);
-        return $article_content;
+        return defaultLinkTo($article_content, $entry_url);
     }
 
     protected function parseTimeStrAsTimestamp($timeStr, $format)

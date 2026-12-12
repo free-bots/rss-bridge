@@ -16,7 +16,7 @@ class LWNprevBridge extends BridgeAbstract
         return self::URI . 'free/bigpage';
     }
 
-    private function jumpToNextTag(&$node)
+    private function jumpToNextTag(&$node): void
     {
         while ($node && $node->nodeType === XML_TEXT_NODE) {
             $nextNode = $node->nextSibling;
@@ -27,7 +27,7 @@ class LWNprevBridge extends BridgeAbstract
         }
     }
 
-    private function jumpToPreviousTag(&$node)
+    private function jumpToPreviousTag(&$node): void
     {
         while ($node && $node->nodeType === XML_TEXT_NODE) {
             $previousNode = $node->previousSibling;
@@ -38,18 +38,18 @@ class LWNprevBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $archives = defaultLinkTo(getSimpleHTMLDOM(self::URI . 'Archives/'), self::URI);
         $links = $archives->find('a[href$="/bigpage"]');
         // Skip the first result, as we assume it returns 403 and is not freely available.
-        foreach (array_slice($links, 1, self::LIMIT) as $i => $link) {
+        foreach (array_slice($links, 1, self::LIMIT) as $link) {
             $content = getContents($link->href);
             $this->collectEdition($content);
         }
     }
 
-    private function collectEdition($content)
+    private function collectEdition($content): void
     {
         // Because the LWN page is written in loose HTML and not XHTML,
         // Simple HTML Dom is not accurate enough for the job
@@ -125,7 +125,7 @@ EOD;
         return $item;
     }
 
-    private function getFeatureContents(&$html)
+    private function getFeatureContents(&$html): array
     {
         $items = [];
         foreach ($html->getElementsByTagName('h3') as $title) {
@@ -198,7 +198,10 @@ EOD;
         return $prefix;
     }
 
-    private function getAnnouncements(&$html)
+    /**
+     * @return mixed[][]
+     */
+    private function getAnnouncements(&$html): array
     {
         $items = [];
         $cats = ['','',''];
@@ -263,7 +266,7 @@ EOD;
         return $items;
     }
 
-    private function getBriefItems(&$html)
+    private function getBriefItems(&$html): array
     {
         $items = [];
         $cats = ['','',''];

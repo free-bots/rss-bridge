@@ -143,7 +143,7 @@ class ReutersBridge extends BridgeAbstract
         'wire'
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $endpoint = $this->getSectionEndpoint();
         $url = $this->getAPIURL($endpoint, 'section');
@@ -151,7 +151,6 @@ class ReutersBridge extends BridgeAbstract
         $data = Json::decode($json);
 
         $stories = [];
-        $section_name = '';
         if ($this->useWireAPI) {
             $reuters_wireitems = $data['wireitems'];
             $section_name = $data['wire_name'];
@@ -175,9 +174,7 @@ class ReutersBridge extends BridgeAbstract
         }
         $this->feedName = $section_name . ' | Reuters';
 
-        usort($stories, function ($story1, $story2) {
-            return $story2['published_time'] <=> $story1['published_time'];
-        });
+        usort($stories, fn($story1, $story2): int => $story2['published_time'] <=> $story1['published_time']);
 
         $stories = array_slice($stories, 0, 20);
 
@@ -248,12 +245,10 @@ class ReutersBridge extends BridgeAbstract
          */
         $reuters_allowed_wireitems = array_filter(
             $data,
-            function ($wireitem) {
-                return in_array(
-                    $wireitem['wireitem_type'],
-                    self::ALLOWED_WIREITEM_TYPES
-                );
-            }
+            fn($wireitem): bool => in_array(
+                $wireitem['wireitem_type'],
+                self::ALLOWED_WIREITEM_TYPES
+            )
         );
 
         /*
@@ -261,20 +256,18 @@ class ReutersBridge extends BridgeAbstract
         */
         $reuters_wireitem_templates = array_reduce(
             $reuters_allowed_wireitems,
-            function (array $carry, array $wireitem) {
+            function (array $carry, array $wireitem): array {
                 $wireitem_templates = $wireitem['templates'];
                 return array_merge(
                     $carry,
                     array_filter(
                         $wireitem_templates,
-                        function (
+                        fn(
                             array $template_data
-                        ) {
-                            return in_array(
-                                $template_data['type'],
-                                self::ALLOWED_TEMPLATE_TYPES
-                            );
-                        }
+                        ): bool => in_array(
+                            $template_data['type'],
+                            self::ALLOWED_TEMPLATE_TYPES
+                        )
                     )
                 );
             },
@@ -314,7 +307,6 @@ class ReutersBridge extends BridgeAbstract
                 $base_query = [
                     'website' => 'reuters',
                 ];
-                $query = [];
 
                 if ($is_article_uid) {
                     $query = [
@@ -329,7 +321,6 @@ class ReutersBridge extends BridgeAbstract
                 $query = array_merge($base_query, $query);
                 $json_query = json_encode($query);
                 return $base_url . 'article-by-id-or-url-v1?query=' . $json_query;
-                break;
             case 'section':
                 if ($this->useWireAPI) {
                     if (strpos($endpoint, 'chan:') !== false) {
@@ -354,12 +345,11 @@ class ReutersBridge extends BridgeAbstract
 
                 $json_query = json_encode($query);
                 return $base_url . 'articles-by-section-alias-or-id-v1?query=' . $json_query;
-                break;
         }
         throwServerException('unsupported endpoint');
     }
 
-    private function addStories($title, $content, $timestamp, $author, $url, $category)
+    private function addStories($title, $content, $timestamp, $author, $url, $category): void
     {
         $item = [];
         $item['categories'] = $category;
@@ -371,7 +361,7 @@ class ReutersBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function getArticle($feed_uri, $is_article_uid = false)
+    private function getArticle($feed_uri, $is_article_uid = false): array
     {
         // Temp fix to try to avoid reuters anti-bot
         return [
@@ -426,15 +416,13 @@ class ReutersBridge extends BridgeAbstract
             }
             $published_at = $rawData['result']['published_time'];
         }
-
-        $content_detail = [
+        return [
             'content' => $this->handleArticleContent($article_content),
             'author' => $this->handleAuthorName($authorlist),
             'category' => $category,
             'images' => $this->handleImage($image_list),
             'published_at' => $published_at
         ];
-        return $content_detail;
     }
 
     private function handleImage($images)
@@ -445,7 +433,6 @@ class ReutersBridge extends BridgeAbstract
             // Add more image to article.
             $image_url = $image['url'];
             $image_caption = $image['caption'] ?? $image['alt_text'] ?? $image['subtitle'] ?? '';
-            $image_alt_text = '';
             $image_alt_text = $image['alt_text'] ?? $image_caption;
             $img = "<img src=\"$image_url\" alt=\"$image_alt_text\">";
             $img_caption = "<figcaption style=\"text-align: center;\"><i>$image_caption</i></figcaption>";

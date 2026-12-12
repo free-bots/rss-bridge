@@ -8,7 +8,7 @@ class GatesNotesBridge extends BridgeAbstract
     const DESCRIPTION = 'Returns the newest articles.';
     const CACHE_TIMEOUT = 21600; // 6h
 
-    public function collectData()
+    public function collectData(): void
     {
         $params = [
             'validYearsString' => 'all',
@@ -103,8 +103,6 @@ class GatesNotesBridge extends BridgeAbstract
         }
         $article_body = sanitize($article_body->innertext);
 
-        $content = $top_description . ($hero_image ?? '') . $article_body;
-
-        return $content;
+        return $top_description . ($hero_image ?? '') . $article_body;
     }
 }

@@ -94,7 +94,7 @@ class LiveTennisApiBridge extends BridgeAbstract
 
     private const API_BASE = 'https://api.livetennisapi.com/api/public/v1';
 
-    public function collectData()
+    public function collectData(): void
     {
         $apiKey = $this->getApiKey();
         $mode = (string) ($this->getInput('mode') ?? 'live');
@@ -570,7 +570,6 @@ class LiveTennisApiBridge extends BridgeAbstract
     }
 
     /**
-     * @param array|null $score
      * @return string the best instant available for this row, or the empty string
      */
     private static function matchTimestamp(array $match, ?array $score): string

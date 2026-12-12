@@ -31,7 +31,7 @@ class DiarioDeNoticiasBridge extends BridgeAbstract
         'dez',
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://static.globalnoticias.pt/dn/common/images/favicons/favicon-128.png';
     }
@@ -60,7 +60,7 @@ class DiarioDeNoticiasBridge extends BridgeAbstract
         return $url;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $archives = $this->getURI();
         $html = getSimpleHTMLDOMCached($archives);

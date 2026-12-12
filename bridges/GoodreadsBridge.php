@@ -31,7 +31,7 @@ class GoodreadsBridge extends BridgeAbstract
         ],
     ];
 
-    private function collectAuthorBooks($url)
+    private function collectAuthorBooks($url): void
     {
         $regex = '/goodreads\.com\/author\/show\/(\d+[^\/?#]*)/';
 
@@ -80,7 +80,7 @@ class GoodreadsBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case self::CONTEXT_AUTHOR_BOOKS:
@@ -89,7 +89,6 @@ class GoodreadsBridge extends BridgeAbstract
 
             default:
                 throw new Exception('Invalid context', 1);
-            break;
         }
     }
 }

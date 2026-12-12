@@ -23,14 +23,14 @@ class GameBananaBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://images.gamebanana.com/static/img/favicon/favicon.ico';
     }
 
     private $title;
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://api.gamebanana.com/Core/List/New?itemtype=Mod&page=1&gameid=' . $this->getInput('gid');
         if ($this->getInput('updates')) {
@@ -115,7 +115,6 @@ class GameBananaBridge extends BridgeAbstract
 
     public function getURI()
     {
-        $uri = parent::getURI() . 'games/' . $this->getInput('gid');
-        return $uri;
+        return parent::getURI() . 'games/' . $this->getInput('gid');
     }
 }

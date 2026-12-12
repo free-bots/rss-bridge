@@ -15,12 +15,12 @@ class BundestagParteispendenBridge extends BridgeAbstract
 <p><b>Eingang der Spende:</b><br>%s</p>
 TMPL;
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.bundestag.de/static/appdata/includes/images/layout/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $ajaxUri = self::URI;
 

@@ -9,7 +9,7 @@ class EDDHPiRepsBridge extends BridgeAbstract
     //const PARAMETERS = [];
     //const CACHE_TIMEOUT = 3600;
 
-    public function collectData()
+    public function collectData(): void
     {
         $dom = getSimpleHTMLDOM(self::URI);
         foreach ($dom->find('table table table td') as $itemnode) {
@@ -26,12 +26,12 @@ class EDDHPiRepsBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://eddh.de/favicon.ico';
     }
 
-    private function extractTexts($nodes)
+    private function extractTexts($nodes): array
     {
         $texts = [];
         $i = 0;

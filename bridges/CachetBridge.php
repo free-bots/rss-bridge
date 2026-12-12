@@ -27,7 +27,7 @@ class CachetBridge extends BridgeAbstract
 
     public function getURI()
     {
-        return $this->getInput('host') === null ? 'https://cachethq.io/' : $this->getInput('host');
+        return $this->getInput('host') ?? 'https://cachethq.io/';
     }
 
     /**
@@ -68,7 +68,7 @@ class CachetBridge extends BridgeAbstract
         return $component->data->name;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $ping = getContents(urljoin($this->getURI(), '/api/v1/ping'));
         if (!$this->validatePing($ping)) {
@@ -82,7 +82,7 @@ class CachetBridge extends BridgeAbstract
             throwClientException('/api/v1/incidents returned no valid json');
         }
 
-        usort($incidents->data, function ($a, $b) {
+        usort($incidents->data, function ($a, $b): int {
             $timeA = strtotime($a->updated_at);
             $timeB = strtotime($b->updated_at);
             return $timeA > $timeB ? -1 : 1;

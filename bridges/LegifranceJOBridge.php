@@ -14,14 +14,11 @@ class LegifranceJOBridge extends BridgeAbstract
     private $timestamp;
     private $uri;
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
-        $title = $html->find('h2.titleJO', 0);
-
         //$this->author = trim($title->plaintext);
-        $uri1 = $html->find('h2.titleELI', 0);
         //$uri = $uri1->plaintext;
         //$this->uri = trim(substr($uri, strpos($uri, 'https')));
         $this->timestamp = strtotime(substr($this->uri, strpos($this->uri, 'eli/jo/') + strlen('eli/jo/'), -5));
@@ -45,7 +42,7 @@ class LegifranceJOBridge extends BridgeAbstract
         }
     }
 
-    private function extractItem($section, $subsection = null, $origin = null)
+    private function extractItem($section, $subsection = null, $origin = null): array
     {
         $item = [];
         $item['author'] = $this->author;
@@ -74,7 +71,7 @@ class LegifranceJOBridge extends BridgeAbstract
         return $item;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.legifrance.gouv.fr/img/favicon.ico';
     }

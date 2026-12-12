@@ -50,7 +50,7 @@ class NvidiaDriverBridge extends FeedExpander
 
     private $operatingSystem = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         $parameters = [
             'lid'   => 1, // en-us
@@ -94,7 +94,7 @@ class NvidiaDriverBridge extends FeedExpander
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.nvidia.com/favicon.ico';
     }

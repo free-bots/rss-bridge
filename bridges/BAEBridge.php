@@ -26,7 +26,7 @@ class BAEBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getURI();
         $html = getSimpleHTMLDOM($url);
@@ -282,8 +282,6 @@ class BAEBridge extends BridgeAbstract
             'Ǜ' => 'U', 'ǜ' => 'u',
         ];
 
-        $string = strtr($string, $chars);
-
-        return $string;
+        return strtr($string, $chars);
     }
 }

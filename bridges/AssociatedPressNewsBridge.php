@@ -82,7 +82,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $path = $this->getInput('category') ?: '/';
 
@@ -166,7 +166,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
             }
         }
 
-        usort($this->items, fn($a, $b) => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
+        usort($this->items, fn($a, $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
 
         $limit = (int) $this->getInput('limit');
         if ($limit > 0) {
@@ -235,7 +235,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
         $slides = $carouselSlides ? $carouselSlides->find('div[class="CarouselSlide-media imageSlide"]') : [];
 
         $out = '';
-        foreach ($slides as $i => $slide) {
+        foreach ($slides as $slide) {
             $img = $slide->find('picture img', 0); // used to get picture title
             $source = $slide->find('picture source', 0); // use to get picture URL
 

@@ -7,7 +7,7 @@ class ForGifsBridge extends FeedExpander
     const URI = 'https://forgifs.com';
     const DESCRIPTION = 'Returns the forgifs feed with actual gifs instead of images';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas('https://forgifs.com/gallery/srss/7');
     }
@@ -16,7 +16,6 @@ class ForGifsBridge extends FeedExpander
     {
         $dom = str_get_html($item['content']);
         $img = $dom->find('img', 0);
-        $poster = $img->src;
 
         // The actual gif is the same path but its id must be decremented by one.
         // Example:

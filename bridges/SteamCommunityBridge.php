@@ -37,17 +37,14 @@ class SteamCommunityBridge extends BridgeAbstract
 
     protected function getMainPage()
     {
-        $category = $this->getInput('category');
-        $html = getSimpleHTMLDOM($this->getURI());
-
-        return $html;
+        return getSimpleHTMLDOM($this->getURI());
     }
 
     public function getName()
     {
         $category = $this->getInput('category');
 
-        if (is_null('i') || is_null($category)) {
+        if (is_null($category)) {
             return self::NAME;
         }
 
@@ -75,7 +72,7 @@ class SteamCommunityBridge extends BridgeAbstract
             . '/?p=1&browsefilter=mostrecent';
     }
 
-    private function collectMedia()
+    private function collectMedia(): void
     {
         $category = $this->getInput('category');
         $html = $this->getMainPage();
@@ -147,7 +144,7 @@ class SteamCommunityBridge extends BridgeAbstract
         }
     }
 
-    private function collectWorkshop()
+    private function collectWorkshop(): void
     {
         $category = $this->getInput('category');
         $html = $this->getMainPage();
@@ -201,7 +198,7 @@ class SteamCommunityBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->getInput('category') === 'workshop') {
             $this->collectWorkshop();

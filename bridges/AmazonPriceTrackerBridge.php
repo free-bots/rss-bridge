@@ -123,7 +123,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
     /**
      * Returns a generated image tag for the product
      */
-    private function getImage($html)
+    private function getImage($html): string
     {
         $image = 'https://placekitten.com/200/300';
         $imageSrc = $html->find('#main-image-container img', 0);
@@ -175,7 +175,7 @@ EOT;
         }
 
         $data = json_decode($json->innertext, true);
-        foreach ($data as $key => $value) {
+        foreach ($data as $value) {
             $value = $value[0];
             return [
                 'displayPrice' => $value['displayPrice'],
@@ -188,7 +188,7 @@ EOT;
         return null;
     }
 
-    private function scrapePriceGeneric($html)
+    private function scrapePriceGeneric($html): array
     {
         $default = [
             'price'         => null,
@@ -238,7 +238,7 @@ EOT;
         return $default;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = $this->getHtml();
         $this->title = $this->getTitle($html);

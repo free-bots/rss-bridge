@@ -12,7 +12,7 @@ class RadioMelodieBridge extends BridgeAbstract
         return self::URI . '/img/favicon.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI . '/actu/');
         $list = $html->find('div[class=listArticles]', 0)->children();
@@ -110,7 +110,7 @@ class RadioMelodieBridge extends BridgeAbstract
     /*
      * Function to rewrite Audio Players to use the <audio> tag and not the javascript audio player
      */
-    private function rewriteAudioPlayers($html)
+    private function rewriteAudioPlayers($html): void
     {
         // Find all audio Players
         $audioPlayers = $html->find('div[class=audioPlayer]');

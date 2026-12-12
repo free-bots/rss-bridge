@@ -18,7 +18,7 @@ class EDDHPresseschauBridge extends XPathAbstract
     //const XPATH_EXPRESSION_ITEM_ENCLOSURES = './';
     //const XPATH_EXPRESSION_ITEM_CATEGORIES = './/';
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://eddh.de/favicon.ico';
     }
@@ -26,8 +26,7 @@ class EDDHPresseschauBridge extends XPathAbstract
     protected function formatItemAuthor($value)
     {
         $parts = explode('(', $value);
-        $author = trim($parts[0]);
-        return $author;
+        return trim($parts[0]);
     }
 
     protected function formatItemTimestamp($value)

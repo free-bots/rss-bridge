@@ -43,7 +43,7 @@ class FiderBridge extends BridgeAbstract
         return $this->posturi ?? parent::getURI();
     }
 
-    protected function setTitle($title)
+    protected function setTitle($title): void
     {
         $html = getSimpleHTMLDOMCached($this->instance);
         $name = $html->find('title', 0)->innertext;
@@ -89,7 +89,7 @@ class FiderBridge extends BridgeAbstract
         return $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // collect first post
         $this->instance = rtrim($this->getInput('instance'), '/');
@@ -121,9 +121,7 @@ class FiderBridge extends BridgeAbstract
             $this->items[] = $item;
         }
 
-        usort($this->items, function ($a, $b) {
-            return $b['timestamp'] <=> $a['timestamp'];
-        });
+        usort($this->items, fn($a, $b): int => $b['timestamp'] <=> $a['timestamp']);
 
         if ($this->getInput('limit') ?? 0 > 0) {
             $this->items = array_slice($this->items, 0, $this->getInput('limit'));

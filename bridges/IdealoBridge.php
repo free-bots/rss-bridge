@@ -46,7 +46,7 @@ class IdealoBridge extends BridgeAbstract
         CURLOPT_ACCEPT_ENCODING => 'gzip, deflate, br'
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://cdn.idealo.com/storage/ids-assets/ico/favicon.ico';
     }
@@ -57,7 +57,6 @@ class IdealoBridge extends BridgeAbstract
      */
     private function getFeedTitle()
     {
-        $cacheDuration = 604800;
         $link = $this->getInput('Link');
         $keyTITLE = $link . 'TITLE';
         $product = $this->loadCacheValue($keyTITLE);
@@ -129,7 +128,7 @@ class IdealoBridge extends BridgeAbstract
         }
         return $trend;
     }
-    public function collectData()
+    public function collectData(): void
     {
         $link = $this->getInput('Link');
         $html = getSimpleHTMLDOM($link, $this->headers, $this->options);

@@ -26,13 +26,10 @@ class MotatosBridge extends BridgeAbstract
     {
         switch ($this->getInput('region')) {
             case 'at':
-                return 'Motatos';
             case 'dk':
-                return 'Motatos';
             case 'de':
                 return 'Motatos';
             case 'fi':
-                return 'Matsmart';
             case 'se':
                 return 'Matsmart';
             default:
@@ -58,7 +55,7 @@ class MotatosBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.motatos.de/favicon.ico';
     }
@@ -79,7 +76,7 @@ class MotatosBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // motatos uses this api to dynamically load more items on page scroll
         $json = getContents($this->getApiUrl() . '?t_client=0&user={%22uid%22:%220%22,%22sid%22:%220%22}');

@@ -15,7 +15,7 @@ class SubstackProfileBridge extends BridgeAbstract
 
     private $name;
     private $icon;
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI());
         if (preg_match('/<script [^>]*id="preloads-json"[^>]*>(.+?)<\/script>/', $html, $preg) !== 1) {
@@ -34,7 +34,7 @@ class SubstackProfileBridge extends BridgeAbstract
         }
     }
 
-    private function processAttachment(array $element)
+    private function processAttachment(array $element): array
     {
         $item = [];
         switch ($element['type']) {
@@ -195,10 +195,7 @@ class SubstackProfileBridge extends BridgeAbstract
 
     public function getIcon()
     {
-        if (isset($this->icon)) {
-            return $this->icon;
-        }
-        return parent::getIcon();
+        return $this->icon ?? parent::getIcon();
     }
 
     public function getURI()

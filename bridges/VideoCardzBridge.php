@@ -25,7 +25,7 @@ class VideoCardzBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://videocardz.com/favicon-32x32.png?x66580';
     }
@@ -40,7 +40,7 @@ class VideoCardzBridge extends BridgeAbstract
         return self::URI . $this->getInput('feed');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf('https://videocardz.com/%s', $this->getInput('feed'));
         $dom = getSimpleHTMLDOM($url);

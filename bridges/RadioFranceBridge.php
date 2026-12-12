@@ -52,7 +52,7 @@ class RadioFranceBridge extends BridgeAbstract
         return $this->getDomain() . '/' . $this->getInput('page');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -103,9 +103,7 @@ class RadioFranceBridge extends BridgeAbstract
                     $pseudo_html_array = array_map([$this, 'convertJsonElementToHTML'], $model_content->bodyJson);
                     $pseudo_html_text = array_reduce(
                         $pseudo_html_array,
-                        function ($text, $element) {
-                            return $text . "\n" . $element;
-                        },
+                        fn($text, $element): string => $text . "\n" . $element,
                         ''
                     );
                     $item['content'] .= $pseudo_html_text;
@@ -126,10 +124,8 @@ class RadioFranceBridge extends BridgeAbstract
 
     private function readAuthorsNamesFrom($persons_array)
     {
-        $persons_names = array_map(function ($person_element) {
-            return $person_element->name;
-        }, $persons_array);
-        return array_reduce($persons_names, function ($a, $b) {
+        $persons_names = array_map(fn($person_element) => $person_element->name, $persons_array);
+        return array_reduce($persons_names, function ($a, $b): string {
             if (!empty($a)) {
                 $a .= ', ';
             }
@@ -140,7 +136,7 @@ class RadioFranceBridge extends BridgeAbstract
     private function convertJsonElementToHTML($jsonElement)
     {
         $childText = isset($jsonElement->children) ? $this->convertJsonChildrenToHTML($jsonElement->children) : '';
-        $valueText = isset($jsonElement->value) ? $jsonElement->value : '';
+        $valueText = $jsonElement->value ?? '';
         switch ($jsonElement->type) {
             case 'text':
                 return "{$childText}{$valueText}";
@@ -158,6 +154,7 @@ class RadioFranceBridge extends BridgeAbstract
             case 'list_item':
                 return "<li>{$childText}{$valueText}</li>\n";
             case 'bounce':
+            case 'audio':
                 return '';
             case 'paragraph':
                 return "<p>{$childText}{$valueText}</p>\n";
@@ -165,8 +162,6 @@ class RadioFranceBridge extends BridgeAbstract
                 return "<blockquote>{$childText}{$valueText}</blockquote>\n";
             case 'link':
                 return "<a href=\"{$jsonElement->data->href}\">{$childText}{$valueText}</a>\n";
-            case 'audio':
-                return '';
             case 'embed':
                 return $jsonElement->data->html;
             default:
@@ -177,9 +172,7 @@ class RadioFranceBridge extends BridgeAbstract
     private function convertJsonChildrenToHTML($children)
     {
         $converted = array_map([$this, 'convertJsonElementToHTML'], $children);
-        return array_reduce($converted, function ($a, $b) {
-            return $a . $b;
-        }, '');
+        return array_reduce($converted, fn($a, $b): string => $a . $b, '');
     }
 
     private function removeAds($element)

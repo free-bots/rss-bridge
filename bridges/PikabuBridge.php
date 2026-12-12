@@ -140,7 +140,7 @@ class PikabuBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://cs.pikabu.ru/assets/images/apple-touch-icon-152x152.png';
     }
@@ -217,7 +217,7 @@ class PikabuBridge extends BridgeAbstract
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $text_html = $this->getContentsFollowingRedirects($this->getURI());
         // pages may contain stray UTF-8 bytes (e.g. in the footer of theme pages),

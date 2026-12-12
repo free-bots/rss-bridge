@@ -17,7 +17,7 @@ class AtmoOccitanieBridge extends BridgeAbstract
     ]];
     const CACHE_TIMEOUT = 7200; // 2h
 
-    public function collectData()
+    public function collectData(): void
     {
         $uri = self::URI . $this->getInput('city');
 
@@ -33,8 +33,7 @@ class AtmoOccitanieBridge extends BridgeAbstract
         $recommendationsMessage = '';
 
         $i = 0;
-        $len = count($recommendationsItemDom);
-        foreach ($recommendationsItemDom as $key => $value) {
+        foreach ($recommendationsItemDom as $value) {
             if ($i == 0) {
                 $recommendationsMessage .= trim($value->innertext) . '.';
             } else {
@@ -44,7 +43,6 @@ class AtmoOccitanieBridge extends BridgeAbstract
         }
 
         $lastRecommendationsDom = $recommendationsDom->find('.col-md-6', -1);
-        $informationHeaderMessage = $lastRecommendationsDom->find('.heading', 0)->innertext;
         $indice = $lastRecommendationsDom->find('.current-indice .indice div', 0)->innertext;
         $informationDescriptionMessage = $this->cleanText(
             $lastRecommendationsDom->find('.current-indice .description p', 0)->innertext
@@ -91,8 +89,8 @@ class AtmoOccitanieBridge extends BridgeAbstract
 
         // Both arrays are a rolling window of daily codes ending on tomorrow's
         // forecast: last entry = tomorrow, the one before it = today.
-        usort($cityIqa, fn($a, $b) => $a['date'] <=> $b['date']);
-        usort($cityPollen, fn($a, $b) => $a['date'] <=> $b['date']);
+        usort($cityIqa, fn($a, $b): int => $a['date'] <=> $b['date']);
+        usort($cityPollen, fn($a, $b): int => $a['date'] <=> $b['date']);
 
         $airLegend = $this->readIndiceLegend($html, "Qualité de l'air");
         $pollenLegend = $this->readIndiceLegend($html, 'Prévision Pollens');

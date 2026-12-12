@@ -51,7 +51,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     ];
 
     //-----------------------------------------------------
-    public function collectData()
+    public function collectData(): void
     {
         // get website content
         $html = getSimpleHTMLDOM($this->getURI());
@@ -124,9 +124,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
             $categories = array_map('trim', $categories);
 
             // remove empty entries
-            $categories = array_filter($categories, function ($value) {
-                return !is_null($value) && $value !== '';
-            });
+            $categories = array_filter($categories, fn($value): bool => !is_null($value) && $value !== '');
 
             // set categories
             if (count($categories) > 0) {
@@ -232,7 +230,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     }
 
     //-----------------------------------------------------
-    private function getURIbyCountry($country)
+    private function getURIbyCountry($country): string
     {
         switch (strtolower($country)) {
             case 'at':

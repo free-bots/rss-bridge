@@ -14,7 +14,7 @@ class AwwwardsBridge extends BridgeAbstract
 
     private $sites = [];
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->fetchSites();
 
@@ -38,12 +38,12 @@ class AwwwardsBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.awwwards.com/favicon.ico';
     }
 
-    private function fetchSites()
+    private function fetchSites(): void
     {
         $sites = getSimpleHTMLDOM(self::SITESURI);
         foreach ($sites->find('.grid-sites li') as $li) {

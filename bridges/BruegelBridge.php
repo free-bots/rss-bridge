@@ -25,7 +25,7 @@ class BruegelBridge extends BridgeAbstract
         return self::URI . '/themes/custom/bruegel/assets/favicon/android-icon-72x72.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = self::URI . $this->getInput('category');
         $html = getSimpleHTMLDOM($url);
@@ -54,9 +54,7 @@ class BruegelBridge extends BridgeAbstract
     {
         $authorsElements = $article->find('.c-list-item__authors a');
 
-        $authors = array_map(function ($author) {
-            return $author->plaintext;
-        }, $authorsElements);
+        $authors = array_map(fn($author) => $author->plaintext, $authorsElements);
 
         return join(', ', $authors);
     }

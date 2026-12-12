@@ -45,7 +45,7 @@ class TwitchBridge extends BridgeAbstract
         'premiere_upload' => 'PREMIERE_UPLOAD'
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $query = <<<'EOD'
 query VODList($channel: String!, $types: [BroadcastType!]) {
@@ -234,8 +234,7 @@ EOD;
             CURLOPT_POSTFIELDS => json_encode($request),
         ];
         $json = getContents('https://gql.twitch.tv/gql', $headers, $opts);
-        $result = Json::decode($json, false);
-        return $result;
+        return Json::decode($json, false);
     }
 
     public function getName()

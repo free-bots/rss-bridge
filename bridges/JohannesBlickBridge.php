@@ -7,12 +7,12 @@ class JohannesBlickBridge extends BridgeAbstract
     const DESCRIPTION = 'RSS feed for Johannes Blick';
     const MAINTAINER  = 'jummo4@yahoo.de';
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
         $html = defaultLinkTo($html, self::URI);
-        foreach ($html->find('ul[class=easyfolderlisting] > li > a') as $index => $a) {
+        foreach ($html->find('ul[class=easyfolderlisting] > li > a') as $a) {
             $item = []; // Create an empty item
             $articlePath = $a->href;
             $item['title'] = $a->innertext;

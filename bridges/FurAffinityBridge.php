@@ -757,7 +757,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->FA_AUTH_COOKIE = 'b=' . $this->getOption('bCookie') . '; a=' . $this->getOption('aCookie');
         switch ($this->queriedContext) {
@@ -846,12 +846,11 @@ class FurAffinityBridge extends BridgeAbstract
             $html = getSimpleHTMLDOM($url, $header);
         }
         $this->saveLoggedInUser($html);
-        $html = defaultLinkTo($html, $url);
 
-        return $html;
+        return defaultLinkTo($html, $url);
     }
 
-    private function saveLoggedInUser($html)
+    private function saveLoggedInUser($html): void
     {
         $current_user = $html->find('#my-username', 0);
         if ($current_user !== null) {
@@ -863,7 +862,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function itemsFromJournalList($html, $limit)
+    private function itemsFromJournalList($html, $limit): void
     {
         foreach ($html->find('table[id^=jid:]') as $journal) {
             # allows limit = -1 to mean 'unlimited'
@@ -889,7 +888,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function itemsFromJournal($html)
+    private function itemsFromJournal($html): void
     {
         $this->setReferrerPolicy($html);
         $item = [];
@@ -910,7 +909,7 @@ class FurAffinityBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function itemsFromSubmissionList($html, $limit)
+    private function itemsFromSubmissionList($html, $limit): void
     {
         $cache = ($this->getInput('cache') === true);
 
@@ -976,7 +975,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function setReferrerPolicy(&$html)
+    private function setReferrerPolicy(&$html): void
     {
         foreach ($html->find('img') as $img) {
             /*

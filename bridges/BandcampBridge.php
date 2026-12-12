@@ -99,12 +99,12 @@ class BandcampBridge extends BridgeAbstract
 
     private $feedName;
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://s4.bcbits.com/img/bc_favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'By tag':
@@ -219,7 +219,7 @@ class BandcampBridge extends BridgeAbstract
      *   primary_image  ?object  cover art; ->image_id (int) builds the art URL
      *   result_type    string   'a' = album, 't' = track
      */
-    private function buildTagItem($entry)
+    private function buildTagItem($entry): array
     {
         $url = $entry->item_url;
         // album_artist is null when the release artist is the band itself
@@ -247,7 +247,7 @@ class BandcampBridge extends BridgeAbstract
         ];
     }
 
-    private function buildTralbumItem($tralbum_data)
+    private function buildTralbumItem($tralbum_data): array
     {
         $band_data = $tralbum_data->band;
 
@@ -337,8 +337,7 @@ class BandcampBridge extends BridgeAbstract
         $url = self::URI . 'api/' . $endpoint . '?' . http_build_query($query_data);
         // todo: 429 Too Many Requests happens a lot
         $response = getContents($url);
-        $data = json_decode($response);
-        return $data;
+        return json_decode($response);
     }
 
     public function getURI()

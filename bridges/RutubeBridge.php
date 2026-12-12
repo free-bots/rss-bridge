@@ -48,7 +48,7 @@ class RutubeBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://static.rutube.ru/static/favicon.ico';
     }
@@ -116,7 +116,7 @@ class RutubeBridge extends BridgeAbstract
         return $json->results;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->getInput('c') || $this->getInput('p')) {
             $videos = $this->getVideosFromReduxState();

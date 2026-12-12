@@ -10,7 +10,7 @@ class MsnMondeBridge extends FeedExpander
     const JSON_URL = 'https://assets.msn.com/content/view/v2/Detail/fr-fr/';
     const LIMIT = 10;
 
-    public function getName()
+    public function getName(): string
     {
         return 'MSN Actualités';
     }
@@ -20,7 +20,7 @@ class MsnMondeBridge extends FeedExpander
         return self::URI;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(self::FEED_URL, 10);
     }

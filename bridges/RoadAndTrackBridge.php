@@ -8,7 +8,7 @@ class RoadAndTrackBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 86400; // 24h
     const DESCRIPTION = 'Returns the latest news from Road & Track.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $page = getSimpleHTMLDOM(self::URI);
 
@@ -23,7 +23,7 @@ class RoadAndTrackBridge extends BridgeAbstract
         }
     }
 
-    private function fixImages($content)
+    private function fixImages($content): array
     {
         $enclosures = [];
         foreach ($content->find('img') as $image) {
@@ -38,7 +38,7 @@ class RoadAndTrackBridge extends BridgeAbstract
         return $enclosures;
     }
 
-    private function fetchArticle($articleLink)
+    private function fetchArticle($articleLink): array
     {
         $articleLink = self::URI . $articleLink;
         $article = getSimpleHTMLDOM($articleLink);

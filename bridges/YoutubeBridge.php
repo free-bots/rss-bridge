@@ -76,7 +76,7 @@ class YoutubeBridge extends BridgeAbstract
     // This took from repo BetterVideoRss of VerifiedJoseph.
     const URI_REGEX = '/(https?:\/\/(?:www\.)?(?:[a-zA-Z0-9-.]{2,256}\.[a-z]{2,20})(\:[0-9]{2    ,4})?(?:\/[a-zA-Z0-9@:%_\+.,~#"\'!?&\/\/=\-*]+|\/)?)/ims'; //phpcs:ignore
 
-    public function collectData()
+    public function collectData(): void
     {
         $cacheKey = 'youtube_rate_limit';
         if ($this->cache->get($cacheKey)) {
@@ -93,7 +93,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function collectDataInternal()
+    private function collectDataInternal(): void
     {
         $html = '';
         $url_feed = '';
@@ -234,7 +234,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function fetchVideoDetails($videoId, &$author, &$description, &$timestamp)
+    private function fetchVideoDetails($videoId, &$author, &$description, &$timestamp): void
     {
         $url = self::URI . "/watch?v=$videoId";
         $html = $this->fetch($url, true);
@@ -299,7 +299,7 @@ class YoutubeBridge extends BridgeAbstract
             if (isset($descEnhancement['url'])) {
                 $descBefore = mb_substr($description, 0, $descEnhancement['pos']);
                 $descValue = mb_substr($description, $descEnhancement['pos'], $descEnhancement['len']);
-                $descAfter = mb_substr($description, $descEnhancement['pos'] + $descEnhancement['len'], null);
+                $descAfter = mb_substr($description, $descEnhancement['pos'] + $descEnhancement['len']);
 
                 // Extended trim for the display value of internal links, e.g.:
                 // FAVICON • Video Name
@@ -433,7 +433,7 @@ class YoutubeBridge extends BridgeAbstract
         return array_reverse($enhancements);
     }
 
-    private function extractItemsFromXmlFeed($xml)
+    private function extractItemsFromXmlFeed($xml): void
     {
         $this->feedName = $this->decodeTitle($xml->find('feed > title', 0)->plaintext);
 
@@ -491,11 +491,10 @@ class YoutubeBridge extends BridgeAbstract
             $this->logger->debug('Could not find ytInitialData');
             return null;
         }
-        $data = json_decode($matches[1]);
-        return $data;
+        return json_decode($matches[1]);
     }
 
-    private function fetchItemsFromFromJsonData($jsonData)
+    private function fetchItemsFromFromJsonData($jsonData): void
     {
         $minimumDurationSeconds = ($this->getInput('duration_min') ?: -1) * 60;
         $maximumDurationSeconds = ($this->getInput('duration_max') ?: INF) * 60;
@@ -620,7 +619,7 @@ class YoutubeBridge extends BridgeAbstract
         return $wrapper;
     }
 
-    private function addItem($videoId, $title, $author, $description, $timestamp, $thumbnail = '')
+    private function addItem($videoId, $title, $author, $description, $timestamp, $thumbnail = ''): void
     {
         $description = nl2br($description);
 

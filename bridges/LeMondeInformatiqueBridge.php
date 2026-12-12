@@ -7,7 +7,7 @@ class LeMondeInformatiqueBridge extends FeedExpander
     const URI = 'https://www.lemondeinformatique.fr/';
     const DESCRIPTION = 'Returns the newest articles.';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(self::URI . 'rss/rss.xml', 10);
     }
@@ -36,7 +36,6 @@ class LeMondeInformatiqueBridge extends FeedExpander
     private function cleanArticle($article_html)
     {
         $article_html = stripWithDelimiters($article_html, '<script', '</script>');
-        $article_html = explode('<p class="contact-error', $article_html)[0] . '</div>';
-        return $article_html;
+        return explode('<p class="contact-error', $article_html)[0] . '</div>';
     }
 }

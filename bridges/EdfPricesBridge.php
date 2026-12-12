@@ -98,7 +98,7 @@ class EdfPricesBridge extends BridgeAbstract
     // the per-kWh rate columns (whose count and labels vary per contract).
     const SUBSCRIPTION_LABEL = 'Abonnement';
 
-    public function collectData()
+    public function collectData(): void
     {
         $rawContract = $this->getInput('contract');
         $power = (int) $this->getInput('power');
@@ -162,7 +162,7 @@ class EdfPricesBridge extends BridgeAbstract
 
     private function addItemsFromTable(simple_html_dom_node $tableDom, string $contractUri, int $power): void
     {
-        $headers = array_map(fn($th) => trim($th->plaintext), $tableDom->find('thead th'));
+        $headers = array_map(fn($th): string => trim($th->plaintext), $tableDom->find('thead th'));
 
         foreach ($tableDom->find('tbody tr') as $row) {
             $cells = $row->find('td');

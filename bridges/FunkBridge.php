@@ -23,7 +23,7 @@ class FunkBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Channel':
@@ -44,7 +44,7 @@ class FunkBridge extends BridgeAbstract
         }
     }
 
-    private function collectArticle($element)
+    private function collectArticle($element): array
     {
         $item = [];
         $item['uri'] = static::URI . 'channel/' . $element['channelAlias'] . '/' . $element['alias'];
@@ -72,7 +72,7 @@ class FunkBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.funk.net/img/favicons/favicon-192x192.png';
     }

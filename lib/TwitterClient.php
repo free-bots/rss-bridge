@@ -78,7 +78,7 @@ class TwitterClient
         return 'OAuth realm="http://api.twitter.com/", ' . implode(', ', $header_values);
     }
 
-    private function extractTweetAndUsersFromGraphQL($timeline)
+    private function extractTweetAndUsersFromGraphQL($timeline): object
     {
         if (isset($timeline->data->user)) {
             $result = $timeline->data->user->result;
@@ -112,7 +112,6 @@ class TwitterClient
 
         $entries = null;
         foreach ($instructions as $instruction) {
-            $instructionType = '';
             if (isset($instruction->type)) {
                 $instructionType = $instruction->type;
             } else {
@@ -131,8 +130,6 @@ class TwitterClient
         $tweets = [];
         $userIds = [];
         foreach ($entries as $entry) {
-            $entryType = '';
-
             if (isset($entry->content->entryType)) {
                 $entryType = $entry->content->entryType;
             } else {
@@ -225,7 +222,7 @@ class TwitterClient
         ];
     }
 
-    public function fetchListTweets($query, $operation = '')
+    public function fetchListTweets($query, $operation = ''): object
     {
         $id = '';
         $this->fetchGuestToken();
@@ -261,9 +258,7 @@ class TwitterClient
             }
         }
 
-        $data = $this->extractTweetAndUsersFromGraphQL($timeline);
-
-        return $data;
+        return $this->extractTweetAndUsersFromGraphQL($timeline);
     }
 
     private function fetchGuestToken(): void
@@ -344,8 +339,7 @@ class TwitterClient
             urlencode(json_encode($features))
         );
         $oauth = $this->getOauthAuthorization($this->oauth_token, $this->oauth_token_secret, 'GET', $url);
-        $response = Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
-        return $response;
+        return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }
 
     private function fetchTimelineUsingSearch($screenName)
@@ -366,8 +360,7 @@ class TwitterClient
              http_build_query($queryParam)
          );
         $oauth = $this->getOauthAuthorization($this->oauth_token, $this->oauth_token_secret, 'GET', $url);
-        $response = Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
-        return $response;
+        return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }
 
     private function fetchListInfoBySlug($screenName, $listSlug)
@@ -496,8 +489,7 @@ class TwitterClient
             urlencode(json_encode($features))
         );
         $oauth = $this->getOauthAuthorization($this->oauth_token, $this->oauth_token_secret, 'GET', $url);
-        $response = Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
-        return $response;
+        return Json::decode(getContents($url, $this->createHttpHeaders($oauth)), false);
     }
 
     private function createHttpHeaders($oauth = null): array

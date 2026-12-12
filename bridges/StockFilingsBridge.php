@@ -21,7 +21,7 @@ class StockFilingsBridge extends FeedExpander
         ],
         ]];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.sec.gov/favicon.ico';
     }
@@ -72,7 +72,7 @@ class StockFilingsBridge extends FeedExpander
      * Scrape the SEC Stock Filings RSS Feed URL
      * and redirect there
      */
-    public function collectData()
+    public function collectData(): void
     {
         $html = $this->getHtml();
         $rssFeedUrl = $this->getRssFeed($html);

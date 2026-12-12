@@ -67,7 +67,7 @@ class InternetArchiveBridge extends BridgeAbstract
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
 
@@ -77,7 +77,7 @@ class InternetArchiveBridge extends BridgeAbstract
             $detailsDivNumber = 0;
 
             $results = $html->find('div.results > div[data-id]');
-            foreach ($results as $index => $result) {
+            foreach ($results as $result) {
                 $item = [];
 
                 if (in_array($result->class, $this->skipClasses)) {
@@ -154,7 +154,7 @@ class InternetArchiveBridge extends BridgeAbstract
         return $this->getInput('username');
     }
 
-    private function processUpload($result)
+    private function processUpload($result): array
     {
         $item = [];
 
@@ -180,7 +180,7 @@ EOD;
         return $item;
     }
 
-    private function processReview($result)
+    private function processReview($result): array
     {
         $item = [];
 
@@ -202,7 +202,7 @@ EOD;
         return $item;
     }
 
-    private function processWebArchives($result)
+    private function processWebArchives($result): array
     {
         $item = [];
 
@@ -219,7 +219,7 @@ EOD;
         return $item;
     }
 
-    private function processCollection($result)
+    private function processCollection($result): array
     {
         $item = [];
 
@@ -267,7 +267,7 @@ EOD;
         return $item;
     }
 
-    private function processPosts($html)
+    private function processPosts($html): array
     {
         $items = [];
 

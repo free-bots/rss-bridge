@@ -32,7 +32,7 @@ class GithubWorkflowBridge extends BridgeAbstract
         ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('workflow') ? sprintf(
             'https://github.com/%s/%s/actions/workflows/%s/',
@@ -179,7 +179,7 @@ class GithubWorkflowBridge extends BridgeAbstract
         return self::URI;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://github.githubassets.com/favicons/favicon.svg';
     }

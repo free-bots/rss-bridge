@@ -42,7 +42,7 @@ class EpicgamesBridge extends BridgeAbstract
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $api = 'https://store-content.ak.epicgames.com/api/';
 
@@ -59,7 +59,7 @@ class EpicgamesBridge extends BridgeAbstract
         // Merge data
         $decodedData = array_merge(json_decode($dataSticky), json_decode($dataBlog));
 
-        foreach ($decodedData as $key => $value) {
+        foreach ($decodedData as $value) {
             $item = [];
             $item['uri'] = self::URI . $value->url;
             $item['title'] = $value->title;
@@ -81,7 +81,7 @@ class EpicgamesBridge extends BridgeAbstract
         }
 
         // Sort data
-        usort($this->items, function ($item1, $item2) {
+        usort($this->items, function ($item1, $item2): int {
             if ($item2['timestamp'] == $item1['timestamp']) {
                 return 0;
             }

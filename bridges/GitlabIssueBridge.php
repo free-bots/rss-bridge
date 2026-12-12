@@ -100,7 +100,7 @@ class GitlabIssueBridge extends BridgeAbstract
         return 'https://' . $this->getInput('h') . '/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Issue comments':
@@ -166,7 +166,7 @@ class GitlabIssueBridge extends BridgeAbstract
         }
     }
 
-    private function parseIssueDescription()
+    private function parseIssueDescription(): array
     {
         $description_uri = $this->getURI() . '.json';
         $description = getContents($description_uri);
@@ -184,7 +184,7 @@ class GitlabIssueBridge extends BridgeAbstract
         return $item;
     }
 
-    private function parseMergeRequestDescription()
+    private function parseMergeRequestDescription(): array
     {
         $description_uri = $this->getURI() . '/cached_widget.json';
         $description = getContents($description_uri);

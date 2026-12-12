@@ -30,7 +30,7 @@ class TapasBridge extends FeedExpander
 
     protected $id;
 
-    public function collectData()
+    public function collectData(): void
     {
         if (preg_match('/^[\d]+$/', $this->getInput('title'))) {
             $this->id = $this->getInput('title');
@@ -56,7 +56,7 @@ class TapasBridge extends FeedExpander
         $item['content'] ??= '';
         if ($this->getInput('extend_content')) {
             $html = getSimpleHTMLDOM($item['uri']);
-            $item['content'] = $item['content'] ?? '';
+            $item['content'] ??= '';
 
             if ($html->find('article.main__body', 0)) {
                 foreach ($html->find('article', 0)->find('img') as $line) {

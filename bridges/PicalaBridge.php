@@ -31,7 +31,7 @@ class PicalaBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://picala-static.s3.amazonaws.com/static/img/favicon/favicon-32x32.png';
     }
@@ -54,7 +54,7 @@ class PicalaBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $fullhtml = getSimpleHTMLDOM($this->getURI());
         foreach ($fullhtml->find('.list-container-category a') as $article) {

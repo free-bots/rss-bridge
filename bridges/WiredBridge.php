@@ -28,7 +28,7 @@ class WiredBridge extends FeedExpander
         'limit' => self::LIMIT,
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $feed = $this->getInput('feed');
         if (empty($feed) || !ctype_alpha(str_replace('-', '', $feed))) {
@@ -104,8 +104,6 @@ class WiredBridge extends FeedExpander
             $content = trim(explode('<hr', $content)[0]);
         }
 
-        $content = str_replace('href="/', 'href="' . $this->getURI() . '/', $content);
-
-        return $content;
+        return str_replace('href="/', 'href="' . $this->getURI() . '/', $content);
     }
 }

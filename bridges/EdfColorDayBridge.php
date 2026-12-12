@@ -26,7 +26,6 @@ class EdfColorDayBridge extends BridgeAbstract
     /**
      * @param simple_html_dom $html
      * @param string $contractUri
-     * @return void
      */
     private function tempo(string $json): void
     {
@@ -105,7 +104,7 @@ class EdfColorDayBridge extends BridgeAbstract
         return ($year - 1) . '-' . $year; // e.g., 2023-2024
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $contract = $this->getKey('contract');
 

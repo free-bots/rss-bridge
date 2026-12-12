@@ -34,7 +34,7 @@ class ScribbleHubBridge extends FeedExpander
     ];
 
     const FEEDURI = 'https://rssscribblehub.com/rssfeed.php?type=author&uid=';
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->queriedContext === 'Author') {
             $this->collectExpandableDatas(self::FEEDURI . $this->getInput('uid'));
@@ -78,13 +78,10 @@ class ScribbleHubBridge extends FeedExpander
         $item_sid   = $dom->find('#mysid', 0)->value;
         $item['categories'] = [$item_story, $item_sid];
 
-        //Generate UID
-        $item_pid = $dom->find('#mypostid', 0)->value;
-
         return $item;
     }
 
-    private function collectList($url)
+    private function collectList($url): void
     {
         $html = getSimpleHTMLDOMCached($url);
         foreach ($html->find('.search_main_box') as $element) {
@@ -152,7 +149,7 @@ class ScribbleHubBridge extends FeedExpander
     }
 
     protected $title = '';
-    private function collectSeries($url)
+    private function collectSeries($url): void
     {
         $html = getSimpleHTMLDOMCached($url, 86400, [], [CURLOPT_COOKIE => 'toc_show=999']);
         $author = $html->find('.auth_name_fic', 0)->plaintext;

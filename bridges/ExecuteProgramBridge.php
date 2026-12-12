@@ -7,7 +7,7 @@ class ExecuteProgramBridge extends BridgeAbstract
     const DESCRIPTION = 'Unofficial feed for the www.executeprogram.com blog';
     const MAINTAINER = 'dvikan';
 
-    public function collectData()
+    public function collectData(): void
     {
         $data = json_decode(getContents('https://www.executeprogram.com/api/pages/blog'));
 
@@ -26,12 +26,10 @@ class ExecuteProgramBridge extends BridgeAbstract
             $this->items[] = $item;
         }
 
-        usort($this->items, function ($a, $b) {
-            return $a['timestamp'] < $b['timestamp'];
-        });
+        usort($this->items, fn($a, $b): bool => $a['timestamp'] < $b['timestamp']);
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.executeprogram.com/favicon.ico';
     }

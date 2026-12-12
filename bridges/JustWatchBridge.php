@@ -153,7 +153,7 @@ class JustWatchBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $basehtml = getSimpleHTMLDOM($this->getURI());
         $basehtml = defaultLinkTo($basehtml, self::URI);
@@ -218,7 +218,7 @@ class JustWatchBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.justwatch.com/appassets/favicon.ico';
     }

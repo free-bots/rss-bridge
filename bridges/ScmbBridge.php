@@ -8,9 +8,8 @@ class ScmbBridge extends BridgeAbstract
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Returns the newest anecdotes.';
 
-    public function collectData()
+    public function collectData(): void
     {
-        $html = '';
         $html = getSimpleHTMLDOM(self::URI);
 
         foreach ($html->find('article') as $article) {

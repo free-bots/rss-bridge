@@ -26,7 +26,7 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $filter = $this->getInput('searchURL');
         $limit = $this->getInput('limit');
@@ -41,7 +41,7 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
         }
     }
 
-    private function processEntry($entry)
+    private function processEntry($entry): array
     {
         $h3 = $entry->find('h3.research-card-title', 0);
         $title = $h3->plaintext;
@@ -51,7 +51,7 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
         $date = DateTime::createFromFormat('F d, Y', trim($date_p->plaintext));
 
         $tags = array_map(
-            fn($tag) => html_entity_decode($tag->plaintext, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            fn($tag): string => html_entity_decode($tag->plaintext, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
             $entry->find('p.tag-cloud-on-cards')
         );
 
@@ -63,7 +63,7 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
             $script->parent->removeChild($script);
         }
 
-        $item = [
+        return [
             'uri' => $uri,
             'title' => $title,
             'uid' => $uri,
@@ -71,7 +71,5 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
             'categories' => $tags,
             'content' => $content->innertext
         ];
-
-        return $item;
     }
 }

@@ -42,7 +42,7 @@ Once a project reaches 10,000 supporters, it gets reviewed by the lego experts.'
             . '&sort=most_recent';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $header = [
             'Content-Type: application/json',
@@ -89,7 +89,7 @@ EOD
     /**
      * Returns the API query
      */
-    private function getHttpPostData()
+    private function getHttpPostData(): string
     {
         $phase = $this->getInput('idea_phase');
         $minSupporters = $this->getInput('support_value_min');

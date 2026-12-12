@@ -67,15 +67,13 @@ class KununuBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.kununu.com/favicon-196x196.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
-        $full = $this->getInput('full');
-
         // Load page
         $json = json_decode(getContents($this->getAPI()), true);
         $this->companyName = $json['common']['name'];

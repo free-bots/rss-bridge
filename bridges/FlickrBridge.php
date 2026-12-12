@@ -86,14 +86,10 @@ class FlickrBridge extends BridgeAbstract
 
     private $username = '';
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Explore':
-                $filter = 'photo-lite-models';
-                $html = getSimpleHTMLDOM($this->getURI());
-                break;
-
             case 'By keyword':
                 $filter = 'photo-lite-models';
                 $html = getSimpleHTMLDOM($this->getURI());
@@ -154,11 +150,9 @@ class FlickrBridge extends BridgeAbstract
         switch ($this->queriedContext) {
             case 'Explore':
                 return self::URI . 'explore';
-                break;
             case 'By keyword':
                 return self::URI . 'search/?q=' . urlencode($this->getInput('q'))
                     . '&sort=' . $this->getInput('sort') . '&media=' . $this->getInput('media');
-                break;
             case 'By username':
                 $uri = self::URI . 'search/?user_id=' . urlencode($this->getInput('u'))
                     . '&sort=date-posted-desc&media=' . $this->getInput('media');
@@ -168,7 +162,6 @@ class FlickrBridge extends BridgeAbstract
                 }
 
                 return $uri;
-                break;
 
             default:
                 return parent::getURI();
@@ -180,23 +173,18 @@ class FlickrBridge extends BridgeAbstract
         switch ($this->queriedContext) {
             case 'Explore':
                 return 'Explore - ' . self::NAME;
-                break;
             case 'By keyword':
                 return $this->getInput('q') . ' - keyword - ' . self::NAME;
-                break;
             case 'By username':
                 if ($this->getInput('content') === 'faves') {
                     return $this->username . ' - favorites - ' . self::NAME;
                 }
 
                 return $this->username . ' - ' . self::NAME;
-                break;
 
             default:
                 return parent::getName();
         }
-
-        return parent::getName();
     }
 
     private function extractJsonModel($html)
@@ -216,7 +204,7 @@ class FlickrBridge extends BridgeAbstract
         return json_decode($model_text, true);
     }
 
-    private function getPhotoModels($json, $filter)
+    private function getPhotoModels($json, $filter): array
     {
         // The JSON model contains a "legend" array, where each element contains
         // the path to an element in the "main" object
@@ -238,7 +226,7 @@ class FlickrBridge extends BridgeAbstract
         return $photo_models;
     }
 
-    private function extractEnclosures($model)
+    private function extractEnclosures($model): array
     {
         $areas = [];
 

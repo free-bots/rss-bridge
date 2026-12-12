@@ -103,7 +103,6 @@ class UnogsBridge extends BridgeAbstract
     {
         $url = self::URI . '/api/title/bgimages?netflixid=' . $nfid;
         $json = $this->getJSON($url);
-        $image_wrapper = '';
         if (isset($json['bo1280x448'])) {
             $image_wrapper = 'bo1280x448';
         } else {
@@ -111,11 +110,10 @@ class UnogsBridge extends BridgeAbstract
         }
         end($json[$image_wrapper]);
         $position = key($json[$image_wrapper]);
-        $image_link = $json[$image_wrapper][$position]['url'];
-        return $image_link;
+        return $json[$image_wrapper][$position]['url'];
     }
 
-    private function handleData($data)
+    private function handleData($data): void
     {
         $item = [];
         $item['title'] = $data['title'] . ' - ' . $data['year'];
@@ -140,10 +138,9 @@ EOD;
         $this->items[] = $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $feed = $this->getInput('feed');
-        $is_global = false;
         $country_code = '';
 
         switch ($this->queriedContext) {

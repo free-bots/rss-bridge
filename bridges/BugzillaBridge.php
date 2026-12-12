@@ -62,7 +62,7 @@ class BugzillaBridge extends BridgeAbstract
         return $this->buguri ?? parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->instance = rtrim($this->getInput('instance'), '/');
         $this->bugid = $this->getInput('id');
@@ -73,16 +73,14 @@ class BugzillaBridge extends BridgeAbstract
         $this->collectComments($url . '/comment');
         $this->collectUpdates($url . '/history');
 
-        usort($this->items, function ($a, $b) {
-            return $b['timestamp'] <=> $a['timestamp'];
-        });
+        usort($this->items, fn($a, $b): int => $b['timestamp'] <=> $a['timestamp']);
 
         if ($this->getInput('limit') > 0) {
             $this->items = array_slice($this->items, 0, $this->getInput('limit'));
         }
     }
 
-    protected function getTitle($url)
+    protected function getTitle($url): void
     {
         // Only request the summary for a faster request
         $json = self::getJSON($url . '?include_fields=summary');
@@ -92,7 +90,7 @@ class BugzillaBridge extends BridgeAbstract
                      substr($this->instance, 8);
     }
 
-    protected function collectComments($url)
+    protected function collectComments($url): void
     {
         $json = self::getJSON($url);
 
@@ -125,7 +123,7 @@ class BugzillaBridge extends BridgeAbstract
         }
     }
 
-    protected function collectUpdates($url)
+    protected function collectUpdates($url): void
     {
         $json = self::getJSON($url);
 

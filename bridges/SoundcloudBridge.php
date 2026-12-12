@@ -34,13 +34,13 @@ class SoundCloudBridge extends BridgeAbstract
     private $playerUrl = 'https://w.soundcloud.com/player/?url=http';
     private $widgetUrl = 'https://widget.sndcdn.com/';
 
-    private $feedTitle = null;
-    private $feedIcon = null;
+    private $feedTitle;
+    private $feedIcon;
 
     private $clientIdRegex = '/client_id.*?"(.+?)"/';
     private $widgetRegex = '/widget-.+?\.js/';
 
-    public function collectData()
+    public function collectData(): void
     {
         $res = $this->getUser($this->getInput('u'));
 
@@ -52,8 +52,8 @@ class SoundCloudBridge extends BridgeAbstract
 
         $hasTrackObject = ['all', 'reposts', 'likes'];
 
-        foreach ($apiItems->collection as $index => $apiItem) {
-            if (in_array($this->getInput('t'), $hasTrackObject) === true) {
+        foreach ($apiItems->collection as $apiItem) {
+            if (in_array($this->getInput('t'), $hasTrackObject)) {
                 $apiItem = $apiItem->playlist ?? $apiItem->track;
             }
 
@@ -149,9 +149,7 @@ HTML;
             }
         }
 
-        if (empty($clientID)) {
-            throwServerException('Unable to find client ID.');
-        }
+        throwServerException('Unable to find client ID.');
     }
 
     private function buildApiUrl($endpoint, $parameters)
@@ -205,7 +203,7 @@ HTML;
         }
     }
 
-    private function getTrackList($tracks)
+    private function getTrackList($tracks): string
     {
         $trackids = '';
 
@@ -225,10 +223,8 @@ HTML;
 HTML;
         }
 
-        $html = <<<HTML
+        return <<<HTML
 			<ul>{$list}</ul>
 HTML;
-
-        return $html;
     }
 }

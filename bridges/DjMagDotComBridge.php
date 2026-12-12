@@ -19,7 +19,7 @@ class DjMagDotComBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://djmag.com/sites/default/files/favicons/favicon-32x32.png?v=2024';
     }
@@ -55,7 +55,7 @@ class DjMagDotComBridge extends BridgeAbstract
         return null;
     }
 
-    private function fetchArticleDetails($uri, $image, $title)
+    private function fetchArticleDetails($uri, $image, $title): array
     {
         $itemHtml = getSimpleHTMLDOM($uri);
 
@@ -73,7 +73,7 @@ class DjMagDotComBridge extends BridgeAbstract
         return [$timestamp, $content, $author];
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = max(0, min($this->getInput('limit'), 20));
         $url = $this->getUri();
@@ -86,7 +86,7 @@ class DjMagDotComBridge extends BridgeAbstract
         $uri = self::URI . $firstNewsItemHtml->find('h1 > a', 0)->href;
         $image = rtrim(self::URI, '/') . $firstNewsItemHtml->find('.teaser-media source', 0)->srcset;
 
-        list($timestamp, $content, $author) = $this->fetchArticleDetails($uri, $image, $title);
+        [$timestamp, $content, $author] = $this->fetchArticleDetails($uri, $image, $title);
 
         $this->items[] = [
             'title' => $title,
@@ -110,7 +110,7 @@ class DjMagDotComBridge extends BridgeAbstract
             $uri = self::URI . $newsItem->find('a', 0)->href;
             $image = rtrim(self::URI, '/') . $newsItem->find('source', 0)->srcset;
 
-            list($timestamp, $content, $author) = $this->fetchArticleDetails($uri, $image, $title);
+            [$timestamp, $content, $author] = $this->fetchArticleDetails($uri, $image, $title);
 
             $this->items[] = [
                 'title' => $title,

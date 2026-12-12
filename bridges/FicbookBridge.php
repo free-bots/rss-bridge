@@ -100,7 +100,7 @@ class FicbookBridge extends BridgeAbstract
         }
     }
 
-    private function collectSiteNews($html)
+    private function collectSiteNews($html): void
     {
         foreach ($html->find('.news_view') as $news) {
             $this->items[] = [
@@ -111,7 +111,7 @@ class FicbookBridge extends BridgeAbstract
         }
     }
 
-    private function collectCommentsData($html)
+    private function collectCommentsData($html): void
     {
         foreach ($html->find('article.comment-container') as $article) {
             $this->items[] = [
@@ -125,7 +125,7 @@ class FicbookBridge extends BridgeAbstract
         }
     }
 
-    private function collectUpdatesData($html)
+    private function collectUpdatesData($html): void
     {
         foreach ($html->find('ul.list-of-fanfic-parts > li') as $chapter) {
             $item = [
@@ -142,9 +142,7 @@ class FicbookBridge extends BridgeAbstract
             $this->items[] = $item;
 
             // Sort by time, descending
-            usort($this->items, function ($a, $b) {
-                return $b['timestamp'] - $a['timestamp'];
-            });
+            usort($this->items, fn($a, $b) => $b['timestamp'] - $a['timestamp']);
         }
     }
 

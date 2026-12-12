@@ -26,7 +26,7 @@ class COPRBridge extends BridgeAbstract
         ],
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf(
             'https://copr.fedorainfracloud.org/coprs/%s/%s/builds/',
@@ -87,9 +87,7 @@ class COPRBridge extends BridgeAbstract
             $this->items[] = $item;
         }
 
-        usort($this->items, function ($a, $b) {
-            return strtotime($b['timestamp']) <=> strtotime($a['timestamp']);
-        });
+        usort($this->items, fn($a, $b): int => strtotime($b['timestamp']) <=> strtotime($a['timestamp']));
     }
 
     public function getName()
@@ -116,7 +114,7 @@ class COPRBridge extends BridgeAbstract
         return self::URI;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://copr.fedorainfracloud.org/static/favicon.ico';
     }

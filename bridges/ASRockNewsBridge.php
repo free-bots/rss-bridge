@@ -10,13 +10,13 @@ class ASRockNewsBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI . '/news/index.asp');
 
         $html = defaultLinkTo($html, self::URI . '/news/');
 
-        foreach ($html->find('div.inner > a') as $index => $a) {
+        foreach ($html->find('div.inner > a') as $a) {
             $item = [];
 
             $articlePath = $a->href;

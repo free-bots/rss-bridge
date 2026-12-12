@@ -115,7 +115,7 @@ class MarktplaatsBridge extends BridgeAbstract
     ];
     const CACHE_TIMEOUT = 900;
 
-    public function collectData()
+    public function collectData(): void
     {
         $query = '';
         $excludeGlobal = false;
@@ -194,7 +194,7 @@ class MarktplaatsBridge extends BridgeAbstract
     /**
      * Method can be used to scrape the subcategories from marktplaats
      */
-    private static function scrapeSubCategories()
+    private static function scrapeSubCategories(): array
     {
         $main = [];
         $main['Select a category'] = '';
@@ -234,12 +234,8 @@ class MarktplaatsBridge extends BridgeAbstract
 
     /**
      * Helper method to construct the array that could be used for categories
-     *
-     * @param $array
-     * @param $indent
-     * @return void
      */
-    private static function printArrayAsCode($array, $indent = 0)
+    private static function printArrayAsCode($array, $indent = 0): void
     {
         foreach ($array as $key => $value) {
             if (is_array($value)) {
@@ -254,7 +250,7 @@ class MarktplaatsBridge extends BridgeAbstract
         }
     }
 
-    private static function printScrapeArray()
+    private static function printScrapeArray(): void
     {
         $array = (MarktplaatsBridge::scrapeSubCategories());
 

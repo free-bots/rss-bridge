@@ -6,7 +6,7 @@ class ScientificAmericanBridge extends FeedExpander
     const NAME = 'Scientific American';
     const URI = 'https://www.scientificamerican.com/';
 
-    const CACHE_TIMEOUT = 60 * 60 * 1; // 1 hour
+    const CACHE_TIMEOUT = 60 * 60; // 1 hour
     const DESCRIPTION = 'All articles from the latest feed, plus articles in issues.';
 
     const PARAMETERS = [
@@ -27,7 +27,7 @@ class ScientificAmericanBridge extends FeedExpander
     const FEED = 'http://rss.sciam.com/ScientificAmerican-Global';
     const ISSUES = 'https://www.scientificamerican.com/archive/issues/';
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectIssues();
         $items = [
@@ -49,13 +49,14 @@ class ScientificAmericanBridge extends FeedExpander
         }
 
         if ($this->getInput('addContents') == 1) {
-            usort($this->items, function ($item1, $item2) {
-                return $item2['timestamp'] - $item1['timestamp'];
-            });
+            usort($this->items, fn($item1, $item2) => $item2['timestamp'] - $item1['timestamp']);
         }
     }
 
-    private function collectFeed()
+    /**
+     * @return mixed[]
+     */
+    private function collectFeed(): array
     {
         $this->collectExpandableDatas(self::FEED);
         $items = $this->items;
@@ -63,7 +64,10 @@ class ScientificAmericanBridge extends FeedExpander
         return $items;
     }
 
-    private function collectIssues()
+    /**
+     * @return mixed[]
+     */
+    private function collectIssues(): array
     {
         $html = getSimpleHTMLDOMCached(self::ISSUES);
         $content = $html->getElementById('app');
@@ -86,7 +90,7 @@ class ScientificAmericanBridge extends FeedExpander
         return $items;
     }
 
-    private function parseIssue($issue_link)
+    private function parseIssue($issue_link): array
     {
         $items = [];
         $html = getSimpleHTMLDOMCached($issue_link);

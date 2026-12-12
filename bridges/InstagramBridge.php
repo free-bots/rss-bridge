@@ -121,7 +121,7 @@ class InstagramBridge extends BridgeAbstract
         return $pk;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $directLink = !is_null($this->getInput('direct_links')) && $this->getInput('direct_links');
 
@@ -149,8 +149,6 @@ class InstagramBridge extends BridgeAbstract
             }
 
             switch ($this->getInput('media_type')) {
-                case 'all':
-                    break;
                 case 'video':
                     if ($media->__typename != 'GraphVideo' || !$media->is_video) {
                         continue 2;
@@ -166,6 +164,7 @@ class InstagramBridge extends BridgeAbstract
                         continue 2;
                     }
                     break;
+                case 'all':
                 default:
                     break;
             }
@@ -228,7 +227,7 @@ class InstagramBridge extends BridgeAbstract
     }
 
     // returns Sidecar(a post which has multiple media)'s contents and enclosures
-    protected function getInstagramSidecarData($uri, $postTitle, $mediaInfo, $textContent)
+    protected function getInstagramSidecarData($uri, $postTitle, $mediaInfo, $textContent): array
     {
         $enclosures = [];
         $content = '';
@@ -257,7 +256,7 @@ class InstagramBridge extends BridgeAbstract
     }
 
     // returns Video post's contents and enclosures
-    protected function getInstagramVideoData($uri, $mediaURI, $mediaInfo, $textContent)
+    protected function getInstagramVideoData($uri, $mediaURI, $mediaInfo, $textContent): array
     {
         $videoUrl = $mediaInfo->video_url ?? '';
 

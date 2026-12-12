@@ -30,7 +30,7 @@ class CorreioDaFeiraBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.correiodafeira.pt/wp-content/uploads/base_reporter-200x200.jpg';
     }
@@ -45,7 +45,7 @@ class CorreioDaFeiraBridge extends BridgeAbstract
         return self::URI . $this->getInput('feed');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf('https://www.correiodafeira.pt/categoria/%s', $this->getInput('feed'));
         $dom = getSimpleHTMLDOM($url);

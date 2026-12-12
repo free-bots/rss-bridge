@@ -17,12 +17,12 @@ class DemosBerlinBridge extends BridgeAbstract
         ]
     ]];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.berlin.de/i9f/r1/images/favicon/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://www.berlin.de/polizei/service/versammlungsbehoerde/versammlungen-aufzuege/index.php/index/all.json';
         $json = getContents($url);

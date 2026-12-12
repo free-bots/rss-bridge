@@ -45,7 +45,7 @@ class KitsuBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->getInput('number_of_items') > 0 && $this->getInput('number_of_items') < 20) {
             $pageSize = $this->getInput('number_of_items');
@@ -106,8 +106,6 @@ class KitsuBridge extends BridgeAbstract
             $this->items[] = $item;
         }
 
-        usort($this->items, function ($item1, $item2) {
-            return $item2['timestamp'] <=> $item1['timestamp'];
-        });
+        usort($this->items, fn($item1, $item2): int => $item2['timestamp'] <=> $item1['timestamp']);
     }
 }

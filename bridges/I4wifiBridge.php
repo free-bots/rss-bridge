@@ -26,7 +26,7 @@ class I4wifiBridge extends BridgeAbstract
      * extraction to the appropriate method (currently only `collectNews`).
      */
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI(), 86400);
 
@@ -101,7 +101,7 @@ class I4wifiBridge extends BridgeAbstract
      * @param object $article The article object.
      * @return array An array of image URLs.
      */
-    private function extractImages($article)
+    private function extractImages($article): array
     {
         // Notice: We can have zero or more images (though it should mostly be 1)
         $elements = $article->find('img');
@@ -121,9 +121,8 @@ class I4wifiBridge extends BridgeAbstract
      * Collects uri, timestamp, title, content and images in the news articles from the HTML and transforms to rss.
      *
      * @param object $html The HTML object.
-     * @return void
      */
-    private function collectNews($html)
+    private function collectNews($html): void
     {
         $articles = $html->find('.timeline-item.timeline-item-right')
             or throwServerException('No articles found! Layout might have changed!');

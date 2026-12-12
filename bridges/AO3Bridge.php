@@ -106,12 +106,10 @@ class AO3Bridge extends BridgeAbstract
         throw new \Exception('Failed to fetch URL');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         switch ($this->queriedContext) {
             case 'Bookmarks':
-                $this->collectList($this->getURI());
-                break;
             case 'List':
                 $this->collectList($this->getURI());
                 break;
@@ -125,7 +123,7 @@ class AO3Bridge extends BridgeAbstract
      * Feed for lists of works (e.g. recent works, search results, filtered tags,
      * bookmarks, series, collections).
      */
-    private function collectList($url)
+    private function collectList($url): void
     {
         $headers = self::HEADERS;
         $response = $this->getContentsWithFallback($url, $headers);
@@ -225,7 +223,7 @@ class AO3Bridge extends BridgeAbstract
     /**
      * Feed for recent chapters of a specific work.
      */
-    private function collectWork($url)
+    private function collectWork($url): void
     {
         $headers = self::HEADERS;
         $response = getContents($url . '/navigate', $headers);

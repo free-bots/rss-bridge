@@ -14,7 +14,7 @@ class BridgeImplementationTest extends TestCase
     /**
      * @dataProvider dataBridgesProvider
      */
-    public function testClassName($path)
+    public function testClassName($path): void
     {
         $this->setBridge($path);
         $this->assertTrue($this->className === ucfirst($this->className), 'class name must start with uppercase character');
@@ -25,7 +25,7 @@ class BridgeImplementationTest extends TestCase
     /**
      * @dataProvider dataBridgesProvider
      */
-    public function testClassType($path)
+    public function testClassType($path): void
     {
         $this->setBridge($path);
         $this->assertInstanceOf(BridgeAbstract::class, $this->bridge);
@@ -34,7 +34,7 @@ class BridgeImplementationTest extends TestCase
     /**
      * @dataProvider dataBridgesProvider
      */
-    public function testConstants($path)
+    public function testConstants($path): void
     {
         $this->setBridge($path);
 
@@ -55,7 +55,7 @@ class BridgeImplementationTest extends TestCase
     /**
      * @dataProvider dataBridgesProvider
      */
-    public function testParameters($path)
+    public function testParameters($path): void
     {
         $this->setBridge($path);
 
@@ -113,7 +113,7 @@ class BridgeImplementationTest extends TestCase
                 if (isset($options['required'])) {
                     $this->assertIsBool($options['required'], $field . ': invalid required');
 
-                    if ($options['required'] === true && isset($options['type'])) {
+                    if ($options['required'] && isset($options['type'])) {
                         switch ($options['type']) {
                             case 'list':
                             case 'checkbox':
@@ -160,7 +160,7 @@ class BridgeImplementationTest extends TestCase
     /**
      * @dataProvider dataBridgesProvider
      */
-    public function testMethodValues($path)
+    public function testMethodValues($path): void
     {
         $this->setBridge($path);
 
@@ -187,7 +187,7 @@ class BridgeImplementationTest extends TestCase
     /**
      * @dataProvider dataBridgesProvider
      */
-    public function testUri($path)
+    public function testUri($path): void
     {
         $this->setBridge($path);
 
@@ -204,7 +204,7 @@ class BridgeImplementationTest extends TestCase
         return $bridges;
     }
 
-    private function setBridge($path)
+    private function setBridge($path): void
     {
         $this->className = '\\' . basename($path, '.php');
         $this->assertTrue(class_exists($this->className), 'class ' . $this->className . ' doesn\'t exist');

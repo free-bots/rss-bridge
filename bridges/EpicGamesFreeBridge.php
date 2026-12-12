@@ -38,7 +38,7 @@ class EpicGamesFreeBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?';
         $params = [
@@ -69,7 +69,7 @@ class EpicGamesFreeBridge extends BridgeAbstract
             $item = [
                 'author' => $element['seller']['name'],
                 'content' => $element['description'],
-                'enclosures' => array_map(fn($item) => $item['url'] . '#.image', $element['keyImages']), // Force image usage.
+                'enclosures' => array_map(fn($item): string => $item['url'] . '#.image', $element['keyImages']), // Force image usage.
                 'timestamp' => strtotime($promo['startDate']),
                 'title' => $element['title'],
                 'uri' => $uri,
@@ -80,7 +80,6 @@ class EpicGamesFreeBridge extends BridgeAbstract
 
     public function getURI()
     {
-        $uri = parent::getURI() . $this->getInput('locale') . '/free-games';
-        return $uri;
+        return parent::getURI() . $this->getInput('locale') . '/free-games';
     }
 }

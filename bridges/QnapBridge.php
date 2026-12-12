@@ -13,7 +13,7 @@ DESCRIPTION;
 
     const MAINTAINER = 'dvikan';
 
-    public function collectData()
+    public function collectData(): void
     {
         $thisYear = date('Y');
         $url = sprintf('https://www.qnap.com/api/v1/articles/security-news?locale=fr-fr&year=%s&page=1', $thisYear);
@@ -27,8 +27,6 @@ DESCRIPTION;
             $item['content'] = $image . '<br><br>' . $post->desc;
             $this->items[] = $item;
         }
-        usort($this->items, function ($a, $b) {
-            return $a['timestamp'] < $b['timestamp'];
-        });
+        usort($this->items, fn($a, $b): bool => $a['timestamp'] < $b['timestamp']);
     }
 }

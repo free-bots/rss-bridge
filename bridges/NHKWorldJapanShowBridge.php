@@ -204,12 +204,12 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www3.nhk.or.jp/nhkworld/common/site_images/nw_webapp.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $lang = $this->getInput('language');
         $show = $this->getInput('show');
@@ -303,14 +303,7 @@ class NHKWorldJapanShowBridge extends BridgeAbstract
     protected function getLocaleString($string)
     {
         $language = $this->getInput('language');
-        if (isset(self::$labels[$string][$language])) {
-            return self::$labels[$string][$language];
-        }
 
-        if (isset(self::$labels[$string]['en'])) {
-            return self::$labels[$string]['en'];
-        }
-
-        return '';
+        return self::$labels[$string][$language] ?? self::$labels[$string]['en'] ?? '';
     }
 }

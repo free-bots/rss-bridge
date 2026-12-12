@@ -78,7 +78,6 @@ class SkimfeedBridge extends BridgeAbstract
                         'Mashable' => '/news/mashable.html',
                         'Ad Week' => '/news/ad-week.html',
                         'The Chive' => '/news/the-chive.html',
-                        'BoingBoing' => '/news/boingboing.html',
                         'Vice' => '/news/vice.html',
                         'ClientsFromHell' => '/news/clientsfromhell.html',
                         'How Stuff Works' => '/news/how-stuff-works.html',
@@ -507,7 +506,7 @@ class SkimfeedBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // enable to export parameter lists
         // $this->exportBoxChannels(); die;
@@ -559,7 +558,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function extractFeed($html, $author)
+    private function extractFeed($html, $author): void
     {
         $articles = $html->find('li')
             or throwServerException('Could not find articles!');
@@ -597,7 +596,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function extractHotTopics($html)
+    private function extractHotTopics($html): void
     {
         $topics = $html->find('#popbox ul li')
             or throwServerException('Could not find topics!');
@@ -621,7 +620,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function extractCustomFeed($html)
+    private function extractCustomFeed($html): void
     {
         $boxes = $html->find('#boxx .boxes')
             or throwServerException('Could not find boxes!');
@@ -662,7 +661,7 @@ class SkimfeedBridge extends BridgeAbstract
      *
      * Returns the 'box' array from the source site
      */
-    private function exportBoxChannels()
+    private function exportBoxChannels(): void
     {
         $html = getSimpleHTMLDOMCached(static::URI);
 
@@ -718,7 +717,7 @@ EOD;
      *
      * Returns the 'techs' array from the source site
      */
-    private function exportTechChannels()
+    private function exportTechChannels(): void
     {
         $html = getSimpleHTMLDOMCached(static::URI);
 
@@ -794,7 +793,7 @@ EOD;
     /**
      * Checks if the reported skimfeed version is compatible
      */
-    private function isCompatible($html)
+    private function isCompatible($html): bool
     {
         $title = $html->find('title', 0);
 

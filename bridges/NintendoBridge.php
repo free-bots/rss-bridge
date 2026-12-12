@@ -460,7 +460,7 @@ class NintendoBridge extends XPathAbstract
     private string $lastId = '';
     private ?string $currentCategory = '';
 
-    private function getCurrentCategory()
+    private function getCurrentCategory(): string
     {
         if (empty($this->currentCategory)) {
             $category = $this->getInput('category');
@@ -469,7 +469,7 @@ class NintendoBridge extends XPathAbstract
         return $this->currentCategory;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.nintendo.com/eu/media/images/01_website_elements/icons/favicon.ico';
     }
@@ -524,7 +524,7 @@ class NintendoBridge extends XPathAbstract
         return 'string("' . $categoryName . '")';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $category = $this->getCurrentCategory();
         if ('all' === $category) {

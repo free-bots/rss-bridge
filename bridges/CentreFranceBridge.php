@@ -53,7 +53,7 @@ class CentreFranceBridge extends BridgeAbstract
         'août' => 8, 'septembre' => 9, 'octobre' => 10, 'novembre' => 11, 'décembre' => 12
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $value = $this->getInput('limit');
         if (is_numeric($value) && (int)$value >= 0) {
@@ -183,7 +183,7 @@ class CentreFranceBridge extends BridgeAbstract
 
         $articleTags = $html->find('#content>div.flex+div.grid section>.bg-gray-light>a.border-gray-dark');
         if (is_array($articleTags)) {
-            $item['categories'] = array_map(static fn ($articleTag) => html_entity_decode($articleTag->innertext), $articleTags);
+            $item['categories'] = array_map(static fn ($articleTag): string => html_entity_decode($articleTag->innertext), $articleTags);
         }
 
         $explode = explode('_', $uri);
@@ -194,9 +194,7 @@ class CentreFranceBridge extends BridgeAbstract
             $item['uid'] = $uid;
         }
 
-        if (!isset($item['content'])) {
-            $item['content'] = '';
-        }
+        $item['content'] ??= '';
 
         // If the article is a "grand format", we use another parsing strategy
         if ($item['content'] === '' && $html->find('article') !== []) {

@@ -1092,7 +1092,7 @@ class BookMyShowBridge extends BridgeAbstract
     // The city information is passed via a cookie
     const URL_PREFIX = 'https://in.bookmyshow.com/serv/getData?cmd=QUICKBOOK&type=';
 
-    public function collectData()
+    public function collectData(): void
     {
         $city = $this->getInput('city');
         $category = $this->getInput('category');
@@ -1110,14 +1110,12 @@ class BookMyShowBridge extends BridgeAbstract
 
         foreach ($data as $event) {
             $item = $this->generateEventData($event, $category);
-            if ($item and $this->matchesFilters($category, $event)) {
+            if ($item and $this->matchesFilters($event)) {
                 $this->items[] = $item;
             }
         }
 
-        usort($this->items, function ($a, $b) {
-            return $b['timestamp'] - $a['timestamp'];
-        });
+        usort($this->items, fn($a, $b) => $b['timestamp'] - $a['timestamp']);
 
         $this->items = array_slice($this->items, 0, 15);
     }
@@ -1127,7 +1125,7 @@ class BookMyShowBridge extends BridgeAbstract
         return self::URL_PREFIX . $category;
     }
 
-    private function getDatesHtml($dates)
+    private function getDatesHtml($dates): string
     {
         $tz = new DateTimeZone(self::TIMEZONE);
         $firstDate = DateTime::createFromFormat('Ymd', $dates[0]['ShowDateCode'], $tz)
@@ -1165,11 +1163,11 @@ class BookMyShowBridge extends BridgeAbstract
      * Generates a simple Venue HTML, even for multiple venues
      * spread across multiple dates as a description list.
      */
-    private function generateVenueHtml($venues)
+    private function generateVenueHtml($venues): string
     {
         $html = '<h3>Venues</h3><table><thead><tr><th>Venue</th><th>Directions</th></tr></thead><tbody>';
 
-        foreach ($venues as $i => $venueData) {
+        foreach ($venues as $venueData) {
             $venueName = $venueData['VenueName'];
             $address = $venueData['VenueAddress'];
             $lat = $venueData['VenueLatitude'];
@@ -1186,7 +1184,7 @@ class BookMyShowBridge extends BridgeAbstract
      * Generates a simple Table with event Data
      * @todo Add support for jsonGenre as a tags row
      */
-    private function generateEventDetailsTable($event, $headers = self::TABLE_HEADERS)
+    private function generateEventDetailsTable($event, $headers = self::TABLE_HEADERS): string
     {
         $table = '';
         foreach ($headers as $key => $header) {
@@ -1213,7 +1211,7 @@ EOT;
         return "<table>$table</table>";
     }
 
-    private function generateStandardHtml($event)
+    private function generateStandardHtml($event): string
     {
         $table = $this->generateEventDetailsTable($event);
 
@@ -1280,7 +1278,7 @@ EOT;
         return $html;
     }
 
-    private function generateMovieHtml($eventGroup)
+    private function generateMovieHtml($eventGroup): string
     {
         $data = $eventGroup['ChildEvents'][0];
         $table = $this->generateEventDetailsTable($data, self::MOVIE_TABLE_HEADERS);
@@ -1312,7 +1310,7 @@ EOT;
         return self::URI . '/movies/' . $eventGroup['EventURLTitle'] . '/' . $eventGroup['EventCode'];
     }
 
-    private function generateMoviesData($eventGroup)
+    private function generateMoviesData($eventGroup): array
     {
         // Additional data picked up from the first Child Event
         $data = $eventGroup['ChildEvents'][0];
@@ -1377,7 +1375,7 @@ EOT;
      * Check if this is an online event. We can't rely on
      * EventIsWebView, since that is set to Y for everything
      */
-    private function isEventOnline($event)
+    private function isEventOnline($event): bool
     {
         if (isset($event['arrVenues']) && count($event['arrVenues']) === 1) {
             if (preg_match('/(Online|Zoom)/i', $event['arrVenues'][0]['VenueName'])) {
@@ -1408,7 +1406,7 @@ EOT;
     /**
      * Currently only checks if the language filter matches
      */
-    private function matchesFilters($category, $event)
+    private function matchesFilters($event)
     {
         return $this->matchesLanguage() and $this->matchesOnline($event);
     }
@@ -1440,7 +1438,7 @@ EOT;
      * @param  string $city City Code
      * @return array list of headers
      */
-    private function makeHeaders($city)
+    private function makeHeaders($city): array
     {
         $uniqid = uniqid();
         $rgn = urlencode("|Code=$city|");

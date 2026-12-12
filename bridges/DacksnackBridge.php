@@ -31,7 +31,7 @@ class DacksnackBridge extends BridgeAbstract
         ];
 
         // Split the date string into parts
-        list($day, $monthName, $year) = explode(' ', $dateString);
+        [$day, $monthName, $year] = explode(' ', $dateString);
 
         // Convert month name to month number
         $month = $monthNames[$monthName];
@@ -41,16 +41,11 @@ class DacksnackBridge extends BridgeAbstract
 
         // Create a DateTime object
         $dateValue = new DateTime($formattedDate);
-
-        if ($dateValue) {
-            $dateValue->setTime(0, 0); // Set time to 00:00
-            return $dateValue->getTimestamp();
-        }
-
-        return $dateValue ? $dateValue->getTimestamp() : false;
+        $dateValue->setTime(0, 0); // Set time to 00:00
+        return $dateValue->getTimestamp();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $NEWSURL = self::URI;
         $html = getSimpleHTMLDOMCached($NEWSURL, 18000);

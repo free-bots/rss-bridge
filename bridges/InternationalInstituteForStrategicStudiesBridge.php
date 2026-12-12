@@ -12,7 +12,7 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
     const TEMPLATE_ID = ['BlogArticlePage', 'BlogPage'];
     const COMPONENT_ID = '9b0c6919-c78b-4910-9be9-d73e6ee40e50';
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = 'https://www.iiss.org/api/filteredlist/filter';
         $opts = [
@@ -41,9 +41,7 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
                 'uri' => self::URI . $record->Link,
                 'title' => $record->Heading,
                 'categories' => [$record->Topic],
-                'author' => join(', ', array_map(function ($author) {
-                    return $author->Name;
-                }, $record->Authors)),
+                'author' => join(', ', array_map(fn($author) => $author->Name, $record->Authors)),
                 'timestamp' => DateTime::createFromFormat('jS F Y', $record->Date)->format('U'),
                 'content' => $content,
                 'enclosures' => $enclosures
@@ -51,7 +49,7 @@ class InternationalInstituteForStrategicStudiesBridge extends BridgeAbstract
         }
     }
 
-    private function getContents($uri)
+    private function getContents($uri): array
     {
         $html = getSimpleHTMLDOMCached($uri);
         $body = $html->find('body', 0);

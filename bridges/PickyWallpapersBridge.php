@@ -30,7 +30,7 @@ class PickyWallpapersBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $lastpage = 1;
         $num = 0;
@@ -76,14 +76,13 @@ class PickyWallpapersBridge extends BridgeAbstract
     {
         if (!is_null($this->getInput('s')) && !is_null($this->getInput('r')) && !is_null($this->getInput('c'))) {
             $subcategory = $this->getInput('s');
-            $link = self::URI
+
+            return self::URI
             . $this->getInput('r')
             . '/'
             . $this->getInput('c')
             . '/'
             . $subcategory;
-
-            return $link;
         }
 
         return parent::getURI();

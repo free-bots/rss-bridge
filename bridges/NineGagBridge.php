@@ -128,9 +128,9 @@ class NineGagBridge extends BridgeAbstract
     const MIN_NBR_PAGE = 1;
     const MAX_NBR_PAGE = 6;
 
-    protected $p = null;
+    protected $p;
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf(
             '%sv1/group-posts/group/%s/type/%s?',
@@ -311,13 +311,12 @@ class NineGagBridge extends BridgeAbstract
         }
 
         $content = join('</div><div>', $contents);
-        $content = sprintf(
+
+        return sprintf(
             '<%1$s>%2$s</%1$s>',
             'div',
             $content
         );
-
-        return $content;
     }
 
     protected static function getRichText($text = '')

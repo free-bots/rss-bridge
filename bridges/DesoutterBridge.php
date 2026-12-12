@@ -147,7 +147,7 @@ class DesoutterBridge extends BridgeAbstract
         return isset($this->title) ? $this->title . ' - ' . parent::getName() : parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // Uncomment to generate list of languages automtically (dev mode)
         /*
@@ -202,7 +202,7 @@ class DesoutterBridge extends BridgeAbstract
      * on the 'Corporate' site.
      * @return void
      */
-    private function extractNewsLanguages()
+    private function extractNewsLanguages(): void
     {
         $html = getSimpleHTMLDOMCached('https://www.desouttertools.com/about-desoutter/news-events');
 
@@ -228,7 +228,7 @@ class DesoutterBridge extends BridgeAbstract
      * on the 'Corporate' site.
      * @return void
      */
-    private function extractIndustryLanguages()
+    private function extractIndustryLanguages(): void
     {
         $html = getSimpleHTMLDOMCached('https://www.desouttertools.com/industry-4-0/news');
 

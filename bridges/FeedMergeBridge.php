@@ -45,7 +45,7 @@ class FeedMergeBridge extends FeedExpander
     /**
      * TODO: Consider a strategy which produces a shorter feed url
      */
-    public function collectData()
+    public function collectData(): void
     {
         $limit = (int)($this->getInput('limit') ?: 99);
         $excludeHost = $this->getInput('dedup_exclude_host');
@@ -75,7 +75,7 @@ class FeedMergeBridge extends FeedExpander
         }
 
         // Sort by timestamp, uri, title in descending order
-        usort($this->items, function ($a, $b) {
+        usort($this->items, function ($a, $b): int {
             $t1 = $a['timestamp'] ?? $a['uri'] ?? $a['title'];
             $t2 = $b['timestamp'] ?? $b['uri'] ?? $b['title'];
             return $t2 <=> $t1;
@@ -104,7 +104,7 @@ class FeedMergeBridge extends FeedExpander
         $this->items = array_slice($this->items, 0, $limit);
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://cdn.jsdelivr.net/npm/famfamfam-silk@1.0.0/dist/png/folder_feed.png';
     }

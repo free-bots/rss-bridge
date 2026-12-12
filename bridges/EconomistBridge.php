@@ -79,7 +79,7 @@ class EconomistBridge extends FeedExpander
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         // get if topics or blogs were selected and store the selected category
         switch ($this->queriedContext) {
@@ -130,7 +130,7 @@ class EconomistBridge extends FeedExpander
         }
         if ($article) {
             $elem = $article->find('div', 0);
-            list($content, $audio_url) = $this->processContent($dom, $elem);
+            [$content, $audio_url] = $this->processContent($dom, $elem);
             $item['content'] = $content;
             if ($audio_url != null) {
                 $item['enclosures'] = [$audio_url];
@@ -139,7 +139,7 @@ class EconomistBridge extends FeedExpander
         return $item;
     }
 
-    private function processContent($html, $elem)
+    private function processContent($html, $elem): array
     {
         // Remove extra styles
         $styles = $elem->find('style');

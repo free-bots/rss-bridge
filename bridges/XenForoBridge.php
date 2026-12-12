@@ -72,7 +72,7 @@ class XenForoBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->threadurl = filter_var(
             $this->getInput('url'),
@@ -83,8 +83,6 @@ class XenForoBridge extends BridgeAbstract
         if ($this->threadurl === false) {
             throwClientException('The URL you provided is invalid!');
         }
-
-        $urlparts = parse_url($this->threadurl, PHP_URL_SCHEME);
 
         // Scheme must be "http" or "https"
         if (preg_match('/http[s]{0,1}/', parse_url($this->threadurl, PHP_URL_SCHEME)) == false) {
@@ -148,9 +146,7 @@ class XenForoBridge extends BridgeAbstract
                 break;
         }
 
-        usort($this->items, function ($a, $b) {
-            return $b['timestamp'] <=> $a['timestamp'];
-        });
+        usort($this->items, fn($a, $b): int => $b['timestamp'] <=> $a['timestamp']);
 
         $this->items = array_slice($this->items, 0, $this->getInput('limit'));
     }
@@ -160,7 +156,7 @@ class XenForoBridge extends BridgeAbstract
      * @param $html A simplehtmldom object
      * @param $url The url from which $html was loaded
      */
-    private function extractThreadPostsV1($html, $url)
+    private function extractThreadPostsV1($html, $url): void
     {
         $lang = $html->find('html', 0)->lang;
 
@@ -247,7 +243,7 @@ class XenForoBridge extends BridgeAbstract
         }
     }
 
-    private function extractThreadPostsV2($html, $url)
+    private function extractThreadPostsV2($html, $url): void
     {
         $lang = $html->find('html', 0)->lang;
 
@@ -282,7 +278,7 @@ class XenForoBridge extends BridgeAbstract
         }
     }
 
-    private function extractPagesV1($html)
+    private function extractPagesV1($html): void
     {
         // A navigation bar becomes available if the number of posts grows too
         // high. When this happens we need to load further pages (from last backwards)
@@ -318,7 +314,7 @@ class XenForoBridge extends BridgeAbstract
         }
     }
 
-    private function extractPagesV2($html)
+    private function extractPagesV2($html): void
     {
         // A navigation bar becomes available if the number of posts grows too
         // high. When this happens we need to load further pages (from last backwards)

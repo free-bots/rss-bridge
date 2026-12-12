@@ -11,15 +11,13 @@ class ParameterValidator
 
         foreach ($input as $name => $value) {
             $registered = false;
-            foreach ($parameters as $contextName => $contextParameters) {
+            foreach ($parameters as $contextParameters) {
                 if (!array_key_exists($name, $contextParameters)) {
                     continue;
                 }
                 $registered = true;
-                if (!isset($contextParameters[$name]['type'])) {
-                    // Default type is text
-                    $contextParameters[$name]['type'] = 'text';
-                }
+                // Default type is text
+                $contextParameters[$name]['type'] ??= 'text';
 
                 switch ($contextParameters[$name]['type']) {
                     case 'number':
@@ -156,7 +154,7 @@ class ParameterValidator
         }
         if (!in_array($filteredValue, $expectedValues)) {
             // Check sub-values?
-            foreach ($expectedValues as $subName => $subValue) {
+            foreach ($expectedValues as $subValue) {
                 if (is_array($subValue) && in_array($filteredValue, $subValue)) {
                     return $filteredValue;
                 }

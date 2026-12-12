@@ -24,14 +24,13 @@ class AirBreizhBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.airbreizh.asso.fr/voy_content/uploads/2017/11/favicon.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
-        $html = '';
         $html = getSimpleHTMLDOM(static::URI . 'publications/?fwp_publications_thematiques=' . $this->getInput('theme'));
 
         foreach ($html->find('article') as $article) {

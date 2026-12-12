@@ -45,7 +45,7 @@ Returns feeds for bug comments';
         return self::URI . '/images/favicon.ico';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $limit = $this->getInput('limit');
         $sorting = $this->getInput('sorting');
@@ -114,7 +114,6 @@ Returns feeds for bug comments';
                 return parent::getURI()
                 . '/show_bug.cgi?id='
                 . $this->getInput('id');
-                break;
             default:
                 return parent::getURI();
         }
@@ -130,7 +129,6 @@ Returns feeds for bug comments';
                 . $this->bugdesc
                 . ' - '
                 . parent::getName();
-                break;
             default:
                 return parent::getName();
         }

@@ -82,7 +82,7 @@ class ModifyBridge extends FeedExpander
         ],
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getInput('url');
         if (!Url::validate($url)) {
@@ -172,10 +172,5 @@ class ModifyBridge extends FeedExpander
             return $url;
         }
         return parent::getURI();
-    }
-
-    public function getName()
-    {
-        return parent::getName();
     }
 }

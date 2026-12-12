@@ -68,7 +68,6 @@ class GithubTrendingBridge extends BridgeAbstract
                     'Boo' => 'boo',
                     'Brainfuck' => 'brainfuck',
                     'Brightscript' => 'brightscript',
-                    'Zeek' => 'zeek',
                     'C' => 'c',
                     'C#' => 'c%23',     // already URL encoded
                     'C++' => 'c++',
@@ -528,7 +527,6 @@ class GithubTrendingBridge extends BridgeAbstract
                     'Vim script' => 'vim-script',
                     'Vim Snippet' => 'vim-snippet',
                     'Visual Basic .NET' => 'visual-basic-.net',
-                    'Visual Basic .NET' => 'visual-basic-.net',
                     'Volt' => 'volt',
                     'Vue' => 'vue',
                     'Wavefront Material' => 'wavefront-material',
@@ -595,7 +593,7 @@ class GithubTrendingBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->constructUrl();
         $html = getSimpleHTMLDOM($url);

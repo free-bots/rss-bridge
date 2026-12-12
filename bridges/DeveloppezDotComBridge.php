@@ -166,7 +166,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Grabs the RSS item from Developpez.com
      */
-    public function collectData()
+    public function collectData(): void
     {
         $url = $this->getRssUrl();
         $this->collectExpandableDatas($url, 20);
@@ -360,7 +360,7 @@ class DeveloppezDotComBridge extends FeedExpander
     /**
      * Retrieve all video url in the article
      */
-    private function getAllVideoUrl($item)
+    private function getAllVideoUrl($item): array
     {
         // Array of video url
         $url = [];

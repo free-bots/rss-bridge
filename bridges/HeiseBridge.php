@@ -102,7 +102,7 @@ class HeiseBridge extends FeedExpander
     ]];
     const LIMIT = 5;
 
-    public function setInput(array $input)
+    public function setInput(array $input): void
     {
         // Reject discontinued feeds before validation can fall back to the default category.
         $discontinuedFeeds = [
@@ -150,7 +150,7 @@ class HeiseBridge extends FeedExpander
         parent::setInput($input);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(
             $this->getInput('category'),
@@ -231,14 +231,9 @@ class HeiseBridge extends FeedExpander
 
             $authors = $header->find('.creator__names .creator__name');
             if ($authors) {
-                $item['author'] = implode(', ', array_map(function ($e) {
-                    return $e->plaintext;
-                }, $authors));
+                $item['author'] = implode(', ', array_map(fn($e) => $e->plaintext, $authors));
             }
         }
-
-        //fix for embbedded youtube-videos
-        $oldlink = '';
         foreach ($article->find('div.video__yt-container') as &$ytvideo) {
             $ytResult = handleYoutube($ytvideo->innertext);
             if ($ytResult) {
@@ -253,7 +248,7 @@ class HeiseBridge extends FeedExpander
         }
 
         // strip p tags inside of figcaption to avoid doubling it
-        foreach ($article->find('figcaption p') as $key => $elem) {
+        foreach ($article->find('figcaption p') as $elem) {
             $elem->outertext = $elem->plaintext;
             $reloadneeded = 1;
         }

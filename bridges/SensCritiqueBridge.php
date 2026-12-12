@@ -32,9 +32,8 @@ class SensCritiqueBridge extends BridgeAbstract
         ]
     ]];
 
-    public function collectData()
+    public function collectData(): void
     {
-        $categories = [];
         foreach (self::PARAMETERS[$this->queriedContext] as $category => $properties) {
             if ($this->getInput($category)) {
                 $uri = self::URI;
@@ -64,7 +63,7 @@ class SensCritiqueBridge extends BridgeAbstract
         }
     }
 
-    private function extractDataFromList($list)
+    private function extractDataFromList($list): void
     {
         if ($list === null) {
             throwClientException('Cannot extract data from list');

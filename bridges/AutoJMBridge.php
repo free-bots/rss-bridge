@@ -37,7 +37,6 @@ class AutoJMBridge extends BridgeAbstract
         switch ($this->queriedContext) {
             case 'Afficher les offres de véhicules disponible sur la recheche AutoJM':
                 return 'AutoJM | Recherche de véhicules';
-            break;
             default:
                 return parent::getName();
         }
@@ -48,13 +47,12 @@ class AutoJMBridge extends BridgeAbstract
         switch ($this->queriedContext) {
             case 'Afficher les offres de véhicules disponible sur la recheche AutoJM':
                 return self::URI . $this->getInput('url');
-            break;
             default:
                 return self::URI;
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // Get the number of result for this search
         $search_url = self::URI . $this->getInput('url') . '&open=energy&onlyFilters=false';

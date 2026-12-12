@@ -47,12 +47,12 @@ class FarsideNitterBridge extends FeedExpander
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->getRSS();
     }
 
-    private function getRSS($attempt = 0)
+    private function getRSS($attempt = 0): void
     {
         try {
             $this->collectExpandableDatas(self::URI . $this->getInput('username') . '/rss');

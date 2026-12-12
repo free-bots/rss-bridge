@@ -76,7 +76,7 @@ class KleinanzeigenBridge extends BridgeAbstract
         ],
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://www.kleinanzeigen.de/favicon.ico';
     }
@@ -93,7 +93,7 @@ class KleinanzeigenBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         if ($this->queriedContext === 'By profile') {
             for ($i = 1; $i <= $this->getInput('pages'); $i++) {
@@ -150,7 +150,7 @@ class KleinanzeigenBridge extends BridgeAbstract
         return count($elements) > 0;
     }
 
-    private function addItem($element)
+    private function addItem($element): void
     {
         $item = [];
 

@@ -134,9 +134,7 @@ class CssSelectorBridge extends BridgeAbstract
     {
         if (!empty($url_pattern)) {
             $url_pattern = '/' . str_replace('/', '\/', $url_pattern) . '/';
-            $links = array_filter($links, function ($url) use ($url_pattern) {
-                return preg_match($url_pattern, $url) === 1;
-            });
+            $links = array_filter($links, fn($url): bool => preg_match($url_pattern, $url) === 1);
         }
 
         if ($limit > 0 && count($links) > $limit) {
@@ -156,8 +154,7 @@ class CssSelectorBridge extends BridgeAbstract
         if (is_string($page)) {
             $page = getSimpleHTMLDOMCached($page);
         }
-        $title = html_entity_decode($page->find('title', 0)->plaintext);
-        return $title;
+        return html_entity_decode($page->find('title', 0)->plaintext);
     }
 
     /**

@@ -22,18 +22,18 @@ class PinterestBridge extends FeedExpander
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://s.pinimg.com/webapp/style/images/favicon-9f8f9adf.png';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas($this->getURI() . '.rss');
         $this->fixLowRes();
     }
 
-    private function fixLowRes()
+    private function fixLowRes(): void
     {
         $newitems = [];
         $pattern = '/https\:\/\/i\.pinimg\.com\/[a-zA-Z0-9]*x\//';

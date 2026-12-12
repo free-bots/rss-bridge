@@ -8,11 +8,11 @@ class UsesTechbridge extends BridgeAbstract
     const MAINTAINER  = 'jummo4@yahoo.de';
     const MAX_ITEM      = 100; # Maximum items to loop through which works fast enough on my computer
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM(self::URI);
 
-        foreach ($html->find('div[class=PersonInner]') as $index => $a) {
+        foreach ($html->find('div[class=PersonInner]') as $a) {
             $item = []; // Create an empty item
             $articlePath = $a->find('a[class=displayLink]', 0)->href;
             $item['title'] = $a->find('img', 0)->getAttribute('alt');

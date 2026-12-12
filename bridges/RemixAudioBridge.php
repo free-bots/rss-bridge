@@ -21,10 +21,10 @@ class RemixAudioBridge extends BridgeAbstract
         ]
     ];
 
-    private $feedTitle = null;
-    private $feedIcon = null;
+    private $feedTitle;
+    private $feedIcon;
 
-    public function collectData()
+    public function collectData(): void
     {
         $html = getSimpleHTMLDOM($this->getURI());
         $user = $this->getUser($html);
@@ -82,7 +82,7 @@ class RemixAudioBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    private function getUser($html)
+    private function getUser($html): array
     {
         return [
             'avatar' => $html->find('.cover-avatar img', 0)->src,

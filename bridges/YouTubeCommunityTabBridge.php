@@ -55,7 +55,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
         return null;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         if (is_null($this->getInput('username')) === false) {
             try {
@@ -171,7 +171,7 @@ class YouTubeCommunityTabBridge extends BridgeAbstract
     /**
      * Check if channel has a posts tab
      */
-    private function hasPostsTab($json)
+    private function hasPostsTab($json): bool
     {
         foreach ($json->contents->twoColumnBrowseResultsRenderer->tabs as $tab) {
             if (
@@ -320,7 +320,7 @@ EOD;
         }
 
         // ensure all URLs are made clickable
-        $url = $url ?? $content;
+        $url ??= $content;
 
         if (filter_var($url, FILTER_VALIDATE_URL)) {
             return '<a href="' . $url . '" target="_blank">' . $content . '</a>';

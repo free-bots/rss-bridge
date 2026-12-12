@@ -44,7 +44,7 @@ class ABolaBridge extends BridgeAbstract
         ]
     ];
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return 'https://abola.pt/img/icons/favicon-96x96.png';
     }
@@ -59,7 +59,7 @@ class ABolaBridge extends BridgeAbstract
         return self::URI . $this->getInput('feed');
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $url = sprintf('https://abola.pt/%s', $this->getInput('feed'));
         $dom = getSimpleHTMLDOM($url);

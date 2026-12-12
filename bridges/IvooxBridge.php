@@ -30,7 +30,7 @@ class IvooxBridge extends BridgeAbstract
         $episode_description,
         $publication_date,
         $episode_duration
-    ) {
+    ): void {
         $item = [];
         $item['title'] = htmlspecialchars_decode($podcast_name . ': ' . $episode_title);
         $item['author'] = $author_name;
@@ -42,7 +42,7 @@ class IvooxBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function ivBridgeParseHtmlListing($html)
+    private function ivBridgeParseHtmlListing($html): void
     {
         $limit = 4;
         $count = 0;
@@ -97,14 +97,12 @@ class IvooxBridge extends BridgeAbstract
         }
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         // store locale, change to spanish
         $originalLocales = explode(';', setlocale(LC_ALL, 0));
         setlocale(LC_ALL, 'es_ES.utf8');
 
-        $xml = '';
-        $html = '';
         $url_feed = '';
         if ($this->getInput('s')) { /* Search  modes */
             $this->request = str_replace(' ', '-', $this->getInput('s'));

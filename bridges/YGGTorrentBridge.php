@@ -84,7 +84,7 @@ class YGGTorrentBridge extends BridgeAbstract
         ]
     ];
 
-    public function collectData()
+    public function collectData(): void
     {
         $catInfo = explode('.', $this->getInput('cat'));
         $category = $catInfo[0];
@@ -148,7 +148,7 @@ class YGGTorrentBridge extends BridgeAbstract
         return implode('/', $url);
     }
 
-    private function collectTorrentData($url)
+    private function collectTorrentData($url): array
     {
         $page = defaultLinkTo(getSimpleHTMLDOMCached($url), self::URI);
         $author = $page->find('.informations tr', 5)->find('td', 1)->plaintext;

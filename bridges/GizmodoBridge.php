@@ -17,9 +17,6 @@ class GizmodoBridge extends FeedExpander
         $this->handleFigureTags($html);
         $this->handleIframeTags($html);
 
-        // Get header image
-        $image = $html->find('meta[property="og:image"]', 0)->content;
-
         $item['content'] = $html->find('div.js_post-content', 0)->innertext ?? '';
 
         // Get categories
@@ -31,12 +28,12 @@ class GizmodoBridge extends FeedExpander
         return $item;
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->collectExpandableDatas(self::URI . '/rss', 20);
     }
 
-    private function stripTags($html)
+    private function stripTags($html): void
     {
         foreach ($html->find('aside') as $aside) {
             $aside->outertext = '';
@@ -51,9 +48,9 @@ class GizmodoBridge extends FeedExpander
         }
     }
 
-    private function handleFigureTags($html)
+    private function handleFigureTags($html): void
     {
-        foreach ($html->find('figure') as $index => $figure) {
+        foreach ($html->find('figure') as $figure) {
             if (isset($figure->attr['data-id'])) {
                 $id = $figure->attr['data-id'];
                 $format = $figure->attr['data-format'];
@@ -72,7 +69,7 @@ EOD;
         }
     }
 
-    private function handleIframeTags($html)
+    private function handleIframeTags($html): void
     {
         foreach ($html->find('iframe') as $iframe) {
             $iframe->src = urljoin($this->getURI(), $iframe->src);

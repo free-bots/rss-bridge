@@ -94,7 +94,7 @@ class NordbayernBridge extends BridgeAbstract
         ]
     ];
 
-    public function setInput(array $input)
+    public function setInput(array $input): void
     {
         // Translate legacy parameter names so existing feed URLs keep working.
         if (isset($input['hideNNPlus'])) {
@@ -110,7 +110,7 @@ class NordbayernBridge extends BridgeAbstract
         parent::setInput($input);
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $region = $this->getInput('region');
         if ($region !== 'nurnberg' && $region !== 'fuerth' && $region !== 'erlangen') {
@@ -178,8 +178,7 @@ class NordbayernBridge extends BridgeAbstract
         }
         $teaser = $teaser->plaintext;
         $teaser = preg_replace('/[ ]{2,}/', ' ', $teaser);
-        $teaser = '<p class="article__teaser">' . $teaser . '</p>';
-        return $teaser;
+        return '<p class="article__teaser">' . $teaser . '</p>';
     }
 
     private function getArticle(string $link): array

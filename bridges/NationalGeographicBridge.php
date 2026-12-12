@@ -60,10 +60,9 @@ class NationalGeographicBridge extends BridgeAbstract
     private function getAPIURL($id)
     {
         $context = preg_replace('/\s*/m', '', self::CONTEXT);
-        $url = 'https://www.nationalgeographic.com/proxy/hub?context='
+        return 'https://www.nationalgeographic.com/proxy/hub?context='
                         . $context . '&id=' . $id
                         . '&moduleType=InfiniteFeedModule&_xhr=pageContent';
-        return $url;
     }
 
     public function collectData()
@@ -94,7 +93,7 @@ class NationalGeographicBridge extends BridgeAbstract
         return array_search($topic, static::PARAMETERS[self::CONTEXT_BY_TOPIC][self::PARAMETER_TOPIC]['values']);
     }
 
-    private function collectMagazine()
+    private function collectMagazine(): void
     {
         $stories = [];
 
@@ -112,7 +111,7 @@ class NationalGeographicBridge extends BridgeAbstract
         }
     }
 
-    private function collectLatestStories()
+    private function collectLatestStories(): void
     {
         $stories = [];
 
@@ -130,9 +129,8 @@ class NationalGeographicBridge extends BridgeAbstract
         }
     }
 
-    private function addStory($story)
+    private function addStory($story): void
     {
-        $title = 'Unknown title';
         $content = '';
         $story_type = '';
         $uri = '';
@@ -146,7 +144,6 @@ class NationalGeographicBridge extends BridgeAbstract
         if (isset($story['description'])) {
             $content = '<p>' . $story['description'] . '</p>';
         }
-        $title = $story['title'];
         $item['uri'] = $uri;
         $item['title'] = $story['title'];
 
@@ -190,15 +187,13 @@ class NationalGeographicBridge extends BridgeAbstract
 
         $article_data = array_reduce(
             $article_module,
-            function (array $carry, array $item) {
+            function (array $carry, array $item): array {
                 $module = $item['mods'];
                 return array_merge(
                     $carry,
                     array_filter(
                         $module,
-                        function ($data) {
-                            return $data['id'] == 'natgeo-template1-frame-1-module-1';
-                        }
+                        fn($data): bool => $data['id'] == 'natgeo-template1-frame-1-module-1'
                     )
                 );
             },
@@ -208,7 +203,7 @@ class NationalGeographicBridge extends BridgeAbstract
         return $article_data[0];
     }
 
-    private function handleImages($image_module, $image_type)
+    private function handleImages($image_module, $image_type): string
     {
         $image_alt = '';
         $image_credit = '';
@@ -250,16 +245,15 @@ class NationalGeographicBridge extends BridgeAbstract
 
         $image_caption = $caption . ' ' . $image_credit
                     . '. Notes: Some image may have copyrighted on it.';
-        $wrapper = <<<EOD
+        return <<<EOD
 <figure>
 <img src="{$image_src}" alt="{$image_alt}">
 <figcaption>$image_caption</figcaption>
 </figure>
 EOD;
-        return $wrapper;
     }
 
-    private function getFullArticle($uri)
+    private function getFullArticle($uri): array
     {
         $html = getContents($uri);
 
@@ -314,6 +308,7 @@ EOD;
                     }
                     switch ($module['cmsType']) {
                         case 'image':
+                        case 'video':
                             $content .= $this->handleImages($module, $module['cmsType']);
                             break;
                         case 'imagegroup':
@@ -337,9 +332,6 @@ EOD;
                             foreach ($gallery as $image) {
                                 $content .= $this->handleImages($image, $module['cmsType']);
                             }
-                            break;
-                        case 'video':
-                            $content .= $this->handleImages($module, $module['cmsType']);
                             break;
                         case 'pullquote':
                             $quote = $module['quote'];

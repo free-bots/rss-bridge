@@ -9,13 +9,10 @@ class PepperBridgeAbstract extends BridgeAbstract
         switch ($this->queriedContext) {
             case $this->i8n('context-keyword'):
                 return $this->collectDataKeywords();
-                break;
             case $this->i8n('context-group'):
                 return $this->collectDataGroup();
-                break;
             case $this->i8n('context-talk'):
                 return $this->collectDataTalk();
-                break;
         }
     }
 
@@ -208,7 +205,7 @@ HEREDOC;
      * Check if the string $str contains any of the string of the array $arr
      * @return boolean true if the string matched anything otherwise false
      */
-    private function contains($str, array $arr)
+    private function contains($str, array $arr): bool
     {
         foreach ($arr as $a) {
             if (stripos($str, $a) !== false) {
@@ -257,8 +254,7 @@ HEREDOC;
      */
     private function getTitle($jsonDealData)
     {
-        $title = $jsonDealData['props']['thread']['title'];
-        return $title;
+        return $jsonDealData['props']['thread']['title'];
     }
 
     /**
@@ -307,10 +303,8 @@ HEREDOC;
      */
     private function getHTMLTitle($jsonDealData)
     {
-        $html = '<h2><a href="' . $this->getDealURI($jsonDealData) . '">'
+        return '<h2><a href="' . $this->getDealURI($jsonDealData) . '">'
                 . $this->getTitle($jsonDealData) . '</a></h2>';
-
-        return $html;
     }
 
     /**
@@ -321,8 +315,7 @@ HEREDOC;
     {
         $dealSlug = $jsonDealData['props']['thread']['titleSlug'];
         $dealId = $jsonDealData['props']['thread']['threadId'];
-        $uri = $this->i8n('bridge-uri') . $this->i8n('uri-deal') . $dealSlug . '-' . $dealId;
-        return $uri;
+        return $this->i8n('bridge-uri') . $this->i8n('uri-deal') . $dealSlug . '-' . $dealId;
     }
 
     /**
@@ -358,8 +351,7 @@ HEREDOC;
      */
     private function getDealJsonData($deal)
     {
-        $data = Json::decode($deal->find('div[class=js-vue3]', 0)->getAttribute('data-vue3'));
-        return $data;
+        return Json::decode($deal->find('div[class=js-vue3]', 0)->getAttribute('data-vue3'));
     }
 
     /**
@@ -459,13 +451,10 @@ HEREDOC;
         switch ($this->queriedContext) {
             case $this->i8n('context-keyword'):
                 return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-keyword') . ' : ' . $this->getInput('q');
-                break;
             case $this->i8n('context-group'):
                 return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-group') . ' : ' . $this->getGroupTitle();
-                break;
             case $this->i8n('context-talk'):
                 return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-talk') . ' : ' . $this->getTalkTitle();
-                break;
             default: // Return default value
                 return static::NAME;
         }
@@ -480,13 +469,10 @@ HEREDOC;
         switch ($this->queriedContext) {
             case $this->i8n('context-keyword'):
                 return $this->getSearchURI();
-                break;
             case $this->i8n('context-group'):
                 return $this->getGroupURI();
-                break;
             case $this->i8n('context-talk'):
                 return $this->getTalkURI();
-                break;
             default: // Return default value
                 return static::URI;
         }
@@ -503,7 +489,7 @@ HEREDOC;
         $hide_local = $this->getInput('hide_local');
         $priceFrom = $this->getInput('priceFrom');
         $priceTo = $this->getInput('priceTo');
-        $url = $this->i8n('bridge-uri')
+        return $this->i8n('bridge-uri')
             . 'search?q='
             . urlencode($q)
             . '&hide_expired=' . $hide_expired
@@ -516,7 +502,6 @@ HEREDOC;
              * time_frame : Search will not be on a limited timeframe
              */
             . '&search_fields[]=1&search_fields[]=2&search_fields[]=3&sort_by=new&time_frame=0';
-        return $url;
     }
 
     /**
@@ -535,10 +520,8 @@ HEREDOC;
         } else if ($order == $this->i8n('context-new')) {
             $sortBy = 'new';
         }
-
-        $url = $this->i8n('bridge-uri')
+        return $this->i8n('bridge-uri')
             . $this->i8n('uri-group') . $group . '?sortBy=' . $sortBy . '&groups=' . $subgroups;
-        return $url;
     }
 
     /**
@@ -547,8 +530,7 @@ HEREDOC;
      */
     private function getTalkURI()
     {
-        $url = $this->getInput('url');
-        return $url;
+        return $this->getInput('url');
     }
 
     /**
