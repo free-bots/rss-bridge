@@ -144,7 +144,7 @@ class DesoutterBridge extends BridgeAbstract
 
     public function getName()
     {
-        return isset($this->title) ? $this->title . ' - ' . parent::getName() : parent::getName();
+        return $this->title !== null ? $this->title . ' - ' . parent::getName() : parent::getName();
     }
 
     public function collectData(): void
@@ -194,57 +194,5 @@ class DesoutterBridge extends BridgeAbstract
         $html = defaultLinkTo($html, $this->getURI());
 
         return $html->find('section.article', 0);
-    }
-
-    /**
-     * Generates a HTML page with a PHP formatted array of languages,
-     * pointing to the corresponding news pages. Implementation is based
-     * on the 'Corporate' site.
-     * @return void
-     */
-    private function extractNewsLanguages(): void
-    {
-        $html = getSimpleHTMLDOMCached('https://www.desouttertools.com/about-desoutter/news-events');
-
-        $html = defaultLinkTo($html, static::URI);
-
-        $items = $html->find('ul[class="dropdown-menu"] li');
-
-        $list = "\t'Corporate'\n\t=> 'https://www.desouttertools.com/about-desoutter/news-events',\n";
-
-        foreach ($items as $item) {
-            $lang = trim($item->plaintext);
-            $uri = $item->find('a', 0)->href;
-
-            $list .= "\t'{$lang}'\n\t=> '{$uri}',\n";
-        }
-
-        echo $list;
-    }
-
-    /**
-     * Generates a HTML page with a PHP formatted array of languages,
-     * pointing to the corresponding news pages. Implementation is based
-     * on the 'Corporate' site.
-     * @return void
-     */
-    private function extractIndustryLanguages(): void
-    {
-        $html = getSimpleHTMLDOMCached('https://www.desouttertools.com/industry-4-0/news');
-
-        $html = defaultLinkTo($html, static::URI);
-
-        $items = $html->find('ul[class="dropdown-menu"] li');
-
-        $list = "\t'Corporate'\n\t=> 'https://www.desouttertools.com/industry-4-0/news',\n";
-
-        foreach ($items as $item) {
-            $lang = trim($item->plaintext);
-            $uri = $item->find('a', 0)->href;
-
-            $list .= "\t'{$lang}'\n\t=> '{$uri}',\n";
-        }
-
-        echo $list;
     }
 }

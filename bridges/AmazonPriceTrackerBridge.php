@@ -85,9 +85,8 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
 
         if (!$titleTag) {
             return $this->getDefaultTitle();
-        } else {
-            return trim(html_entity_decode($titleTag->innertext, ENT_QUOTES));
         }
+        return trim(html_entity_decode($titleTag->innertext, ENT_QUOTES));
     }
 
     /**
@@ -104,20 +103,17 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
      */
     public function getName()
     {
-        if (isset($this->title)) {
-            return $this->title;
-        } else {
-            return parent::getName();
-        }
+        return $this->title ?? parent::getName();
     }
 
     private function parseDynamicImage($attribute)
     {
         $json = json_decode(html_entity_decode($attribute), true);
 
-        if ($json and count($json) > 0) {
+        if ($json && count($json) > 0) {
             return array_keys($json)[0];
         }
+        return null;
     }
 
     /**
@@ -147,24 +143,6 @@ EOT;
         $uri = $this->getURI();
 
         return getSimpleHTMLDOM($uri);
-    }
-
-    private function scrapePriceFromMetrics($html)
-    {
-        $asinData = $html->find('#cerberus-data-metrics', 0);
-
-        // <div id="cerberus-data-metrics" style="display: none;"
-        //  data-asin="B00WTHJ5SU" data-asin-price="14.99" data-asin-shipping="0"
-        //  data-asin-currency-code="USD" data-substitute-count="-1" ... />
-        if ($asinData) {
-            return [
-                'price'     => $asinData->getAttribute('data-asin-price'),
-                'currency'  => $asinData->getAttribute('data-asin-currency-code'),
-                'shipping'  => $asinData->getAttribute('data-asin-shipping')
-            ];
-        }
-
-        return false;
     }
 
     private function scrapePriceTwister($html)

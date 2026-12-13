@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Rector\CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector;
+use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
 use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
@@ -89,19 +91,29 @@ return RectorConfig::configure()
         SimplifyMirrorAssignRector::class => [
             __DIR__ . '/bridges/KernelBugTrackerBridge.php',
         ],
+        // used as 'ClassName' callable, see https://github.com/rectorphp/rector-src/pull/9222
+        RemoveUnusedPrivateMethodRector::class => [
+            __DIR__ . '/bridges/MixCloudBridge.php',
+            __DIR__ . '/bridges/TwitterBridge.php',
+            __DIR__ . '/bridges/TwitterV2Bridge.php',
+        ],
         // handled in own pull-requests
-        RemoveUnusedPrivateMethodRector::class,
         RemoveUselessReturnTagRector::class,
         SimplifyUselessVariableRector::class => [
             __DIR__ . '/bridges/MarktplaatsBridge.php',
             __DIR__ . '/bridges/ReporterreBridge.php',
             __DIR__ . '/lib/TwitterClient.php',
         ],
+        // appends with [] and reads the array in a heredoc
+        InlineArrayReturnAssignRector::class => [
+            __DIR__ . '/bridges/InternetArchiveBridge.php',
+        ],
         ReturnTypeFromReturnDirectArrayRector::class => [
             __DIR__ . '/lib',
         ],
+        LocallyCalledStaticMethodToNonStaticRector::class,
     ])
-    ->withPreparedSets(deadCode: true)
+    ->withPreparedSets(deadCode: true, codeQuality: true)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
     ->withRules([
         // types

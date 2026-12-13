@@ -14,6 +14,7 @@ class PepperBridgeAbstract extends BridgeAbstract
             case $this->i8n('context-talk'):
                 return $this->collectDataTalk();
         }
+        return null;
     }
 
     /**
@@ -202,20 +203,6 @@ HEREDOC;
     }
 
     /**
-     * Check if the string $str contains any of the string of the array $arr
-     * @return boolean true if the string matched anything otherwise false
-     */
-    private function contains($str, array $arr): bool
-    {
-        foreach ($arr as $a) {
-            if (stripos($str, $a) !== false) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
      * Get the Price from a Deal if it exists
      * @return string String of the deal price
      */
@@ -225,9 +212,8 @@ HEREDOC;
             $price = $jsonDealData['props']['thread']['price'];
                 return '<div>' . $this->i8n('price') . ' : '
                 . $price . ' ' . $this->i8n('currency') . '</div>';
-        } else {
-            return '';
         }
+        return '';
     }
 
     /**
@@ -330,9 +316,8 @@ HEREDOC;
                 return '<div>' . $this->i8n('shipping') . ' : '
                     . $price . ' ' . $this->i8n('currency')
                     . '</div>';
-        } else {
-            return '';
         }
+        return '';
     }
 
     /**
@@ -364,9 +349,8 @@ HEREDOC;
             $path = $this->i8n('uri-merchant') . $jsonData['props']['thread']['merchant']['merchantId'];
             $text = $jsonData['props']['thread']['merchant']['merchantName'];
             return '<div>' . $this->i8n('origin') . ' : <a href="' . static::URI . $path . '">' . $text . '</a></div>';
-        } else {
-            return '';
         }
+        return '';
     }
 
     /**
@@ -389,9 +373,8 @@ HEREDOC;
                 . '</span>&nbsp; -'
                 . $percentage
                 . ' %</div>';
-        } else {
-            return '';
         }
+        return '';
     }
 
     /**
@@ -401,11 +384,9 @@ HEREDOC;
     private function getDealLocation($jsonDealData)
     {
         if ($jsonDealData['props']['thread']['isLocal']) {
-            $content = '<div>' . $this->i8n('deal-type') . ' : ' . $this->i8n('localdeal') . '</div>';
-        } else {
-            $content = '';
+            return '<div>' . $this->i8n('deal-type') . ' : ' . $this->i8n('localdeal') . '</div>';
         }
-        return $content;
+        return '';
     }
 
     /**
@@ -420,26 +401,6 @@ HEREDOC;
         return '<img src="' . $this->i8n('image-host') . $content['props']['thread']['mainImage']['path'] . '/'
             . $content['props']['thread']['mainImage']['name'] . '/re/202x202/qt/70/'
             . $content['props']['thread']['mainImage']['uid'] . '"/>';
-    }
-
-    /**
-     * Get the originating country from a Deal if it exists
-     * @return string String of the deal originating country
-     * DEPRECATED : the deal on the result list does not contain this info anymore
-     */
-    private function getShipsFrom($dealMeta)
-    {
-        $metas = $dealMeta['props']['metaRibbons'] ?? [];
-        $shipsFrom = null;
-        foreach ($metas as $meta) {
-            if ($meta['type'] == 'dispatched-from') {
-                $shipsFrom = $meta['text'];
-            }
-        }
-        if ($shipsFrom != null) {
-            return '<div>' . $shipsFrom . '</div>';
-        }
-        return '';
     }
 
     /**
@@ -542,8 +503,7 @@ HEREDOC;
     {
         if (array_key_exists($key, $this->lang)) {
             return $this->lang[$key];
-        } else {
-            return null;
         }
+        return null;
     }
 }
