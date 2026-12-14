@@ -116,7 +116,7 @@ abstract class BridgeAbstract
         return static::CACHE_TIMEOUT;
     }
 
-    public function loadConfiguration()
+    public function loadConfiguration(): void
     {
         foreach (static::CONFIGURATION as $optionName => $optionValue) {
             $section = $this->getShortName();
@@ -136,7 +136,7 @@ abstract class BridgeAbstract
         }
     }
 
-    public function setInput(array $input)
+    public function setInput(array $input): void
     {
         // This is the submitted context
         $contextName = $input['context'] ?? null;
@@ -179,7 +179,7 @@ abstract class BridgeAbstract
         $this->setInputWithContext($input, $this->queriedContext);
     }
 
-    private function setInputWithContext(array $input, $queriedContext): void
+    private function setInputWithContext(array $input, ?string $queriedContext): void
     {
         $parameters = $this->getParameters();
 
@@ -328,7 +328,7 @@ abstract class BridgeAbstract
         return $this->cache->get($this->getShortName() . '_' . $key, $default);
     }
 
-    protected function saveCacheValue(string $key, $value, int $ttl = 86400)
+    protected function saveCacheValue(string $key, $value, int $ttl = 86400): void
     {
         $this->cache->set($this->getShortName() . '_' . $key, $value, $ttl);
     }

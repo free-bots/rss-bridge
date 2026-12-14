@@ -283,8 +283,7 @@ class RedditBridge extends BridgeAbstract
                         $item['content'] = $this->createVideoContent($data->media->reddit_video);
                     } else {
                         // Higher index -> Higher resolution
-                        end($data->preview->images[0]->resolutions);
-                        $index = key($data->preview->images[0]->resolutions);
+                        $index = array_key_last($data->preview->images[0]->resolutions);
                         $item['content'] = $this->createFigureLink($data->url, $data->preview->images[0]->resolutions[$index]->url, 'Video');
                     }
                 } elseif (isset($data->media) && $data->media->type == 'youtube.com') {
@@ -303,10 +302,10 @@ class RedditBridge extends BridgeAbstract
             }
         }
         // Sort the order to put the latest posts first, even for mixed subreddits
-        usort($this->items, fn($a, $b): int => $b['timestamp'] <=> $a['timestamp']);
+        usort($this->items, fn(array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 
-    private function createSearchParameters($search, $flareInput, $subreddit, bool $user, $section, $time, $queriedContext): array
+    private function createSearchParameters($search, $flareInput, $subreddit, bool $user, $section, $time, ?string $queriedContext): array
     {
         $keywords = '';
 
@@ -336,7 +335,7 @@ class RedditBridge extends BridgeAbstract
         return 'https://www.redditstatic.com/desktop2x/img/favicon/favicon-96x96.png';
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->queriedContext == 'single') {
             return 'Reddit r/' . $this->getInput('r');
@@ -347,17 +346,17 @@ class RedditBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    private function urlEncodePathParts($link)
+    private function urlEncodePathParts($link): string
     {
         return self::URI . implode('/', array_map('urlencode', explode('/', $link)));
     }
 
-    private function createFigureLink($href, $src, $caption)
+    private function createFigureLink($href, $src, $caption): string
     {
         return sprintf('<a href="%s"><figure><figcaption>%s</figcaption><img src="%s"/></figure></a>', $href, $caption, $src);
     }
 
-    private function createLink($href, $text)
+    private function createLink($href, $text): string
     {
         return sprintf('<a href="%s">%s</a>', $href, $text);
     }
@@ -372,7 +371,7 @@ class RedditBridge extends BridgeAbstract
         HTML;
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         try {
             $urlObject = Url::fromString($url);

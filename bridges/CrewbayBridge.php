@@ -133,7 +133,7 @@ class CrewbayBridge extends BridgeAbstract
                 $found = false;
                 $keyword = $this->getInput('status') == 'professional' ? 'professional_position' : 'recreational_position';
                 foreach ($positions as $position) {
-                    if (strpos(trim($position), $this->getInput($keyword)) !== false) {
+                    if (strpos(trim($position), (string) $this->getInput($keyword)) !== false) {
                         $found = true;
                         break;
                     }
@@ -210,7 +210,7 @@ class CrewbayBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = parent::getURI();
 

@@ -313,7 +313,7 @@ abstract class XPathAbstract extends BridgeAbstract
      *
      * @return bool|string
      */
-    private function getParam($name)
+    private function getParam(string $name)
     {
         switch ($name) {
             case 'url':
@@ -394,7 +394,7 @@ abstract class XPathAbstract extends BridgeAbstract
         return @$xpath->query($this->getParam('item'));
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->feedUri = $this->getParam('url');
 
@@ -572,9 +572,8 @@ abstract class XPathAbstract extends BridgeAbstract
      * Can be easily overwritten for in case the values need to be transformed into something
      * else.
      * @param string $value
-     * @return array
      */
-    protected function formatItemEnclosures($value)
+    protected function formatItemEnclosures($value): array
     {
         return [$this->cleanMediaUrl($value)];
     }

@@ -85,7 +85,7 @@ class CssSelectorBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->homepageUrl = $this->getInput('home_page');
         $url_selector = $this->getInput('url_selector');
@@ -149,7 +149,7 @@ class CssSelectorBridge extends BridgeAbstract
      * @param string|object $page URL or DOM to retrieve title from
      * @return string Webpage title
      */
-    protected function getPageTitle($page)
+    protected function getPageTitle($page): string
     {
         if (is_string($page)) {
             $page = getSimpleHTMLDOMCached($page);

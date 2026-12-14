@@ -46,7 +46,7 @@ class EBayBridge extends BridgeAbstract
         }
         $urlQueries = explode('&', parse_url($url, PHP_URL_QUERY));
 
-        $searchQuery = array_reduce($urlQueries, function ($q, $p) {
+        $searchQuery = array_reduce($urlQueries, function (?array $q, $p): ?array {
             if (preg_match('/^_nkw=(.+)$/i', $p, $matches)) {
                 $q[] = str_replace('+', ' ', urldecode($matches[1]));
             }
@@ -130,7 +130,7 @@ class EBayBridge extends BridgeAbstract
             ];
 
             foreach ($propertyMappings as $k => $v) {
-                $$k = $find($v);
+                ${$k} = $find($v);
             }
 
             // When an additional price detail or discount is defined, create the 'discountLine'.

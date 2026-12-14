@@ -123,7 +123,7 @@ EOD
 
     private ?string $feedIconUrl = null;
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         $params = [];
 
@@ -547,7 +547,7 @@ EOD;
                 case 'By list ID':
                     // Check if filter applies to list (using raw content)
                     if ($this->getInput('filter')) {
-                        if (stripos($cleanedTweet, $this->getInput('filter')) === false) {
+                        if (stripos($cleanedTweet, (string) $this->getInput('filter')) === false) {
                             continue 2; // switch + for-loop!
                         }
                     }
@@ -585,7 +585,7 @@ EOD;
         return $this->feedIconUrl ?? parent::getIcon();
     }
 
-    private static function compareTweetId($tweet1, $tweet2)
+    private static function compareTweetId(array $tweet1, array $tweet2): int
     {
         return (intval($tweet1['id']) < intval($tweet2['id']) ? 1 : -1);
     }

@@ -25,12 +25,12 @@ class TwitterClient
     private function getOauthAuthorization(
         $oauth_token,
         $oauth_token_secret,
-        $method = 'GET',
-        $url = '',
+        string $method = 'GET',
+        string $url = '',
         $body = '',
         $timestamp = null,
         $oauth_nonce = null
-    ) {
+    ): string {
         if (!$url) {
             return '';
         }
@@ -47,8 +47,8 @@ class TwitterClient
             'oauth_signature_method' => 'HMAC-SHA1',
             'oauth_consumer_key' => $this->tw_consumer_key,
             'oauth_token' => $oauth_token,
-            'oauth_nonce' => $oauth_nonce ? $oauth_nonce : implode('', array_fill(0, 3, strval(time()))),
-            'oauth_timestamp' => $timestamp ? $timestamp : time(),
+            'oauth_nonce' => $oauth_nonce ?: implode('', array_fill(0, 3, strval(time()))),
+            'oauth_timestamp' => $timestamp ?: time(),
         ];
         $payload = array_merge($payload, $query_params);
         ksort($payload);
@@ -217,7 +217,7 @@ class TwitterClient
         ];
     }
 
-    public function fetchListTweets($query, $operation = ''): object
+    public function fetchListTweets(array $query, $operation = ''): object
     {
         $id = '';
         $this->fetchGuestToken();

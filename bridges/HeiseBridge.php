@@ -158,7 +158,10 @@ class HeiseBridge extends FeedExpander
         );
     }
 
-    protected function parseItem(array $item)
+    /**
+     * @return mixed[]
+     */
+    protected function parseItem(array $item): array
     {
         $sessioncookie = $this->getInput('sessioncookie');
 
@@ -204,7 +207,7 @@ class HeiseBridge extends FeedExpander
         return $item;
     }
 
-    private function addArticleToItem($item, $article)
+    private function addArticleToItem(array $item, $article): array
     {
         // relink URIs, as the previous a-img tags weren't recognized by this function
         $article = defaultLinkTo($article, $item['uri']);
@@ -238,7 +241,7 @@ class HeiseBridge extends FeedExpander
             $ytResult = handleYoutube($ytvideo->innertext);
             if ($ytResult) {
                 //check if video is in header or article for correct positioning
-                if (strpos($header->innertext, $ytvideo)) {
+                if (strpos($header->innertext, (string) $ytvideo)) {
                     $item['content'] .= $ytResult;
                 } else {
                     $ytvideo->innertext .= $ytResult;
