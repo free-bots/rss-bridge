@@ -4,37 +4,20 @@ declare(strict_types=1);
 
 use Rector\CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector;
 use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
-use Rector\CodeQuality\Rector\FunctionLike\SimplifyUselessVariableRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
-use Rector\DeadCode\Rector\Block\ReplaceBlockToItsStmtsRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
-use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector;
-use Rector\DeadCode\Rector\Expression\SimplifyMirrorAssignRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
 use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
-use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertComparisonToSpecificMethodRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertSameBoolNullToSpecificMethodRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertSameTrueFalseToAssertTrueFalseRector;
+use Rector\PHPUnit\CodeQuality\Rector\StmtsAwareInterface\DeclareStrictTypesTestsRector;
+use Rector\Privatization\Rector\Class_\FinalizeTestCaseClassRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector;
-use Rector\TypeDeclaration\Rector\Class_\ReturnTypeFromStrictTernaryRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNativeCallRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNewArrayRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector;
-use Rector\TypeDeclaration\Rector\ClassMethod\StringReturnTypeFromStrictStringReturnsRector;
-
-// base bridges other bridges extend
-$baseBridges = [
-    __DIR__ . '/bridges/BarraqueiroBridgeAbstract.php',
-    __DIR__ . '/bridges/CssSelectorBridge.php',
-    __DIR__ . '/bridges/DanbooruBridge.php',
-    __DIR__ . '/bridges/GelbooruBridge.php',
-    __DIR__ . '/bridges/MoebooruBridge.php',
-    __DIR__ . '/bridges/PepperBridgeAbstract.php',
-    __DIR__ . '/bridges/Releases3DSBridge.php',
-    __DIR__ . '/bridges/Shimmie2Bridge.php',
-    __DIR__ . '/bridges/SitemapBridge.php',
-];
 
 return RectorConfig::configure()
     ->withPaths([
@@ -52,11 +35,6 @@ return RectorConfig::configure()
         __DIR__ . '/lib/php-urljoin',
         __DIR__ . '/lib/simplehtmldom',
 
-        // base classes custom bridges and formats extend
-        ReturnTypeFromStrictNativeCallRector::class => $baseBridges,
-        ReturnTypeFromStrictNewArrayRector::class => $baseBridges,
-        ReturnTypeFromStrictTernaryRector::class => $baseBridges,
-        StringReturnTypeFromStrictStringReturnsRector::class => $baseBridges,
         // read as a string with $category[0]
         AddParamFromDimFetchKeyUseRector::class => [
             __DIR__ . '/bridges/ThePirateBayBridge.php',
@@ -89,34 +67,28 @@ return RectorConfig::configure()
         RemoveOverriddenAssignBeforeIfElseRector::class => [
             __DIR__ . '/bridges/ReutersBridge.php',
         ],
-        // keep the commented code
-        ReplaceBlockToItsStmtsRector::class => [
-            __DIR__ . '/bridges/AuctionetBridge.php',
-        ],
-        SimplifyMirrorAssignRector::class => [
-            __DIR__ . '/bridges/KernelBugTrackerBridge.php',
-        ],
-        // used as 'ClassName' callable, see https://github.com/rectorphp/rector-src/pull/9222
-        RemoveUnusedPrivateMethodRector::class => [
-            __DIR__ . '/bridges/MixCloudBridge.php',
-            __DIR__ . '/bridges/TwitterBridge.php',
-            __DIR__ . '/bridges/TwitterV2Bridge.php',
-        ],
-        SimplifyUselessVariableRector::class => [
-            __DIR__ . '/bridges/MarktplaatsBridge.php',
-            __DIR__ . '/bridges/ReporterreBridge.php',
-            __DIR__ . '/lib/TwitterClient.php',
-        ],
         // appends with [] and reads the array in a heredoc
         InlineArrayReturnAssignRector::class => [
             __DIR__ . '/bridges/InternetArchiveBridge.php',
         ],
         LocallyCalledStaticMethodToNonStaticRector::class,
-        ClosureToArrowFunctionRector::class,
         // keep heredoc labels as they are
         SensitiveHereNowDocRector::class,
     ])
-    ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true)
+    ->withPreparedSets(deadCode: true, codeQuality: true, typeDeclarations: true, privatization: true)
+    ->withRules([
+        // tests
+        AssertComparisonToSpecificMethodRector::class,
+        AssertSameBoolNullToSpecificMethodRector::class,
+        AssertSameTrueFalseToAssertTrueFalseRector::class,
+        DeclareStrictTypesTestsRector::class,
+        FinalizeTestCaseClassRector::class,
+    ])
     ->withComposerBased(phpunit: true)
+    ->withImportNames(importNames: false, importDocBlockNames: false, importShortClasses: false, removeUnusedImports: true)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
+    ->withRules([
+        \Rector\PHPUnit\PHPUnit100\Rector\Class_\StaticDataProviderClassMethodRector::class,
+        \Rector\CodingStyle\Rector\FuncCall\StrictArraySearchRector::class,
+    ])
     ->withPhpSets();
