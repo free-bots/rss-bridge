@@ -138,6 +138,8 @@ class InstagramBridge extends BridgeAbstract
             $userMedia = $data->data->hashtag->edge_hashtag_to_media->edges;
         } elseif (!is_null($this->getInput('l'))) {
             $userMedia = $data->entry_data->LocationsPage[0]->graphql->location->edge_location_to_media->edges;
+        } else {
+            throwServerException('Unknown context: ' . $this->queriedContext);
         }
 
         foreach ($userMedia as $media) {
@@ -227,6 +229,9 @@ class InstagramBridge extends BridgeAbstract
     }
 
     // returns Sidecar(a post which has multiple media)'s contents and enclosures
+    /**
+     * @return array<int, list|string>
+     */
     protected function getInstagramSidecarData($uri, $postTitle, $mediaInfo, $textContent): array
     {
         $enclosures = [];
@@ -256,6 +261,9 @@ class InstagramBridge extends BridgeAbstract
     }
 
     // returns Video post's contents and enclosures
+    /**
+     * @return array<int, mixed[]|string>
+     */
     protected function getInstagramVideoData($uri, $mediaURI, $mediaInfo, $textContent): array
     {
         $videoUrl = $mediaInfo->video_url ?? '';

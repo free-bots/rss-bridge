@@ -279,7 +279,7 @@ class NintendoBridge extends XPathAbstract
         'tlozss' => [
             'de' => 'eröffentlicht am ',
             'es' => 'isponible desde el ',
-            'it' => 'ubblicata l\'',
+            'it' => "ubblicata l'",
             'nl' => 'itgebracht op ',
             'pt' => 'ançada a ',
             'en' => 'eleased ',
@@ -458,7 +458,7 @@ class NintendoBridge extends XPathAbstract
     ];
 
     private string $lastId = '';
-    private ?string $currentCategory = '';
+    private string $currentCategory = '';
 
     private function getCurrentCategory(): string
     {
@@ -573,7 +573,7 @@ class NintendoBridge extends XPathAbstract
 
         $aMonthNames = self::FOREIGN_MONTH_NAMES[$language] ?? null;
         if (null !== $aMonthNames) {
-            $value = str_replace(array_values($aMonthNames), array_keys($aMonthNames), $value);
+            $value = str_replace(array_values($aMonthNames), array_map('strval', array_keys($aMonthNames)), $value);
         }
         $value = str_replace('­', '-', $value);
         $value = str_replace('--', '-', $value);

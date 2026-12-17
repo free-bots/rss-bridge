@@ -49,6 +49,9 @@ abstract class BridgeAbstract
 
     abstract public function collectData();
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getFeed(): array
     {
         return [
@@ -136,6 +139,9 @@ abstract class BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $input
+     */
     public function setInput(array $input): void
     {
         // This is the submitted context
@@ -167,18 +173,22 @@ abstract class BridgeAbstract
         // Guess the context from input data
         if (empty($this->queriedContext)) {
             $queriedContext = $validator->getQueriedContext($input, $parameters);
+            if ($queriedContext === false) {
+                throw new \Exception('Mixed context parameters');
+            }
             $this->queriedContext = $queriedContext;
         }
 
         if (is_null($this->queriedContext)) {
             throwClientException('Required parameter(s) missing');
-        } elseif ($this->queriedContext === false) {
-            throw new \Exception('Mixed context parameters');
         }
 
         $this->setInputWithContext($input, $this->queriedContext);
     }
 
+    /**
+     * @param array<string, mixed> $input
+     */
     private function setInputWithContext(array $input, ?string $queriedContext): void
     {
         $parameters = $this->getParameters();

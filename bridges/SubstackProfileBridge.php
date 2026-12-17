@@ -34,6 +34,9 @@ class SubstackProfileBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $element
+     */
     private function processAttachment(array $element): array
     {
         $item = [];
@@ -110,6 +113,9 @@ class SubstackProfileBridge extends BridgeAbstract
         return $block->innertext();
     }
 
+    /**
+     * @param array<string, mixed> $attachment
+     */
     private function quoteAttachment(array $attachment)
     {
         $html = new simple_html_dom();
@@ -126,14 +132,15 @@ class SubstackProfileBridge extends BridgeAbstract
         return $body->innertext();
     }
 
+    /**
+     * @param array<string, mixed> $json
+     */
     private function processBodyJson(array $json)
     {
         $html = new simple_html_dom();
         $body = $html->createElement('div');
         foreach ($json['content'] as $block) {
-            if (isset($block['content'])) {
-                $content = $this->processBodyJson($block);
-            }
+            $content = isset($block['content']) ? $this->processBodyJson($block) : $html->createElement('div');
             switch ($block['type']) {
                 case 'blockquote':
                     $content->tag = 'blockquote';

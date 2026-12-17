@@ -41,6 +41,9 @@ class InternetArchiveBridge extends BridgeAbstract
         ],
     ];
 
+    /**
+     * @var string[]
+     */
     private array $skipClasses = [
         'item-ia mobile-header hidden-tiles',
         'item-ia account-ia'
@@ -239,6 +242,9 @@ EOD;
         return $item;
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     private function processHiddenDetails($html, int $detailsDivNumber, array $item): array
     {
         $description = '';
@@ -299,9 +305,10 @@ EOD;
 <a href="{$post->find('a', 0)->href}">Reply</a>
 EOD;
 
-            if ($post->find('a', 1)->innertext = 'See parent post') {
+            $parentAnchor = $post->find('a', 1);
+            if ($parentAnchor && trim($parentAnchor->innertext) === 'See parent post') {
                 $parentLink = <<<EOD
-<a href="{$post->find('a', 1)->href}">View parent post</a>
+<a href="{$parentAnchor->href}">View parent post</a>
 EOD;
             }
 
@@ -314,7 +321,7 @@ EOD;
 
             $items[] = $item;
 
-            if (count($items) >= $this->getInput('limit') ?? 10) {
+            if (count($items) >= ($this->getInput('limit') ?? 10)) {
                 break;
             }
         }

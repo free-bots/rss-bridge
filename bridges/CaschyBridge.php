@@ -42,14 +42,14 @@ class CaschyBridge extends FeedExpander
 
         $article = getSimpleHTMLDOMCached($item['uri']);
 
-        if ($article) {
-            $article = defaultLinkTo($article, $item['uri']);
-            $item = $this->addArticleToItem($item, $article);
-        }
+        $article = defaultLinkTo($article, $item['uri']);
 
-        return $item;
+        return $this->addArticleToItem($item, $article);
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     private function addArticleToItem(array $item, $article): array
     {
         // remove unwanted stuff

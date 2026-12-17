@@ -10,7 +10,7 @@ class TapasBridge extends FeedExpander
     const PARAMETERS    = [
         [
             'title' => [
-                'name' => 'URL\'s title / ID',
+                'name' => "URL's title / ID",
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert title from URL (tapas.io/series/THIS_TITLE/info) or title ID',
@@ -56,7 +56,6 @@ class TapasBridge extends FeedExpander
         $item['content'] ??= '';
         if ($this->getInput('extend_content')) {
             $html = getSimpleHTMLDOM($item['uri']);
-            $item['content'] ??= '';
 
             if ($html->find('article.main__body', 0)) {
                 foreach ($html->find('article', 0)->find('img') as $line) {

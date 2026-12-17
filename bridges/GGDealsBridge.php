@@ -53,7 +53,7 @@ class GGDealsBridge extends BridgeAbstract
         'lowest' => [
             'name' => 'Only return lowest prices',
             'type' => 'checkbox',
-            'title' => 'Check to only show a price if it\'s the new lowest',
+            'title' => "Check to only show a price if it's the new lowest",
             'defaultValue' => 'checked'
         ],
     ]];
@@ -86,7 +86,7 @@ class GGDealsBridge extends BridgeAbstract
 
 
                 // First entry for type is always the lowest
-                if (!$low || $item['title'] = $low) {
+                if (!$low || $item['title'] === $low) {
                     $low = $item['title'];
                     $item['title'] .= " ($type low)";
                     $item['categories'][] = 'Low Price';
@@ -107,7 +107,7 @@ class GGDealsBridge extends BridgeAbstract
         $name = parent::getName();
         if ($this->getInput('slug')) {
             $html = getSimpleHTMLDOMCached($this->getURI());
-            $name .= ' - ' . end($html->find('[itemscope] span'))->innertext;
+            $name .= ' - ' . $html->find('[itemscope] span', -1)->innertext;
         }
         return $name;
     }

@@ -35,11 +35,17 @@ class IdealoBridge extends BridgeAbstract
         ]
     ];
 
+    /**
+     * @var string[]
+     */
     private array $headers = [
         'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:139.0) Gecko/20100101 Firefox/139.0',
         'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
         'Accept-Language: fr-FR,fr;q=0.8,en-US;q=0.5,en;q=0.3'
     ];
+    /**
+     * @var array<int|string>
+     */
     private array $options = [
         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
         CURLOPT_TRANSFER_ENCODING => 1,
@@ -122,7 +128,7 @@ class IdealoBridge extends BridgeAbstract
             $trend = '&#x2197;';
         } else if ($NewPrice == $OldPrice) {
             $trend = '&#x27A1;';
-        } else if ($NewPrice < $OldPrice) {
+        } else {
             $trend = '&#x2198;';
         }
         return $trend;
@@ -153,6 +159,9 @@ class IdealoBridge extends BridgeAbstract
         $ActualUsedPrice = $html->find('div[id=oopStage-conditionButton-used]', 0);
         // Get the first item of the offers list to have an option if there is no New/Used Button available
         $altPrice = $html->find('.productOffers-listItemOfferPrice', 0);
+
+        $PriceNew = null;
+        $PriceUsed = null;
 
         if ($ActualNewPrice) {
             $PriceNew = $ActualNewPrice->find('strong', 0)->plaintext;

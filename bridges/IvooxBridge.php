@@ -55,6 +55,11 @@ class IvooxBridge extends BridgeAbstract
             }
 
             if ($count < $limit) {
+                $episode_link = '';
+                $episode_title = '';
+                $author_name = '';
+                $podcast_name = '';
+
                 foreach ($flipper->find('div.header-modulo') as $element) {
                     foreach ($element->find('a') as $link) {
                         if ($linkcount === 0) {
@@ -100,13 +105,13 @@ class IvooxBridge extends BridgeAbstract
     public function collectData(): void
     {
         // store locale, change to spanish
-        $originalLocales = explode(';', setlocale(LC_ALL, 0));
+        $originalLocales = explode(';', setlocale(LC_ALL, '0'));
         setlocale(LC_ALL, 'es_ES.utf8');
 
         $url_feed = '';
         if ($this->getInput('s')) { /* Search  modes */
-            $this->request = str_replace(' ', '-', $this->getInput('s'));
-            $url_feed = self::URI . urlencode($this->request) . '_sb_f_1.html?o=uploaddate';
+            $request = str_replace(' ', '-', $this->getInput('s'));
+            $url_feed = self::URI . urlencode($request) . '_sb_f_1.html?o=uploaddate';
         } else {
             throwClientException('Not valid mode at IvooxBridge');
         }

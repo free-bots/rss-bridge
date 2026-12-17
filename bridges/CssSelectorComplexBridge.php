@@ -143,6 +143,9 @@ class CssSelectorComplexBridge extends BridgeAbstract
         return parent::getName();
     }
 
+    /**
+     * @return string[]
+     */
     protected function getHeaders(): array
     {
         $headers = [];
@@ -349,7 +352,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
      * Retrieve article element from its URL using content selector and return the DOM element
      * @param string $entry_url URL to retrieve article from
      * @param string $content_selector HTML selector for extracting content, e.g. "article.content"
-     * @return article DOM element
+     * @return simple_html_dom_node article DOM element
      */
     protected function fetchArticleElementFromPage($entry_url, $content_selector)
     {
@@ -362,7 +365,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         return defaultLinkTo($article_content, $entry_url);
     }
 
-    protected function parseTimeStrAsTimestamp($timeStr, $format)
+    protected function parseTimeStrAsTimestamp($timeStr, $format): int
     {
         $date = date_parse_from_format($format, $timeStr);
         if ($date['error_count'] != 0) {
@@ -427,7 +430,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         }
 
         $categories = [];
-        if (!is_null($category_selector && $category_selector != '')) {
+        if (!is_null($category_selector) && $category_selector != '') {
             $category_elements = $entry_html->find($category_selector);
             foreach ($category_elements as $category_element) {
                 $categories[] = trim($category_element->innertext);

@@ -75,20 +75,6 @@ class ElektroARGOSBridge extends BridgeAbstract
     }
 
     /**
-     * Returns the keyword URL map for the bridge.
-     *
-     * @return string The Name.
-     */
-    public function getKeywordUrlMap()
-    {
-        // Get the keyword URL map from the class constant
-        $keywordUrlMap = static::KEYWORDURLMAP;
-
-        // returns the keyword URL map
-        return $keywordUrlMap;
-    }
-
-    /**
      * Returns the name for the bridge.
      *
      * @return string The Name.
@@ -150,8 +136,6 @@ class ElektroARGOSBridge extends BridgeAbstract
 
     /**
      * Collects uri, timestamp, title, content and images in the product offers from the HTML and transforms to rss.
-     *
-     * @param object $html The HTML object.
      */
     private function collectNews(\simple_html_dom $html): void
     {
@@ -178,8 +162,6 @@ class ElektroARGOSBridge extends BridgeAbstract
 
     /**
      * Collects uri, timestamp, title, content and images in the promotional letter from the HTML and transforms to rss.
-     *
-     * @param object $html The HTML object.
      */
     private function collectEvents(\simple_html_dom $html): void
     {
@@ -213,8 +195,6 @@ class ElektroARGOSBridge extends BridgeAbstract
 
     /**
      * Collects uri, timestamp, title, content and images in the promotional letter from the HTML and transforms to rss.
-     *
-     * @param object $html The HTML object.
      */
     private function collectTopic(\simple_html_dom $html): void
     {

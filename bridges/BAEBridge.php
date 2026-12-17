@@ -14,7 +14,7 @@ class BAEBridge extends BridgeAbstract
             ],
             'type' => [
                 'name' => 'Type de recherche',
-                'title' => 'Afficher seuleument un certain type d\'annonce',
+                'title' => "Afficher seuleument un certain type d'annonce",
                 'type' => 'list',
                 'values' => [
                     'Toutes les annonces' => false,
@@ -40,9 +40,6 @@ class BAEBridge extends BridgeAbstract
             $detail = $annonce->find('a', 0);
 
             $htmlDetail = getSimpleHTMLDOMCached(parent::getURI() . $detail->href);
-            if (!$htmlDetail) {
-                continue;
-            }
 
             $item = [];
 
@@ -70,7 +67,7 @@ class BAEBridge extends BridgeAbstract
             $timestampStr = explode(',', $timestampStr)[1];
             $timestampStr = str_replace(' déposée ', '', $timestampStr);
             $timestampStr = str_replace('hier', 'yesterday', $timestampStr);
-            $timestampStr = str_replace('aujourd\'hui', 'today', $timestampStr);
+            $timestampStr = str_replace("aujourd'hui", 'today', $timestampStr);
             $timestampStr = str_replace('le ', '', $timestampStr);
             $timestampStr = str_replace('à ', '', $timestampStr);
             $timestampStr = str_replace('h', ':', $timestampStr);

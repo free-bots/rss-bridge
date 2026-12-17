@@ -8,7 +8,7 @@ class RtsBridge extends BridgeAbstract
     const DESCRIPTION = 'Returns newest videos from RTS';
 
     const PARAMETERS = [
-        'ID de l\'émission' => [
+        "ID de l'émission" => [
             'idShow' => [
                 'name' => 'Show id',
                 'required' => true,
@@ -31,7 +31,7 @@ class RtsBridge extends BridgeAbstract
     public function collectData(): void
     {
         switch ($this->queriedContext) {
-            case 'ID de l\'émission':
+            case "ID de l'émission":
                 $showId = $this->getInput('idShow');
 
                 $url = 'https://www.rts.ch/play/v3/api/rts/production/videos-by-show-id?showId='
@@ -43,6 +43,8 @@ class RtsBridge extends BridgeAbstract
                 $url = 'https://www.rts.ch/play/v3/api/rts/production/media-section?sectionId='
                 . $sectionId;
                 break;
+            default:
+                throwServerException('Unknown context: ' . $this->queriedContext);
         }
 
         $header = [];
@@ -57,7 +59,7 @@ class RtsBridge extends BridgeAbstract
             $item['timestamp'] = strtotime($element['date']);
             $item['title'] = $element['show']['title'] . ' - ' . $element['title'];
 
-            $item['duration'] = round((int)$element['duration'] / 60000);
+            $item['duration'] = (int) round((int)$element['duration'] / 60000);
             $durationInHour = date('g\hi', mktime(0, $item['duration']));
             $durationInMin = date('i\m\i\n', mktime(0, $item['duration']));
             $durationText = $item['duration'] > 60 ? $durationInHour : $durationInMin;

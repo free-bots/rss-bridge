@@ -49,14 +49,14 @@ class TarnkappeBridge extends FeedExpander
 
         $article = getSimpleHTMLDOMCached($item['uri']);
 
-        if ($article) {
-            $article = defaultLinkTo($article, $item['uri']);
-            $item = $this->addArticleToItem($item, $article);
-        }
+        $article = defaultLinkTo($article, $item['uri']);
 
-        return $item;
+        return $this->addArticleToItem($item, $article);
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     private function addArticleToItem(array $item, $article): array
     {
         $item['content'] = $article->find('a.image-header', 0);

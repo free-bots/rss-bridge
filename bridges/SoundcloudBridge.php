@@ -124,7 +124,7 @@ HTML;
         return $clientID;
     }
 
-    private function refreshClientID(): ?string
+    private function refreshClientID(): string
     {
         $playerHTML = getContents($this->playerUrl);
 
@@ -149,7 +149,6 @@ HTML;
         }
 
         throwServerException('Unable to find client ID.');
-        return null;
     }
 
     private function buildApiUrl(string $endpoint, array $parameters): string
@@ -187,6 +186,9 @@ HTML;
         return $this->getApi($endpoint, $parameters);
     }
 
+    /**
+     * @param array<int|string> $parameters
+     */
     private function getApi(string $endpoint, array $parameters)
     {
         $parameters['client_id'] = $this->getClientID();

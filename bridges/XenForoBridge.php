@@ -84,17 +84,17 @@ class XenForoBridge extends BridgeAbstract
 
         // Scheme must be "http" or "https"
         if (preg_match('/http[s]{0,1}/', parse_url($this->threadurl, PHP_URL_SCHEME)) == false) {
-            throwClientException('The URL you provided doesn\'t specify a valid scheme (http or https)!');
+            throwClientException("The URL you provided doesn't specify a valid scheme (http or https)!");
         }
 
         // Path cannot be root (../)
         if (parse_url($this->threadurl, PHP_URL_PATH) === '/') {
-            throwClientException('The URL you provided doesn\'t link to a valid thread (root path)!');
+            throwClientException("The URL you provided doesn't link to a valid thread (root path)!");
         }
 
         // XenForo adds a thread ID to the URL, like "...-thread.454934283". It must be present
         if (preg_match('/.+\.\d+[\/]{0,1}/', parse_URL($this->threadurl, PHP_URL_PATH)) == false) {
-            throwClientException('The URL you provided doesn\'t link to a valid thread (ID missing)!');
+            throwClientException("The URL you provided doesn't link to a valid thread (ID missing)!");
         }
 
         // We want to start at the first page in the thread. XenForo uses "../page-n" syntax
@@ -317,9 +317,7 @@ class XenForoBridge extends BridgeAbstract
         // A navigation bar becomes available if the number of posts grows too
         // high. When this happens we need to load further pages (from last backwards)
         if (($pageNav = $html->find('div.pageNav', 0))) {
-            foreach ($pageNav->find('li') as $nav) {
-                $lastpage = $nav->plaintext;
-            }
+            $lastpage = $pageNav->find('li', -1)->plaintext;
 
             // Manually extract baseurl and inject sentinel
             $baseurl = $pageNav->find('li > a', -1)->href;
@@ -424,6 +422,9 @@ class XenForoBridge extends BridgeAbstract
 
                 $df = date_create_from_format('d M Y \u\m H:i \U\h\r', $date);
                 break;
+
+            default:
+                throwServerException('Unknown language: ' . $lang);
         }
 
         return date_format($df, 'U');

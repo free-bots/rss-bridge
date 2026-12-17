@@ -65,18 +65,19 @@ class NationalGeographicBridge extends BridgeAbstract
                         . '&moduleType=InfiniteFeedModule&_xhr=pageContent';
     }
 
-    public function collectData()
+    public function collectData(): void
     {
         $this->topicName = $this->getTopicName($this->getInput(self::PARAMETER_TOPIC));
         switch ($this->topicName) {
             case self::TOPIC_MAGAZINE:
-                return $this->collectMagazine();
+                $this->collectMagazine();
+                break;
             case self::TOPIC_LATEST_STORIES:
-                return $this->collectLatestStories();
+                $this->collectLatestStories();
+                break;
             default:
                 throwServerException('Unknown topic: "' . $this->topicName . '"');
         }
-        return null;
     }
 
     public function getName()
@@ -130,6 +131,9 @@ class NationalGeographicBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $story
+     */
     private function addStory(array $story): void
     {
         $content = '';
@@ -204,6 +208,9 @@ class NationalGeographicBridge extends BridgeAbstract
         return $article_data[0];
     }
 
+    /**
+     * @param array<string, mixed> $image_module
+     */
     private function handleImages(array $image_module, $image_type): string
     {
         $image_alt = '';
@@ -238,7 +245,7 @@ class NationalGeographicBridge extends BridgeAbstract
             case 'video':
                 $image_credit = ($image_module['credit'] ?? '');
                 $description = ($image_module['description'] ?? '');
-                $caption = $description . ' Video can be watched on the article\'s page';
+                $caption = $description . " Video can be watched on the article's page";
                 $image = $image_module['image'];
                 $image_alt = $image['altText'];
                 $image_src = $image['src'];
@@ -254,6 +261,9 @@ class NationalGeographicBridge extends BridgeAbstract
 EOD;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function getFullArticle($uri): array
     {
         $html = getContents($uri);

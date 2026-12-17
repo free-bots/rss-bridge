@@ -270,9 +270,7 @@ class PixivBridge extends BridgeAbstract
     {
         $proxy = $this->getOption('proxy_url');
         if ($proxy) {
-            if (
-                (string) $proxy === '' || !preg_match('/https?:\/\/.*/', $proxy)
-            ) {
+            if (!preg_match('/https?:\/\/.*/', $proxy)) {
                 throwServerException('Invalid proxy_url value set. The proxy must include the HTTP/S at the beginning of the url.');
             }
         }
@@ -289,6 +287,9 @@ class PixivBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param array<string, mixed> $headers
+     */
     private function checkCookie(array $headers): void
     {
         if (array_key_exists('set-cookie', $headers)) {
@@ -318,6 +319,9 @@ class PixivBridge extends BridgeAbstract
     }
 
     //Cache getContents by default
+    /**
+     * @param array<int, mixed> $curlOptions
+     */
     private function getData(string $url, bool $cache = true, bool $getJSON = false, array $httpHeaders = [], array $curlOptions = [])
     {
         $cookie_str = $this->getCookie();

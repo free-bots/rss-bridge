@@ -26,7 +26,7 @@ class ManyVidsBridge extends BridgeAbstract
     {
         $profile = $this->getInput('profile');
         if (!$profile) {
-            throw new \Exception('No value for \'profile\' was provided.');
+            throw new \Exception("No value for 'profile' was provided.");
         }
 
         if (preg_match('#^(\d+/.*)$#', $profile, $m)) {
@@ -78,7 +78,7 @@ class ManyVidsBridge extends BridgeAbstract
 
             if ($price && $discountedPrice) {
                 $contentSegments[] = sprintf('<s>%s</s> <strong>%s</strong>', $price->innertext, $discountedPrice->innertext);
-            } elseif ($price && !$discountedPrice) {
+            } elseif ($price) {
                 $contentSegments[] = sprintf('<strong>%s</strong>', $price->innertext);
             }
 

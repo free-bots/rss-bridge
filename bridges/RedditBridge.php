@@ -177,6 +177,8 @@ class RedditBridge extends BridgeAbstract
                 $user = true;
                 $comments = $this->getInput('comments');
                 break;
+            default:
+                throwServerException('Unknown context: ' . $this->queriedContext);
         }
 
         $search = $this->getInput('search');
@@ -305,6 +307,9 @@ class RedditBridge extends BridgeAbstract
         usort($this->items, fn(array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function createSearchParameters($search, $flareInput, $subreddit, bool $user, $section, $time, ?string $queriedContext): array
     {
         $keywords = '';

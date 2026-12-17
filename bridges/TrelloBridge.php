@@ -551,6 +551,9 @@ class TrelloBridge extends BridgeAbstract
     private $feedName = '';
     private $feedURI = '';
 
+    /**
+     * @param array<string, string> $params
+     */
     private function queryAPI(string $path, array $params = [])
     {
         $url = 'https://trello.com/1/' . $path . '?' . http_build_query($params);
@@ -657,7 +660,7 @@ class TrelloBridge extends BridgeAbstract
         if (preg_match($regex, $url, $matches) > 0) {
             if ($matches[2] == 'b') {
                 $context = 'Board';
-            } else if ($matches[2] == 'c') {
+            } else {
                 $context = 'Card';
             }
             return [

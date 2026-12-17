@@ -68,7 +68,7 @@ class HeiseBridge extends FeedExpander
                 => 'https://www.heise.de/security/feed.xml',
                 'Security-Alert Meldungen'
                 => 'https://www.heise.de/security/Alerts/feed.xml',
-                'c\'t-Themen'
+                "c't-Themen"
                 => 'https://www.heise.de/ct/feed.xml',
                 'Make - Neueste Meldungen'
                 => 'https://www.heise.de/make/feed.xml',
@@ -110,10 +110,10 @@ class HeiseBridge extends FeedExpander
             'https://www.heise.de/developer/rss/colspan-dev-blog-atom.xml' => 'colspan',
             'https://www.heise.de/developer/rss/well-organized-blog-atom.xml' => 'Well Organized',
             'https://www.heise.de/developer/rss/von-menschen-und-maschinen-blog-atom.xml' => 'Von Menschen und Maschinen',
-            'https://www.heise.de/ct/blog/blog-atom.xml' => 'c\'t-Blog',
-            'https://www.heise.de/ct/blog/blog-ctlabs-atom.xml' => 'c\'t-Blog Labs',
-            'https://www.heise.de/ct/blog/blog-fgit-atom.xml' => 'c\'t-Blog Fair & Green IT',
-            'https://www.heise.de/ct/blog/blog-rtfm-atom.xml' => 'c\'t-Blog RTFM',
+            'https://www.heise.de/ct/blog/blog-atom.xml' => "c't-Blog",
+            'https://www.heise.de/ct/blog/blog-ctlabs-atom.xml' => "c't-Blog Labs",
+            'https://www.heise.de/ct/blog/blog-fgit-atom.xml' => "c't-Blog Fair & Green IT",
+            'https://www.heise.de/ct/blog/blog-rtfm-atom.xml' => "c't-Blog RTFM",
             'https://www.heise.de/tr/rss/news-atom.xml' => 'MIT Technology Review',
             'https://www.heise.de/tr/rss/blog-atom.xml' => 'MIT Technology Review Blog',
         ];
@@ -178,7 +178,7 @@ class HeiseBridge extends FeedExpander
             'https://www.heise.de/bestenlisten/testsieger/top-10-der-beste-mini-pc-mit-windows-11-im-test-amd-ryzen-dominiert/6cybv8w',
             'https://www.heise.de/bestenlisten/testsieger/top-10-der-beste-maehroboter-ohne-begrenzungskabel-mit-kamera-gps-oder-lidar/gb7xhbg',
         ];
-        if (in_array($item['uri'], $skipped)) {
+        if (in_array($item['uri'], $skipped, true)) {
             $this->logger->debug(sprintf('skip: %s', $item['uri']));
             return $item;
         }
@@ -194,10 +194,8 @@ class HeiseBridge extends FeedExpander
             'cookie: ssohls=' . $sessioncookie
         ]);
 
-        if ($article) {
-            $article = defaultLinkTo($article, $item['uri']);
-            $item = $this->addArticleToItem($item, $article);
-        }
+        $article = defaultLinkTo($article, $item['uri']);
+        $item = $this->addArticleToItem($item, $article);
 
         $article->clear();
 
@@ -207,6 +205,9 @@ class HeiseBridge extends FeedExpander
         return $item;
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     private function addArticleToItem(array $item, $article): array
     {
         // relink URIs, as the previous a-img tags weren't recognized by this function
@@ -266,7 +267,7 @@ class HeiseBridge extends FeedExpander
             $parsedUrl = parse_url($url);
             $baseUrl = $parsedUrl['scheme'] . '://' . $parsedUrl['host'];
             if (isset($parsedUrl['port'])) {
-                $baseUrl .= ':' . $pasedurl['port'];
+                $baseUrl .= ':' . $parsedUrl['port'];
             }
             $post->innertext = <<<EOD
 <blockquote class='mastodon-embed' data-embed-url='$url/embed'

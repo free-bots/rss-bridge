@@ -26,7 +26,7 @@ class PillowfortBridge extends BridgeAbstract
         'noretags' => [
             'name' => 'Prefer original tags',
             'type' => 'checkbox',
-            'title' => 'Check to use tags from original post(if available) instead of reblog\'s tags'
+            'title' => "Check to use tags from original post(if available) instead of reblog's tags"
         ],
         'image' => [
             'name' => 'Select image type',
@@ -166,6 +166,9 @@ EOD;
         return $text;
     }
 
+    /**
+     * @param array<string, mixed> $post
+     */
     protected function getItemFromPost(array $post): array
     {
         //check if its a reblog.

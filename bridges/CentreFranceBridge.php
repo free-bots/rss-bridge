@@ -17,10 +17,10 @@ class CentreFranceBridge extends BridgeAbstract
                     'Le Populaire du Centre' => 'lepopulaire.fr',
                     'La République du Centre' => 'larep.fr',
                     'Le Berry Républicain' => 'leberry.fr',
-                    'L\'Yonne Républicaine' => 'lyonne.fr',
-                    'L\'Écho Républicain' => 'lechorepublicain.fr',
+                    "L'Yonne Républicaine" => 'lyonne.fr',
+                    "L'Écho Républicain" => 'lechorepublicain.fr',
                     'Le Journal du Centre' => 'lejdc.fr',
-                    'L\'Éveil de la Haute-Loire' => 'leveil.fr',
+                    "L'Éveil de la Haute-Loire" => 'leveil.fr',
                     'Le Pays' => 'le-pays.fr'
                 ]
             ],
@@ -48,6 +48,9 @@ class CentreFranceBridge extends BridgeAbstract
         ]
     ];
 
+    /**
+     * @var array<string, int>
+     */
     private static array $monthNumberByFrenchName = [
         'janvier' => 1, 'février' => 2, 'mars' => 3, 'avril' => 4, 'mai' => 5, 'juin' => 6, 'juillet' => 7,
         'août' => 8, 'septembre' => 9, 'octobre' => 10, 'novembre' => 11, 'décembre' => 12
@@ -149,10 +152,10 @@ class CentreFranceBridge extends BridgeAbstract
             preg_match('/Publié le (\d{2}) (.+) (\d{4})( à (\d{2})h(\d{2}))?/', strip_tags($articleInformations[$publicationDateIndex]->innertext), $articleDateParts);
             if ($articleDateParts !== [] && array_key_exists($articleDateParts[2], self::$monthNumberByFrenchName)) {
                 $articleDate = new \DateTime('midnight');
-                $articleDate->setDate($articleDateParts[3], self::$monthNumberByFrenchName[$articleDateParts[2]], $articleDateParts[1]);
+                $articleDate->setDate((int) $articleDateParts[3], self::$monthNumberByFrenchName[$articleDateParts[2]], (int) $articleDateParts[1]);
 
                 if (count($articleDateParts) === 7) {
-                    $articleDate->setTime($articleDateParts[5], $articleDateParts[6]);
+                    $articleDate->setTime((int) $articleDateParts[5], (int) $articleDateParts[6]);
                 }
 
                 $item['timestamp'] = $articleDate->getTimestamp();

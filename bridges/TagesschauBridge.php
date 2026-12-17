@@ -99,9 +99,6 @@ class TagesschauBridge extends FeedExpander
             }
             return $item;
         }
-        if (!$article) {
-            return $item;
-        }
 
         $content = $article->find('article', 0);
         if (!$content) {
@@ -169,6 +166,8 @@ class TagesschauBridge extends FeedExpander
      * Some media items aren't hosted on taggesshow.de directly.
      * Instead, they are hosted by the regional ARD entities, like BR or NDR.
      * They need to be handled separately.
+     *
+     * @param array<string, mixed> $item
      */
     private function parseRegionalARDSite(array $item, string $titleImage): array
     {

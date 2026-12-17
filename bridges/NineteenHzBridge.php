@@ -151,6 +151,7 @@ class NineteenHzBridge extends BridgeAbstract
                     continue;
                 }
                 $links = [];
+                /** @var \DOMElement $anchor */
                 foreach ($xpath->query('.//a[@href]', $row) as $anchor) {
                     $url = urljoin($uri, trim($anchor->getAttribute('href')));
                     if (preg_match('~^https?://~i', $url)) {
@@ -183,6 +184,9 @@ class NineteenHzBridge extends BridgeAbstract
         }
     }
 
+    /**
+     * @param string[] $fields
+     */
     private function matchesLocation(array $fields, string $filter): bool
     {
         if ($filter === '') {

@@ -287,19 +287,6 @@ EOD
                 throwServerException('Invalid query context !');
         }
 
-        if (!$data) {
-            switch ($this->queriedContext) {
-                case 'By keyword or hashtag':
-                    throwServerException('twitter: No results for this query.');
-                    // fall-through
-                case 'By username':
-                    throwServerException('Requested username can\'t be found.');
-                    // fall-through
-                case 'By list':
-                    throwServerException('Requested username or list can\'t be found');
-            }
-        }
-
         $hidePictures = $this->getInput('nopic');
 
         $hidePinned = $this->getInput('nopinned');
@@ -585,6 +572,10 @@ EOD;
         return $this->feedIconUrl ?? parent::getIcon();
     }
 
+    /**
+     * @param array<string, mixed> $tweet1
+     * @param array<string, mixed> $tweet2
+     */
     private static function compareTweetId(array $tweet1, array $tweet2): int
     {
         return (intval($tweet1['id']) < intval($tweet2['id']) ? 1 : -1);

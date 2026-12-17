@@ -127,6 +127,9 @@ class TagesspiegelBridge extends FeedExpander
         return $this->parseArticle($item, $article);
     }
 
+    /**
+     * @param array<string, mixed> $item
+     */
     private function parseArticle(array $item, \simple_html_dom $article): array
     {
         $item['categories'] = [];
@@ -198,10 +201,8 @@ class TagesspiegelBridge extends FeedExpander
                     $srcsets = explode(',', $img->attr['srcset']);
                     foreach ($srcsets as &$srcset) {
                         $parts = explode(' ', trim($srcset));
-                        if (count($parts) > 0) {
-                            if (str_starts_with($parts[0], '/')) {
-                                $parts[0] = urljoin(self::URI, $parts[0]);
-                            }
+                        if (str_starts_with($parts[0], '/')) {
+                            $parts[0] = urljoin(self::URI, $parts[0]);
                         }
                         $srcset = implode(' ', $parts);
                     }
