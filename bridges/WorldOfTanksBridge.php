@@ -3,11 +3,14 @@
 class WorldOfTanksBridge extends FeedExpander
 {
     const MAINTAINER = 'Riduidel';
+
     const NAME = 'World of Tanks';
+
     const URI = 'https://worldoftanks.eu/';
+
     const DESCRIPTION = 'News about the tank slaughter game.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'lang' => [
             'name' => 'Langue',
             'type' => 'list',
@@ -18,9 +21,9 @@ class WorldOfTanksBridge extends FeedExpander
                 'Deutsch' => 'de',
                 'Čeština' => 'cs',
                 'Polski' => 'pl',
-                'Türkçe' => 'tr'
-            ]
-        ]
+                'Türkçe' => 'tr',
+            ],
+        ],
     ]];
 
     const POSSIBLE_ARTICLES = ['article', 'rich-article'];

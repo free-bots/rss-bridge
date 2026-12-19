@@ -3,10 +3,15 @@
 class CorreioDaFeiraBridge extends BridgeAbstract
 {
     const NAME = 'Correio da Feira';
+
     const URI = 'https://www.correiodafeira.pt/';
+
     const DESCRIPTION = 'Returns news from the Portuguese local newspaper Correio da Feira';
+
     const MAINTAINER = 'rmscoelho';
+
     const CACHE_TIMEOUT = 86400;
+
     const PARAMETERS = [
         [
             'feed' => [
@@ -25,9 +30,9 @@ class CorreioDaFeiraBridge extends BridgeAbstract
                     'Reportagem' => 'reportagem',
                     'Sociedade' => 'sociedade',
                     'Tecnologia' => 'tecnologia',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     public function getIcon(): string
@@ -37,7 +42,7 @@ class CorreioDaFeiraBridge extends BridgeAbstract
 
     public function getName(): string
     {
-        return !is_null($this->getKey('feed')) ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
+        return $this->getKey('feed') !== null ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
     }
 
     public function getURI(): string
@@ -50,13 +55,13 @@ class CorreioDaFeiraBridge extends BridgeAbstract
         $url = sprintf('https://www.correiodafeira.pt/categoria/%s', $this->getInput('feed'));
         $dom = getSimpleHTMLDOM($url);
         $dom = $dom->find('main', 0);
-        if (!$dom) {
+        if (! $dom) {
             throw new \Exception(sprintf('Unable to find css selector on `%s`', $url));
         }
         $dom = defaultLinkTo($dom, $this->getURI());
         foreach ($dom->find('div.post') as $article) {
             $a = $article->find('div.blog-box', 0);
-            //Get date and time of publishing
+            // Get date and time of publishing
             $time = $a->find('.post-date > :nth-child(2)', 0)->plaintext;
             $datetime = explode('/', $time);
             $year = $datetime[2];

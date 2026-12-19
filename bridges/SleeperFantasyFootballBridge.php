@@ -3,9 +3,13 @@
 class SleeperFantasyFootballBridge extends BridgeAbstract
 {
     const NAME = 'Sleeper.com Alerts';
+
     const URI = 'https://sleeper.com/topics/170000000000000000';
+
     const DESCRIPTION = 'Fantasy Football Alerts from Sleeper.com';
+
     const MAINTAINER = 'piyushpaliwal';
+
     const PARAMETERS = [];
 
     const CACHE_TIMEOUT = 3600; // 1 hour
@@ -41,7 +45,7 @@ class SleeperFantasyFootballBridge extends BridgeAbstract
         $timestamp = strtotime($timeString);
         return [
             'author' => $author,
-            'timestamp' => $timestamp
+            'timestamp' => $timestamp,
         ];
     }
 }

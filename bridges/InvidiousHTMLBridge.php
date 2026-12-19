@@ -5,9 +5,13 @@ declare(strict_types=1);
 class InvidiousHTMLBridge extends BridgeAbstract
 {
     const NAME = 'Invidious HTML Scraper';
+
     const URI = 'https://yewtu.be';
+
     const DESCRIPTION = 'Scrapes Invidious without relying on the Invidious RSS endpoint';
+
     const MAINTAINER = 'Avvyxx';
+
     const CACHE_TIMEOUT = 60 * 60 * 24; // 24 hours
     const PARAMETERS = [[
         'invidious' => [
@@ -23,19 +27,19 @@ class InvidiousHTMLBridge extends BridgeAbstract
         'includedescription' => [
             'name' => 'Include description',
             'type' => 'checkbox',
-            'title' => 'Include description'
+            'title' => 'Include description',
         ],
         'includeshorts' => [
             'name' => 'Include shorts',
             'type' => 'checkbox',
-            'title' => 'Include shorts'
+            'title' => 'Include shorts',
         ],
         'max_releases' => [
             'name' => 'max. number of releases',
             'type' => 'number',
             'title' => 'Maximum number of releases to include. Same for both videos and shorts.',
             'exampleValue' => 5,
-        ]
+        ],
     ]];
 
     private array $video_info = [];
@@ -61,7 +65,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
         foreach ($html->find('.pure-u-md-1-4') as $yt_item) {
             if ($max_releases == null || $i < $max_releases) {
                 $this->collectVideoData($yt_item);
-                $i += 1;
+                ++$i;
             }
         }
     }
@@ -74,9 +78,9 @@ class InvidiousHTMLBridge extends BridgeAbstract
 
     private function collectVideoData($yt_item): void
     {
-        $this->video_info['id']            = $this->findVideoID($yt_item);
-        $this->video_info['title']         = $this->findVideoTitle($yt_item);
-        $this->video_info['description']   = $this->findVideoDescription();
+        $this->video_info['id'] = $this->findVideoID($yt_item);
+        $this->video_info['title'] = $this->findVideoTitle($yt_item);
+        $this->video_info['description'] = $this->findVideoDescription();
         $this->video_info['thumbnail_uri'] = $this->findVideoThumbnailURI($yt_item);
         $this->video_info['date-uploaded'] = $this->findVideoUploadDate($yt_item);
 
@@ -85,12 +89,12 @@ class InvidiousHTMLBridge extends BridgeAbstract
 
     private function addItem(): void
     {
-        $item['uri']        = 'https://' . $this->getInput('invidious') . '/watch?v=' . $this->video_info['id'];
-        $item['title']      = $this->video_info['title'];
-        $item['timestamp']  = $this->video_info['date-uploaded'];
-        $item['author']     = $this->video_info['channel_name'];
-        $item['content']    = sprintf('<a href="%s"><img src="%s" /></a><br /><div>%s</div>', $item['uri'], $this->video_info['thumbnail_uri'], $this->video_info['description']);
-        $item['uid']        = $this->video_info['id'];
+        $item['uri'] = 'https://' . $this->getInput('invidious') . '/watch?v=' . $this->video_info['id'];
+        $item['title'] = $this->video_info['title'];
+        $item['timestamp'] = $this->video_info['date-uploaded'];
+        $item['author'] = $this->video_info['channel_name'];
+        $item['content'] = sprintf('<a href="%s"><img src="%s" /></a><br /><div>%s</div>', $item['uri'], $this->video_info['thumbnail_uri'], $this->video_info['description']);
+        $item['uid'] = $this->video_info['id'];
 
         $this->items[] = $item;
     }
@@ -113,7 +117,7 @@ class InvidiousHTMLBridge extends BridgeAbstract
 
     private function findVideoDescription()
     {
-        if (!$this->getInput('includedescription')) {
+        if (! $this->getInput('includedescription')) {
             return '';
         }
         $url = 'https://' . $this->getInput('invidious') . '/watch?v=' . $this->video_info['id'];
@@ -145,22 +149,22 @@ class InvidiousHTMLBridge extends BridgeAbstract
         $now = new DateTime();
         $relativeTime = trim($relativeTime);
 
-      // Match pattern: "Shared X unit(s) ago"
-        if (!preg_match('/shared\s+(\d+)\s+(second|minute|hour|day|week|month|year)s?\s+ago/i', $relativeTime, $matches)) {
-            throw new InvalidArgumentException("Cannot parse: '$relativeTime'");
+        // Match pattern: "Shared X unit(s) ago"
+        if (! preg_match('/shared\s+(\d+)\s+(second|minute|hour|day|week|month|year)s?\s+ago/i', $relativeTime, $matches)) {
+            throw new InvalidArgumentException("Cannot parse: '{$relativeTime}'");
         }
 
         $value = (int) $matches[1];
-        $unit  = $matches[2];
+        $unit = $matches[2];
 
         $intervalMap = [
-          'second' => "PT{$value}S",
-          'minute' => "PT{$value}M",
-          'hour'   => "PT{$value}H",
-          'day'    => "P{$value}D",
-          'week'   => "P{$value}W",
-          'month'  => "P{$value}M",
-          'year'   => "P{$value}Y",
+            'second' => "PT{$value}S",
+            'minute' => "PT{$value}M",
+            'hour'   => "PT{$value}H",
+            'day'    => "P{$value}D",
+            'week'   => "P{$value}W",
+            'month'  => "P{$value}M",
+            'year'   => "P{$value}Y",
         ];
 
         $now->sub(new DateInterval($intervalMap[$unit]));

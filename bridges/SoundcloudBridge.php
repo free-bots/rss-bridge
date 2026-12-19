@@ -3,8 +3,11 @@
 class SoundCloudBridge extends BridgeAbstract
 {
     const MAINTAINER = 'kranack, Roliga';
+
     const NAME = 'Soundcloud';
+
     const URI = 'https://soundcloud.com/';
+
     const CACHE_TIMEOUT = 600; // 10min
     const DESCRIPTION = 'Returns 10 newest music from user profile';
 
@@ -12,7 +15,7 @@ class SoundCloudBridge extends BridgeAbstract
         'u' => [
             'name' => 'username',
             'exampleValue' => 'thekidlaroi',
-            'required' => true
+            'required' => true,
         ],
         't' => [
             'name' => 'Content',
@@ -24,20 +27,24 @@ class SoundCloudBridge extends BridgeAbstract
                 'Albums' => 'albums',
                 'Playlists' => 'playlists',
                 'Reposts' => 'reposts',
-                'Likes' => 'likes'
-            ]
-        ]
+                'Likes' => 'likes',
+            ],
+        ],
     ]];
 
     private string $apiUrl = 'https://api-v2.soundcloud.com/';
+
     // Without url=http, player URL returns a 404
     private string $playerUrl = 'https://w.soundcloud.com/player/?url=http';
+
     private string $widgetUrl = 'https://widget.sndcdn.com/';
 
     private $feedTitle;
+
     private $feedIcon;
 
     private string $clientIdRegex = '/client_id.*?"(.+?)"/';
+
     private string $widgetRegex = '/widget-.+?\.js/';
 
     public function collectData(): void
@@ -118,7 +125,7 @@ HTML;
     {
         $clientID = $this->cache->get('SoundCloudBridge_client_id');
 
-        if (!$clientID) {
+        if (! $clientID) {
             return $this->refreshClientID();
         }
         return $clientID;
@@ -159,16 +166,20 @@ HTML;
             . http_build_query($parameters);
     }
 
-    private function getUser($username)
+    private function getUser($username): mixed
     {
-        $parameters = ['url' => self::URI . $username];
+        $parameters = [
+            'url' => self::URI . $username,
+        ];
 
         return $this->getApi('resolve', $parameters);
     }
 
-    private function getUserItems($userId, $type)
+    private function getUserItems($userId, $type): mixed
     {
-        $parameters = ['limit' => 10];
+        $parameters = [
+            'limit' => 10,
+        ];
         $endpoint = 'users/' . $userId . '/' . $type;
 
         if ($type === 'playlists') {
@@ -189,14 +200,14 @@ HTML;
     /**
      * @param array<int|string> $parameters
      */
-    private function getApi(string $endpoint, array $parameters)
+    private function getApi(string $endpoint, array $parameters): mixed
     {
         $parameters['client_id'] = $this->getClientID();
         $url = $this->buildApiUrl($endpoint, $parameters);
 
         try {
             return json_decode(getContents($url));
-        } catch (Exception $e) {
+        } catch (Exception) {
             // Retry once with refreshed client ID
             $parameters['client_id'] = $this->refreshClientID();
             $url = $this->buildApiUrl($endpoint, $parameters);
@@ -215,7 +226,9 @@ HTML;
 
         $apiItems = $this->getApi(
             'tracks',
-            ['ids' => $trackids]
+            [
+                'ids' => $trackids,
+            ]
         );
 
         $list = '';

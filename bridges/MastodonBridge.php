@@ -9,11 +9,14 @@ class MastodonBridge extends BridgeAbstract
     // so use the official feed: https://pixelfed.instance/users/username.atom (Posts only)
 
     const MAINTAINER = 'Austin Huang';
+
     const NAME = 'ActivityPub';
+
     const CACHE_TIMEOUT = 900; // 15mn
     const DESCRIPTION = 'Returns recent statuses. Supports Mastodon, Pleroma and Misskey, among others. Access to
     instances that have Authorized Fetch enabled requires
     <a href="https://rss-bridge.github.io/rss-bridge/Bridge_Specific/ActivityPub_(Mastodon).html">configuration</a>.';
+
     const URI = 'https://mastodon.social';
 
     // Some Mastodon instances use Secure Mode which requires all requests to be signed.
@@ -43,12 +46,12 @@ class MastodonBridge extends BridgeAbstract
         'norep' => [
             'name' => 'Without replies',
             'type' => 'checkbox',
-            'title' => 'Hide replies, as determined by relations (not mentions).'
+            'title' => 'Hide replies, as determined by relations (not mentions).',
         ],
         'noboost' => [
             'name' => 'Without boosts',
             'type' => 'checkbox',
-            'title' => 'Hide boosts. This will reduce loading time as RSS-Bridge fetches the boosted status from other federated instances.'
+            'title' => 'Hide boosts. This will reduce loading time as RSS-Bridge fetches the boosted status from other federated instances.',
         ],
         'signaturetype' => [
             'type' => 'list',
@@ -60,7 +63,7 @@ class MastodonBridge extends BridgeAbstract
                 'With Query (GoToSocial)' => 'query',
                 "Don't sign" => 'nosig',
             ],
-            'defaultValue' => 'noquery'
+            'defaultValue' => 'noquery',
         ],
     ]];
 
@@ -71,7 +74,7 @@ class MastodonBridge extends BridgeAbstract
         }
 
         $user = $this->fetchAP($this->getURI());
-        if (!isset($user['outbox'])) {
+        if (! isset($user['outbox'])) {
             throw new \Exception('Unable to find the outbox');
         }
         $content = $this->fetchAP($user['outbox']);
@@ -103,7 +106,7 @@ class MastodonBridge extends BridgeAbstract
                 // We fetch the boosted content.
                 try {
                     $rtContent = $this->fetchAP($content['object']);
-                    if (!$rtContent) {
+                    if (! $rtContent) {
                         // Sometimes fetchAP returns null. Someone should figure out why. json_decode failure?
                         break;
                     }
@@ -113,7 +116,7 @@ class MastodonBridge extends BridgeAbstract
 
                     if (is_string($attributedTo)) {
                         $rtUser = $this->loadCacheValue($attributedTo);
-                        if (!$rtUser) {
+                        if (! $rtUser) {
                             // We fetch the author, since we cannot always assume the format of the URL.
                             $user = $this->fetchAP($attributedTo);
                             preg_match('/https?:\/\/([a-z0-9-\.]{0,})\//', $attributedTo, $matches);
@@ -129,7 +132,7 @@ class MastodonBridge extends BridgeAbstract
                         // TODO
                     }
                     $item = $this->parseObject($rtContent, $item);
-                } catch (HttpException $e) {
+                } catch (HttpException) {
                     $item['title'] = 'Shared an unreachable status: ' . $content['object'];
                     $item['content'] = $content['object'];
                     $item['uri'] = $content['object'];
@@ -139,7 +142,7 @@ class MastodonBridge extends BridgeAbstract
                 if ($this->getInput('norep') && isset($content['inReplyTo'])) {
                     return null;
                 }
-                if ($this->getInput('noregular') && !isset($content['inReplyTo'])) {
+                if ($this->getInput('noregular') && ! isset($content['inReplyTo'])) {
                     return null;
                 }
                 $item['title'] = '';
@@ -150,7 +153,7 @@ class MastodonBridge extends BridgeAbstract
                 if ($this->getInput('norep') && isset($content['object']['inReplyTo'])) {
                     return null;
                 }
-                if ($this->getInput('noregular') && !isset($content['object']['inReplyTo'])) {
+                if ($this->getInput('noregular') && ! isset($content['object']['inReplyTo'])) {
                     return null;
                 }
                 $item['title'] = '';
@@ -195,7 +198,7 @@ class MastodonBridge extends BridgeAbstract
         }
         $item['timestamp'] = $object['published'];
 
-        if (!isset($object['attachment'])) {
+        if (! isset($object['attachment'])) {
             return $item;
         }
 
@@ -251,7 +254,7 @@ class MastodonBridge extends BridgeAbstract
             $resource = 'acct:' . $this->getUsername() . '@' . $this->getInstance();
             $webfingerUrl = 'https://' . $this->getInstance() . '/.well-known/webfinger?resource=' . $resource;
             $webfingerHeader = [
-                'Accept: application/jrd+json'
+                'Accept: application/jrd+json',
             ];
             $webfinger = json_decode(getContents($webfingerUrl, $webfingerHeader), true);
             foreach ($webfinger['links'] as $link) {
@@ -286,7 +289,7 @@ class MastodonBridge extends BridgeAbstract
         $headers = [
             'Accept: application/activity+json',
             'Host: ' . $matches[1],
-            'Date: ' . $date
+            'Date: ' . $date,
         ];
         $privateKey = $this->getOption('private_key');
         $keyId = $this->getOption('key_id');
@@ -306,7 +309,7 @@ class MastodonBridge extends BridgeAbstract
         }
         try {
             return Json::decode(getContents($url, $headers));
-        } catch (\JsonException $e) {
+        } catch (\JsonException) {
             return null;
         }
     }

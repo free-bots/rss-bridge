@@ -3,8 +3,11 @@
 class CssSelectorComplexBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Lars Stegman';
+
     const NAME = 'CSS Selector Complex';
+
     const URI = 'https://github.com/RSS-Bridge/rss-bridge/';
+
     const DESCRIPTION = <<<EOT
         Convert any site to RSS feed using CSS selectors (Advanced Users). The bridge first selects 
         the element describing the article entries. It then extracts the links to the articles from 
@@ -12,19 +15,20 @@ class CssSelectorComplexBridge extends BridgeAbstract
         the selected elements, or downloads the page for each article and parses those. Parsing the 
         elements or page is done using the provided selectors.
         EOT;
+
     const PARAMETERS = [
         [
             'home_page' => [
                 'name' => 'Site URL: Page with latest articles',
                 'exampleValue' => 'https://example.com/blog/',
-                'required' => true
+                'required' => true,
             ],
             'cookie' => [
                 'name' => '[Optional] Cookie',
                 'title' => <<<EOT
                 Use when the website does not send the page contents, unless a static cookie is included.
                 EOT,
-                'exampleValue' => 'sessionId=deadb33f'
+                'exampleValue' => 'sessionId=deadb33f',
             ],
             'title_cleanup' => [
                 'name' => '[Optional] Text to remove from feed title',
@@ -44,7 +48,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
                 `a` element is used.
                 EOT,
                 'exampleValue' => 'div.article',
-                'required' => true
+                'required' => true,
             ],
             'url_selector' => [
                 'name' => '[Optional] Selector for link elements',
@@ -54,7 +58,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
                     is used to create entries in the feed.
                     EOT,
                 'exampleValue' => 'a.article',
-                'defaultValue' => 'a'
+                'defaultValue' => 'a',
             ],
             'url_pattern' => [
                 'name' => '[Optional] Pattern for site URLs to keep in feed',
@@ -69,7 +73,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
                 the css selectors. (Slower!)
                 Otherwise, the element selected by the article entry selector is used.
                 EOT,
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'article_page_content_selector' => [
                 'name' => '[Optional] Selector to select article element',
@@ -84,14 +88,14 @@ class CssSelectorComplexBridge extends BridgeAbstract
             'title_selector' => [
                 'name' => '[Optional] Selector for the article title',
                 'title' => 'Selector to select the article title',
-                'defaultValue' => 'h1'
+                'defaultValue' => 'h1',
             ],
             'category_selector' => [
                 'name' => '[Optional] Categories',
                 'title' => <<<EOT
                 Selector to extract the catgories the article has
                 EOT,
-                'exampleValue' => 'span.category, #main-category'
+                'exampleValue' => 'span.category, #main-category',
             ],
             'author_selector' => [
                 'name' => '[Optional] Author',
@@ -99,7 +103,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
                 Selector to extract the author of the article. If multiple elements are selected
                 the first one is used.
                 EOT,
-                'exampleValue' => 'span#author'
+                'exampleValue' => 'span#author',
             ],
             'time_selector' => [
                 'name' => '[Optional] Time selector',
@@ -119,9 +123,9 @@ class CssSelectorComplexBridge extends BridgeAbstract
             'remove_styling' => [
                 'name' => '[Optional] Remove styling',
                 'title' => 'Remove class and style attributes from the page elements',
-                'type' => 'checkbox'
-            ]
-        ]
+                'type' => 'checkbox',
+            ],
+        ],
     ];
 
     private string $feedName = '';
@@ -137,7 +141,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!empty($this->feedName)) {
+        if (! empty($this->feedName)) {
             return $this->feedName;
         }
         return parent::getName();
@@ -150,7 +154,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
     {
         $headers = [];
         $cookie = $this->getInput('cookie');
-        if (!empty($cookie)) {
+        if (! empty($cookie)) {
             $headers[] = 'Cookie: ' . $cookie;
         }
 
@@ -225,9 +229,9 @@ class CssSelectorComplexBridge extends BridgeAbstract
      */
     protected function filterUrlList($links, $url_pattern, $limit = 0)
     {
-        if (!empty($url_pattern)) {
+        if (! empty($url_pattern)) {
             $url_pattern = '/' . str_replace('/', '\/', $url_pattern) . '/';
-            $links = array_filter($links, fn($url): bool => preg_match($url_pattern, $url) === 1);
+            $links = array_filter($links, fn ($url): bool => preg_match($url_pattern, $url) === 1);
         }
 
         if ($limit > 0 && count($links) > $limit) {
@@ -249,7 +253,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
             $page = getSimpleHTMLDOMCached($page, 86400, $this->getHeaders());
         }
         $title = html_entity_decode($page->find('title', 0)->plaintext);
-        if (!empty($title)) {
+        if (! empty($title)) {
             $title = trim(str_replace($title_cleanup, '', $title));
         }
 
@@ -269,7 +273,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
             $content = str_get_html($content);
         }
 
-        if (!empty($cleanup_selector)) {
+        if (! empty($cleanup_selector)) {
             foreach ($content->find($cleanup_selector) as $item_to_clean) {
                 $item_to_clean->outertext = '';
             }
@@ -288,7 +292,6 @@ class CssSelectorComplexBridge extends BridgeAbstract
         }
         return $content;
     }
-
 
     /**
      * Retrieve first N link+element from webpage URL or DOM satisfying the specified criteria
@@ -315,7 +318,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         $links_with_elements = [];
         foreach ($entryElements as $entry) {
             $url_element = $entry->find($url_selector, 0);
-            if (is_null($url_element)) {
+            if ($url_element === null) {
                 // No `a` element found in this entry
                 if ($entry->tag == 'a') {
                     $url_element = $entry;
@@ -347,7 +350,6 @@ class CssSelectorComplexBridge extends BridgeAbstract
         return $items;
     }
 
-
     /**
      * Retrieve article element from its URL using content selector and return the DOM element
      * @param string $entry_url URL to retrieve article from
@@ -359,7 +361,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         $entry_html = getSimpleHTMLDOMCached($entry_url, 86400, $this->getHeaders());
         $article_content = $entry_html->find($content_selector, 0);
 
-        if (is_null($article_content)) {
+        if ($article_content === null) {
             throwClientException('Could not get article content at URL: ' . $entry_url);
         }
         return defaultLinkTo($article_content, $entry_url);
@@ -415,7 +417,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         $article_content = convertLazyLoading($entry_html);
 
         $article_title = '';
-        if (is_null($title_selector)) {
+        if ($title_selector === null) {
             $article_title = $title_default;
         } else {
             $titleElement = $entry_html->find($title_selector, 0);
@@ -425,12 +427,12 @@ class CssSelectorComplexBridge extends BridgeAbstract
         }
 
         $author = null;
-        if (!is_null($author_selector) && $author_selector != '') {
+        if ($author_selector !== null && $author_selector != '') {
             $author = trim($entry_html->find($author_selector, 0)->innertext);
         }
 
         $categories = [];
-        if (!is_null($category_selector) && $category_selector != '') {
+        if ($category_selector !== null && $category_selector != '') {
             $category_elements = $entry_html->find($category_selector);
             foreach ($category_elements as $category_element) {
                 $categories[] = trim($category_element->innertext);
@@ -438,7 +440,7 @@ class CssSelectorComplexBridge extends BridgeAbstract
         }
 
         $time = null;
-        if (!is_null($time_selector) && $time_selector != '') {
+        if ($time_selector !== null && $time_selector != '') {
             $time_element = $entry_html->find($time_selector, 0);
             $time = $time_element->getAttribute('datetime');
             if (empty($time)) {

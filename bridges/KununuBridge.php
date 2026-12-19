@@ -3,8 +3,11 @@
 class KununuBridge extends BridgeAbstract
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'Kununu';
+
     const URI = 'https://www.kununu.com/';
+
     const CACHE_TIMEOUT = 86400; // 24h
     const DESCRIPTION = 'Returns the latest reviews for a company and site of your choice.';
 
@@ -17,37 +20,37 @@ class KununuBridge extends BridgeAbstract
                 'values' => [
                     'Austria' => 'at',
                     'Germany' => 'de',
-                    'Switzerland' => 'ch'
+                    'Switzerland' => 'ch',
                 ],
                 'exampleValue' => 'de',
             ],
             'include_ratings' => [
                 'name' => 'Include ratings',
                 'type' => 'checkbox',
-                'title' => 'Activate to include ratings in the feed'
+                'title' => 'Activate to include ratings in the feed',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'defaultValue' => 3,
-                'title' => "Maximum number of items to return in the feed.\n0 = unlimited"
-            ]
+                'title' => "Maximum number of items to return in the feed.\n0 = unlimited",
+            ],
         ],
         [
             'company' => [
                 'name' => 'Company',
                 'required' => true,
                 'exampleValue' => 'kununu',
-                'title' => 'Insert company name (i.e. Kununu) or URI path (i.e. kununu)'
-            ]
-        ]
+                'title' => 'Insert company name (i.e. Kununu) or URI path (i.e. kununu)',
+            ],
+        ],
     ];
 
     private $companyName = '';
 
     public function getURI()
     {
-        if (!is_null($this->getInput('company')) && !is_null($this->getInput('site'))) {
+        if ($this->getInput('company') !== null && $this->getInput('site') !== null) {
             $company = $this->fixCompanyName($this->getInput('company'));
             $site = $this->getInput('site');
 
@@ -59,7 +62,7 @@ class KununuBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('company'))) {
+        if ($this->getInput('company') !== null) {
             $company = $this->fixCompanyName($this->getInput('company'));
             return ($this->companyName ?: $company) . ' - ' . self::NAME;
         }
@@ -98,8 +101,8 @@ class KununuBridge extends BridgeAbstract
     }
 
     /**
-    * Returns JSON API url
-    */
+     * Returns JSON API url
+     */
     private function getAPI(): string
     {
         $company = $this->fixCompanyName($this->getInput('company'));
@@ -119,8 +122,8 @@ class KununuBridge extends BridgeAbstract
         $company = str_replace(' ', '-', $company);
         $company = strtolower($company);
 
-        $umlauts = ['/ä/','/ö/','/ü/','/Ä/','/Ö/','/Ü/','/ß/'];
-        $replace = ['ae','oe','ue','Ae','Oe','Ue','ss'];
+        $umlauts = ['/ä/', '/ö/', '/ü/', '/Ä/', '/Ö/', '/Ü/', '/ß/'];
+        $replace = ['ae', 'oe', 'ue', 'Ae', 'Oe', 'Ue', 'ss'];
 
         return preg_replace($umlauts, $replace, $company);
     }
@@ -137,7 +140,7 @@ class KununuBridge extends BridgeAbstract
             $retVal .= '<h4>' . $text['id'] . '</h4><p>' . $text['text'] . '</p>';
         }
 
-        if ($this->getInput('include_ratings') && !empty($json['ratings'])) {
+        if ($this->getInput('include_ratings') && ! empty($json['ratings'])) {
             $retVal .= (empty($retVal) ? '' : '<hr>') . '<table>';
             foreach ($json['ratings'] as $rating) {
                 $retVal .= <<<EOD

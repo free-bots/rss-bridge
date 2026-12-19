@@ -18,14 +18,20 @@ class XenForoBridge extends BridgeAbstract
 {
     // Bridge specific constants
     const CONTEXT_THREAD = 'Thread';
+
     const XENFORO_VERSION_1 = '1.0';
+
     const XENFORO_VERSION_2 = '2.0';
 
     // RSS-Bridge constants
     const NAME = 'XenForo';
+
     const URI = 'https://xenforo.com/';
+
     const DESCRIPTION = 'Generates feeds for threads in forums powered by XenForo';
+
     const MAINTAINER = 'logmanoriginal';
+
     const PARAMETERS = [
         self::CONTEXT_THREAD => [
             'url' => [
@@ -33,8 +39,8 @@ class XenForoBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert URL to the thread for which the feed should be generated',
-                'exampleValue' => 'https://xenforo.com/community/threads/guide-to-suggestions.2285/'
-            ]
+                'exampleValue' => 'https://xenforo.com/community/threads/guide-to-suggestions.2285/',
+            ],
         ],
         'global' => [
             'limit' => [
@@ -42,14 +48,17 @@ class XenForoBridge extends BridgeAbstract
                 'type' => 'number',
                 'required' => false,
                 'title' => 'Specify maximum number of elements to return in the feed',
-                'defaultValue' => 10
-            ]
-        ]
+                'defaultValue' => 10,
+            ],
+        ],
     ];
+
     const CACHE_TIMEOUT = 7200; // 10 minutes
 
     private $title = '';
-    private $threadurl = '';
+
+    private string|false $threadurl = '';
+
     private ?string $version = null; // Holds the XenForo version
 
     public function getName()
@@ -144,7 +153,7 @@ class XenForoBridge extends BridgeAbstract
                 break;
         }
 
-        usort($this->items, fn(array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
+        usort($this->items, fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
 
         $this->items = array_slice($this->items, 0, $this->getInput('limit'));
     }
@@ -163,7 +172,7 @@ class XenForoBridge extends BridgeAbstract
             or throwServerException('Error finding message list!');
 
         foreach ($messageList as $post) {
-            if (!isset($post->attr['id'])) { // Skip ads
+            if (! isset($post->attr['id'])) { // Skip ads
                 continue;
             }
 
@@ -249,7 +258,7 @@ class XenForoBridge extends BridgeAbstract
             or throwServerException('Error finding message list!');
 
         foreach ($messageList as $post) {
-            if (!isset($post->attr['id'])) { // Skip ads
+            if (! isset($post->attr['id'])) { // Skip ads
                 continue;
             }
 
@@ -282,10 +291,10 @@ class XenForoBridge extends BridgeAbstract
         // high. When this happens we need to load further pages (from last backwards)
         if (($pageNav = $html->find('div.PageNav', 0))) {
             $lastpage = $pageNav->{'data-last'};
-            $baseurl  = $pageNav->{'data-baseurl'};
+            $baseurl = $pageNav->{'data-baseurl'};
             $sentinel = $pageNav->{'data-sentinel'};
 
-            $hosturl  = parse_url($this->threadurl, PHP_URL_SCHEME)
+            $hosturl = parse_url($this->threadurl, PHP_URL_SCHEME)
             . '://'
             . parse_url($this->threadurl, PHP_URL_HOST)
             . '/';
@@ -325,7 +334,7 @@ class XenForoBridge extends BridgeAbstract
 
             $sentinel = '{{sentinel}}';
 
-            $hosturl  = parse_url($this->threadurl, PHP_URL_SCHEME)
+            $hosturl = parse_url($this->threadurl, PHP_URL_SCHEME)
             . '://'
             . parse_url($this->threadurl, PHP_URL_HOST);
 
@@ -378,7 +387,7 @@ class XenForoBridge extends BridgeAbstract
             'September',
             'October',
             'November',
-            'December'
+            'December',
         ];
 
         switch ($lang) {
@@ -399,7 +408,7 @@ class XenForoBridge extends BridgeAbstract
                     'September',
                     'Oktober',
                     'November',
-                    'Dezember'
+                    'Dezember',
                 ];
 
                 $mnamesdeshort = [
@@ -414,7 +423,7 @@ class XenForoBridge extends BridgeAbstract
                     'Sep.',
                     'Okt.',
                     'Nov.',
-                    'Dez.'
+                    'Dez.',
                 ];
 
                 $date = str_ireplace($mnamesde, $mnamesen, $date);

@@ -3,9 +3,13 @@
 class IndiegogoBridge extends BridgeAbstract
 {
     const NAME = 'Indiegogo';
+
     const URI = 'https://www.indiegogo.com';
+
     const DESCRIPTION = 'Fetch projects by category';
+
     const MAINTAINER = 'bockiii';
+
     const PARAMETERS = [
         'global' => [
             'timing' => [
@@ -17,7 +21,7 @@ class IndiegogoBridge extends BridgeAbstract
                     'Just Launched' => 'just_launched',
                     'Ending Soon' => 'ending_soon',
                 ],
-                'defaultValue' => 'Just Launched'
+                'defaultValue' => 'Just Launched',
             ],
         ],
         'All Categories' => [],
@@ -85,7 +89,9 @@ class IndiegogoBridge extends BridgeAbstract
         $data_array = $this->getCategories();
 
         $header = ['Content-type: application/json'];
-        $opts = [CURLOPT_POSTFIELDS => json_encode($data_array)];
+        $opts = [
+            CURLOPT_POSTFIELDS => json_encode($data_array),
+        ];
         $html = getContents($url, $header, $opts);
         $html_response = json_decode($html, true);
 
@@ -114,7 +120,7 @@ class IndiegogoBridge extends BridgeAbstract
             'page_num'  => 1,
             'per_page'  => 12,
             'q' => '',
-            'tags'  => []
+            'tags'  => [],
         ];
 
         switch ($this->queriedContext) {

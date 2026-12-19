@@ -3,9 +3,13 @@
 class YorushikaBridge extends BridgeAbstract
 {
     const NAME = 'Yorushika';
+
     const URI = 'https://yorushika.com';
+
     const DESCRIPTION = "Return news from Yorushika's offical website";
+
     const MAINTAINER = 'Miicat_47';
+
     const PARAMETERS = [
         'global' => [
             'lang' => [
@@ -18,11 +22,10 @@ class YorushikaBridge extends BridgeAbstract
                     '한국어' => 'ko',
                     '中文(繁體字)' => 'zh-tw',
                     '中文(簡体字)' => 'zh-cn',
-                ]
+                ],
             ],
         ],
-        'All categories' => [
-        ],
+        'All categories' => [],
         'Only selected categories' => [
             'yorushika' => [
                 'name' => 'Yorushika',
@@ -36,7 +39,7 @@ class YorushikaBridge extends BridgeAbstract
                 'name' => 'n-buna',
                 'type' => 'checkbox',
             ],
-        ]
+        ],
     ];
 
     public function collectData(): void
@@ -63,7 +66,7 @@ class YorushikaBridge extends BridgeAbstract
         $categories = [];
         if ($this->queriedContext == 'All categories') {
             $categories[] = 'all';
-        } else if ($this->queriedContext == 'Only selected categories') {
+        } elseif ($this->queriedContext == 'Only selected categories') {
             if ($this->getInput('yorushika')) {
                 $categories[] = 'ヨルシカ';
             }
@@ -83,7 +86,7 @@ class YorushikaBridge extends BridgeAbstract
 
             // Get article category and check the filters
             $art_category = $art->find('.category', 0)->plaintext;
-            if (!in_array('all', $categories) && !in_array($art_category, $categories)) {
+            if (! in_array('all', $categories) && ! in_array($art_category, $categories)) {
                 // Filtering is enabled and the category is not selected, skipping
                 continue;
             }
@@ -110,7 +113,6 @@ class YorushikaBridge extends BridgeAbstract
             if ($yt_embed) {
                 $yt_embed->outertext = handleYoutube($yt_embed->outertext);
             }
-
 
             $item['uri'] = $url;
             $item['title'] = $title . ' (' . $art_category . ')';

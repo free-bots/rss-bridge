@@ -3,9 +3,13 @@
 class DockerHubBridge extends BridgeAbstract
 {
     const NAME = 'Docker Hub';
+
     const URI = 'https://hub.docker.com';
+
     const DESCRIPTION = 'Returns new images for a container';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [
         'User Submitted Image' => [
             'user' => [
@@ -25,7 +29,7 @@ class DockerHubBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'latest',
-            ]
+            ],
         ],
         'Official Image' => [
             'repo' => [
@@ -39,14 +43,16 @@ class DockerHubBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'alpine3.17',
-            ]
-        ]
+            ],
+        ],
     ];
 
     const CACHE_TIMEOUT = 3600; // 1 hour
 
     private string $apiURL = 'https://hub.docker.com/v2/repositories/';
+
     private string $imageUrlRegex = '/hub\.docker\.com\/r\/([\w]+)\/([\w-]+)\/?/';
+
     private string $officialImageUrlRegex = '/hub\.docker\.com\/_\/([\w-]+)\/?/';
 
     public function detectParameters($url): ?array

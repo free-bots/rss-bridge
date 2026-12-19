@@ -3,11 +3,15 @@
 class TheGuardianBridge extends FeedExpander
 {
     const MAINTAINER = 'IceWreck';
+
     const NAME = 'The Guardian';
+
     const URI = 'https://www.theguardian.com/';
+
     const CACHE_TIMEOUT = 600; // This is a news site, so don't cache for more than 10 mins
     const DESCRIPTION = 'RSS feed for The Guardian';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
             'type' => 'list',
@@ -23,9 +27,9 @@ class TheGuardianBridge extends FeedExpander
                 'Opinion' => '/uk/commentisfree/rss',
                 'Lifestyle' => '/uk/lifeandstyle/rss',
                 'Culture' => '/uk/culture/rss',
-                'Sports' => '/uk/sport/rss'
-            ]
-        ]
+                'Sports' => '/uk/sport/rss',
+            ],
+        ],
 
         /*
 
@@ -45,7 +49,6 @@ class TheGuardianBridge extends FeedExpander
         Just add that topic as a value in the PARAMETERS const.
 
         */
-
 
     ]];
 

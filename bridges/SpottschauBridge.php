@@ -3,8 +3,11 @@
 class SpottschauBridge extends BridgeAbstract
 {
     const NAME = 'Härringers Spottschau';
+
     const URI = 'https://spottschau.com/';
+
     const DESCRIPTION = 'Returns the latest strip from the "Härringers Spottschau" comic.';
+
     const MAINTAINER = 'sal0max';
 
     const CACHE_TIMEOUT = 86400; // 24h
@@ -27,6 +30,6 @@ class SpottschauBridge extends BridgeAbstract
             'enclosures' => [$src],
             'author' => 'Christoph Härringer',
             'uid' => $src,
-            ];
+        ];
     }
 }

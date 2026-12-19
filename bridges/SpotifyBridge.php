@@ -3,35 +3,40 @@
 class SpotifyBridge extends BridgeAbstract
 {
     const NAME = 'Spotify';
+
     const URI = 'https://spotify.com/';
+
     const DESCRIPTION = 'Fetches the latest items from one or more artists, playlists or podcasts';
+
     const MAINTAINER = 'Paroleen';
+
     const CACHE_TIMEOUT = 3600;
+
     const PARAMETERS = [
         'By Spotify URIs' => [
             'clientid' => [
                 'name' => 'Client ID',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'clientsecret' => [
                 'name' => 'Client secret',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'country' => [
                 'name' => 'Country/Market',
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'US',
-                'defaultValue' => 'US'
+                'defaultValue' => 'US',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => false,
                 'exampleValue' => 10,
-                'defaultValue' => 10
+                'defaultValue' => 10,
             ],
             'spotifyuri' => [
                 'name' => 'Spotify URIs',
@@ -47,33 +52,33 @@ class SpotifyBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'album,single,appears_on,compilation',
-                'defaultValue' => 'album,single'
-            ]
+                'defaultValue' => 'album,single',
+            ],
         ],
         'By Spotify Search' => [
             'clientid' => [
                 'name' => 'Client ID',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'clientsecret' => [
                 'name' => 'Client secret',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'market' => [
                 'name' => 'Market',
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'US',
-                'defaultValue' => 'US'
+                'defaultValue' => 'US',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => false,
                 'exampleValue' => 10,
-                'defaultValue' => 10
+                'defaultValue' => 10,
             ],
             'query' => [
                 'name' => 'Search query',
@@ -86,13 +91,15 @@ class SpotifyBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'exampleValue' => 'album,episode',
-                'defaultValue' => 'album,episode'
-            ]
+                'defaultValue' => 'album,episode',
+            ],
         ],
     ];
 
     private $uri = '';
+
     private $name = '';
+
     private $token = '';
 
     public function collectData(): void
@@ -124,7 +131,7 @@ class SpotifyBridge extends BridgeAbstract
             $entries = $this->getEntriesFromQuery();
         }
 
-        usort($entries, fn($entry1, $entry2): int => $this->getDate($entry2) <=> $this->getDate($entry1));
+        usort($entries, fn ($entry1, $entry2): int => $this->getDate($entry2) <=> $this->getDate($entry1));
 
         foreach ($entries as $entry) {
             if (! isset($entry['type'])) {
@@ -155,7 +162,7 @@ class SpotifyBridge extends BridgeAbstract
         } else {
             $basicAuth = base64_encode(sprintf('%s:%s', $this->getInput('clientid'), $this->getInput('clientsecret')));
             $json = getContents('https://accounts.spotify.com/api/token', [
-                "Authorization: Basic $basicAuth",
+                "Authorization: Basic {$basicAuth}",
             ], [
                 CURLOPT_POSTFIELDS => 'grant_type=client_credentials',
             ]);
@@ -225,7 +232,7 @@ class SpotifyBridge extends BridgeAbstract
                 'playlist' => 'track',
                 'show' => 'episode',
             ];
-            if (!isset($types[$type])) {
+            if (! isset($types[$type])) {
                 throw new \Exception(sprintf('Unsupported Spotify URI: %s', $uri));
             }
             $entry_type = $types[$type];
@@ -358,7 +365,7 @@ class SpotifyBridge extends BridgeAbstract
     {
         $spotifyUri = $this->getInput('spotifyuri');
 
-        if (!is_null($spotifyUri) && strpos($spotifyUri, ',') === false) {
+        if ($spotifyUri !== null && ! str_contains($spotifyUri, ',')) {
             $uris = explode(',', $spotifyUri);
             $firstUri = $uris[0];
             $type = explode(':', $firstUri)[1];

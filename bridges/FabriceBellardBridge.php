@@ -3,8 +3,11 @@
 class FabriceBellardBridge extends BridgeAbstract
 {
     const NAME = 'Fabrice Bellard';
+
     const URI = 'https://bellard.org/';
+
     const DESCRIPTION = "Fabrice Bellard's Home Page";
+
     const MAINTAINER = 'somini';
 
     public function collectData(): void
@@ -24,7 +27,7 @@ class FabriceBellardBridge extends BridgeAbstract
             }
 
             /* try to make sure the link is valid */
-            if ($link_uri[-1] !== '/' && strpos($link_uri, '/') === false) {
+            if ($link_uri[-1] !== '/' && ! str_contains($link_uri, '/')) {
                 $link_uri .= '/';
             }
 

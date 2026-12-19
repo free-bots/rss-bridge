@@ -3,17 +3,20 @@
 class OpenwhydBridge extends BridgeAbstract
 {
     const MAINTAINER = 'kranack';
+
     const NAME = 'Openwhyd';
+
     const URI = 'https://openwhyd.org';
+
     const CACHE_TIMEOUT = 600; // 10min
     const DESCRIPTION = 'Returns 10 newest music from user profile';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'u' => [
             'name' => 'username/id',
             'exampleValue' => '5247f0267e91c862b2b052d0',
-            'required' => true
-        ]
+            'required' => true,
+        ],
     ]];
 
     private $userName = '';
@@ -60,6 +63,6 @@ class OpenwhydBridge extends BridgeAbstract
 
     public function getName(): string
     {
-        return (!empty($this->userName) ? $this->userName . ' - ' : '') . 'Openwhyd';
+        return (! empty($this->userName) ? $this->userName . ' - ' : '') . 'Openwhyd';
     }
 }

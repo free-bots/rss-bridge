@@ -3,9 +3,13 @@
 class GameBananaBridge extends BridgeAbstract
 {
     const NAME = 'GameBanana';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://gamebanana.com/';
+
     const DESCRIPTION = 'Returns mods from GameBanana.';
+
     const PARAMETERS = [
         'Game' => [
             'gid' => [
@@ -18,9 +22,9 @@ class GameBananaBridge extends BridgeAbstract
                 'name' => 'Get updates',
                 'type' => 'checkbox',
                 'required' => false,
-                'title' => 'Enable game updates in feed'
+                'title' => 'Enable game updates in feed',
             ],
-        ]
+        ],
     ];
 
     public function getIcon(): string
@@ -108,7 +112,7 @@ class GameBananaBridge extends BridgeAbstract
     {
         $name = parent::getName();
         if ($this->title !== null) {
-            $name .= " - $this->title";
+            $name .= " - {$this->title}";
         }
         return $name;
     }

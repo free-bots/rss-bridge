@@ -4,13 +4,16 @@
  * Gitea is a community managed lightweight code hosting solution.
  * https://docs.gitea.io/en-us/
  */
-
 class GiteaBridge extends BridgeAbstract
 {
     const NAME = 'Gitea';
+
     const URI = 'https://gitea.io';
+
     const DESCRIPTION = 'Returns the latest issues, commits or releases';
+
     const MAINTAINER = 'gileri';
+
     const CACHE_TIMEOUT = 300; // 5 minutes
 
     const PARAMETERS = [
@@ -261,8 +264,8 @@ class GiteaBridge extends BridgeAbstract
 
         foreach ($comments as $comment) {
             if (
-                strpos($comment->getAttribute('class'), 'form') !== false
-                || strpos($comment->getAttribute('class'), 'merge') !== false
+                str_contains($comment->getAttribute('class'), 'form')
+                || str_contains($comment->getAttribute('class'), 'merge')
             ) {
                 // Ignore comment form and merge information
                 continue;

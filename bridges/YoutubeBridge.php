@@ -3,7 +3,9 @@
 class YoutubeBridge extends BridgeAbstract
 {
     const NAME = 'YouTube';
+
     const URI = 'https://www.youtube.com';
+
     const CACHE_TIMEOUT = 60 * 60 * 3; // 3 hours
     const DESCRIPTION = 'Returns the 10 newest videos by username/channel/playlist or search';
 
@@ -12,69 +14,72 @@ class YoutubeBridge extends BridgeAbstract
             'u' => [
                 'name' => 'username',
                 'exampleValue' => 'LinusTechTips',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'By channel id' => [
             'c' => [
                 'name' => 'channel id',
                 'exampleValue' => 'UCw38-8_Ibv_L6hlKChHO9dQ',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'By custom name' => [
             'custom' => [
                 'name' => 'custom name',
                 'exampleValue' => 'LinusTechTips',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'By playlist Id' => [
             'p' => [
                 'name' => 'playlist id',
                 'exampleValue' => 'PL8mG-RkN2uTzJc8N0EoyhdC54prvBBLpj',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Search result' => [
             's' => [
                 'name' => 'search keyword',
                 'exampleValue' => 'LinusTechTips',
-                'required' => true
+                'required' => true,
             ],
             'pa' => [
                 'name' => 'page',
                 'type' => 'number',
                 'title' => 'This option is not work anymore, as YouTube will always return the same page',
-                'exampleValue' => 1
-            ]
+                'exampleValue' => 1,
+            ],
         ],
         'global' => [
             'duration_min' => [
                 'name' => 'min. duration (minutes)',
                 'type' => 'number',
                 'title' => 'Minimum duration for the video in minutes',
-                'exampleValue' => 5
+                'exampleValue' => 5,
             ],
             'duration_max' => [
                 'name' => 'max. duration (minutes)',
                 'type' => 'number',
                 'title' => 'Maximum duration for the video in minutes',
-                'exampleValue' => 10
+                'exampleValue' => 10,
             ],
             'skip_members_only' => [
                 'name' => 'Skip members-only videos',
                 'type' => 'checkbox',
-                'title' => 'Hide videos that require a channel membership to watch'
-            ]
-        ]
+                'title' => 'Hide videos that require a channel membership to watch',
+            ],
+        ],
     ];
 
     private $feedName = '';
+
     private string $feeduri = '';
+
     private $feedIconUrl = '';
+
     // This took from repo BetterVideoRss of VerifiedJoseph.
-    const URI_REGEX = '/(https?:\/\/(?:www\.)?(?:[a-zA-Z0-9-.]{2,256}\.[a-z]{2,20})(\:[0-9]{2    ,4})?(?:\/[a-zA-Z0-9@:%_\+.,~#"\'!?&\/\/=\-*]+|\/)?)/ims'; //phpcs:ignore
+    const URI_REGEX = '/(https?:\/\/(?:www\.)?(?:[a-zA-Z0-9-.]{2,256}\.[a-z]{2,20})(\:[0-9]{2    ,4})?(?:\/[a-zA-Z0-9@:%_\+.,~#"\'!?&\/\/=\-*]+|\/)?)/ims'; // phpcs:ignore
 
     public function collectData(): void
     {
@@ -129,7 +134,7 @@ class YoutubeBridge extends BridgeAbstract
                 // Check if RSS feed data is already available in cache
                 $customFeedCacheKey = 'youtube_custom_feed_' . strtolower($custom);
                 $customFeedRssData = $this->cache->get($customFeedCacheKey);
-                if (is_array($customFeedRssData) && !$filterByDuration) {
+                if (is_array($customFeedRssData) && ! $filterByDuration) {
                     // Only use the cached feed if not filtering by duration
                     $url_feed = $customFeedRssData['url_feed'];
                     $this->feedIconUrl = $customFeedRssData['feed_icon_url'];
@@ -143,13 +148,16 @@ class YoutubeBridge extends BridgeAbstract
                     // Only cache the data if it was successfully extracted
                     // Otherwise a single unexpected response could block future attempts to fetch the feed
                     if ($url_feed && $this->feedIconUrl) {
-                        $customFeedRssData = ['url_feed' => $url_feed, 'feed_icon_url' => $this->feedIconUrl];
+                        $customFeedRssData = [
+                            'url_feed' => $url_feed,
+                            'feed_icon_url' => $this->feedIconUrl,
+                        ];
                         $this->cache->set($customFeedCacheKey, $customFeedRssData, 30 * 24 * 60 * 60);
                     }
                 }
             }
             if ($filterByDuration) {
-                if (!$custom) {
+                if (! $custom) {
                     // Fetch the html page
                     $html = $this->fetch($url_listing);
                     $jsonData = $this->extractJsonFromHtml($html);
@@ -167,7 +175,7 @@ class YoutubeBridge extends BridgeAbstract
             } else {
                 // Fetch the xml feed
                 $html = $this->fetchFeed($url_feed);
-                if (!$html instanceof \simple_html_dom) {
+                if (! $html instanceof \simple_html_dom) {
                     return;
                 }
                 $this->extractItemsFromXmlFeed($html);
@@ -182,7 +190,7 @@ class YoutubeBridge extends BridgeAbstract
             // TODO: this method returns only first 100 video items
             // if it has more videos, playlistVideoListRenderer will have continuationItemRenderer as last element
             $jsonData = $jsonData->contents->twoColumnBrowseResultsRenderer->tabs[0] ?? null;
-            if (!$jsonData) {
+            if (! $jsonData) {
                 // playlist probably doesnt exists
                 throw new \Exception('Unable to find playlist: ' . $url_listing);
             }
@@ -206,8 +214,8 @@ class YoutubeBridge extends BridgeAbstract
                 }
             }
             $this->feedName = 'Playlist: ' . str_replace(' - YouTube', '', $html->find('title', 0)->plaintext);
-            usort($this->items, function (array $item1, array $item2) {
-                if (!is_int($item1['timestamp']) && !is_int($item2['timestamp'])) {
+            usort($this->items, function (array $item1, array $item2): int|float {
+                if (! is_int($item1['timestamp']) && ! is_int($item2['timestamp'])) {
                     $item1['timestamp'] = strtotime($item1['timestamp']);
                     $item2['timestamp'] = strtotime($item2['timestamp']);
                 }
@@ -217,7 +225,7 @@ class YoutubeBridge extends BridgeAbstract
             // search
             $today_filter = 'EgIIAg'; // restrict the upload date to the last 24 hours
             $url_listing = self::URI . '/results?sp=' . $today_filter . '&search_query=' . urlencode($search);
-            if (!preg_match("/\b(before|after):/i", $search)) {
+            if (! preg_match("/\b(before|after):/i", $search)) {
                 // unless explicitly overridden, a special "after:yyyy-mm-dd" keyword is appended to restrict the upload date to the last 6-30 hours
                 $html = $this->fetch($url_listing . urlencode(' after:' . date('Y-m-d', strtotime('-6 hours'))));
             } else {
@@ -234,33 +242,33 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    private function fetchVideoDetails($videoId, &$author, &$description, ?int &$timestamp): void
+    private function fetchVideoDetails($videoId, ?string &$author, &$description, ?int &$timestamp): void
     {
-        $url = self::URI . "/watch?v=$videoId";
+        $url = self::URI . "/watch?v={$videoId}";
         $html = $this->fetch($url, true);
 
         // Skip unavailable videos
-        if (strpos($html->innertext, 'IS_UNAVAILABLE_PAGE') !== false) {
+        if (str_contains($html->innertext, 'IS_UNAVAILABLE_PAGE')) {
             return;
         }
 
         $elAuthor = $html->find('span[itemprop=author] > link[itemprop=name]', 0);
-        if (!is_null($elAuthor)) {
+        if ($elAuthor !== null) {
             $author = $elAuthor->getAttribute('content');
         }
 
         $elDatePublished = $html->find('meta[itemprop=datePublished]', 0);
-        if (!is_null($elDatePublished)) {
+        if ($elDatePublished !== null) {
             $timestamp = strtotime($elDatePublished->getAttribute('content')) ?: null;
         }
 
         $jsonData = $this->extractJsonFromHtml($html);
-        if (!isset($jsonData->contents)) {
+        if (! isset($jsonData->contents)) {
             return;
         }
 
         $jsonData = $jsonData->contents->twoColumnWatchNextResults->results->results->contents ?? null;
-        if (!$jsonData) {
+        if (! $jsonData) {
             throw new \Exception('Unable to find json data');
         }
         $videoPrimaryInfo = null;
@@ -273,15 +281,15 @@ class YoutubeBridge extends BridgeAbstract
                 $videoSecondaryInfo = $item->videoSecondaryInfoRenderer;
             }
         }
-        if (!$videoSecondaryInfo) {
+        if (! $videoSecondaryInfo) {
             throwServerException('Could not find videoSecondaryInfoRenderer. Error at: ' . $videoId);
         }
 
         // Some watch page variants lack the microdata, fall back to ytInitialData
-        if (!$author) {
+        if (! $author) {
             $author = $videoSecondaryInfo->owner->videoOwnerRenderer->title->runs[0]->text ?? null;
         }
-        if (!$timestamp) {
+        if (! $timestamp) {
             // Contains date only, no exact time
             // Examples: Oct 22, 2026 | Premiered Oct 22, 2026 | Streamed live on Oct 22, 2026
             $dateText = $videoPrimaryInfo->dateText->simpleText ?? '';
@@ -339,7 +347,7 @@ class YoutubeBridge extends BridgeAbstract
         foreach (array_reverse($commandRuns) as $commandRun) {
             $endPosition = $commandRun->startIndex + $commandRun->length;
             if ($endPosition < $prevStartPosition) {
-                $totalLength += 1;
+                ++$totalLength;
             }
             $totalLength += $commandRun->length;
             $maxPositionByStartIndex[$commandRun->startIndex] = $totalLength;
@@ -348,7 +356,7 @@ class YoutubeBridge extends BridgeAbstract
 
         foreach ($commandRuns as $commandRun) {
             $commandMetadata = $commandRun->onTap->innertubeCommand->commandMetadata->webCommandMetadata ?? null;
-            if (!isset($commandMetadata)) {
+            if (! isset($commandMetadata)) {
                 continue;
             }
 
@@ -399,7 +407,7 @@ class YoutubeBridge extends BridgeAbstract
                 $position--;
             }
 
-            if (!isset($enhancement)) {
+            if (! isset($enhancement)) {
                 $this->logger->debug(sprintf('Position %d cannot be corrected in "%s"', $commandRun->startIndex, substr($descriptionContent, 0, 50) . '...'));
                 // Skip to prevent the description from becoming corrupted
                 continue;
@@ -408,7 +416,7 @@ class YoutubeBridge extends BridgeAbstract
             // $commandRun->length sometimes incorrectly includes the newline as last char
             $lastChar = mb_substr($descriptionContent, $enhancement['pos'] + $enhancement['len'] - 1, 1);
             if ($lastChar === "\n") {
-                $enhancement['len'] -= 1;
+                --$enhancement['len'];
             }
 
             $commandUrl = parse_url($commandMetadata->url);
@@ -439,7 +447,7 @@ class YoutubeBridge extends BridgeAbstract
 
         foreach ($xml->find('entry') as $element) {
             $videoId = str_replace('yt:video:', '', $element->find('id', 0)->plaintext);
-            if (strpos($videoId, 'googleads') !== false) {
+            if (str_contains($videoId, 'googleads')) {
                 continue;
             }
             $title = $this->decodeTitle($element->find('title', 0)->plaintext);
@@ -512,13 +520,13 @@ class YoutubeBridge extends BridgeAbstract
             } elseif (isset($item->richItemRenderer->content->lockupViewModel)) {
                 // Newer YouTube layout: richItemRenderer can wrap a lockupViewModel rather than a videoRenderer.
                 $wrapper = $this->wrapLockupViewModel($item->richItemRenderer->content->lockupViewModel);
-                if (!$wrapper instanceof \stdClass) {
+                if (! $wrapper instanceof \stdClass) {
                     continue;
                 }
             } elseif (isset($item->lockupViewModel)) {
                 // Newer YouTube layout: lockupViewModel can also be a direct child of itemSectionRenderer->contents.
                 $wrapper = $this->wrapLockupViewModel($item->lockupViewModel);
-                if (!$wrapper instanceof \stdClass) {
+                if (! $wrapper instanceof \stdClass) {
                     continue;
                 }
             } else {
@@ -544,7 +552,7 @@ class YoutubeBridge extends BridgeAbstract
                     // Hard-code hour, minute and second
                     $publicationDate = $publicationDate->setTime(0, 0, 0);
                     $timestamp = $publicationDate->getTimestamp();
-                } catch (\Exception $e) {
+                } catch (\Exception) {
                 }
             }
 
@@ -571,7 +579,7 @@ class YoutubeBridge extends BridgeAbstract
                     continue;
                 }
             }
-            if (!$description || !$timestamp) {
+            if (! $description || ! $timestamp) {
                 $this->fetchVideoDetails($videoId, $author, $description, $timestamp);
             }
             $this->addItem($videoId, $title, $author, $description, $timestamp);
@@ -585,7 +593,7 @@ class YoutubeBridge extends BridgeAbstract
     {
         $videoId = $lockup->contentId ?? null;
         $title = $lockup->metadata->lockupMetadataViewModel->title->content ?? null;
-        if (!$videoId || !$title) {
+        if (! $videoId || ! $title) {
             return null;
         }
 
@@ -602,7 +610,12 @@ class YoutubeBridge extends BridgeAbstract
 
         $wrapper = new \stdClass();
         $wrapper->videoId = $videoId;
-        $wrapper->title = (object) ['runs' => [(object) ['text' => $title]]];
+        $wrapper->title = (object) [
+            'runs' => [
+                (object) [
+                    'text' => $title,
+                ]],
+        ];
         $wrapper->thumbnailOverlays = [];
 
         // Duration sits on a thumbnail badge such as "12:07".
@@ -610,7 +623,9 @@ class YoutubeBridge extends BridgeAbstract
             foreach ($overlay->thumbnailBottomOverlayViewModel->badges ?? [] as $badge) {
                 $text = $badge->thumbnailBadgeViewModel->text ?? null;
                 if (is_string($text) && preg_match('/^\d{1,2}(:\d{2}){1,2}$/', $text)) {
-                    $wrapper->lengthText = (object) ['simpleText' => $text];
+                    $wrapper->lengthText = (object) [
+                        'simpleText' => $text,
+                    ];
                     break 2;
                 }
             }
@@ -619,7 +634,7 @@ class YoutubeBridge extends BridgeAbstract
         return $wrapper;
     }
 
-    private function addItem($videoId, $title, $author, $description, $timestamp, $thumbnail = ''): void
+    private function addItem($videoId, $title, $author, $description, int|false|null $timestamp, $thumbnail = ''): void
     {
         $description = nl2br($description);
 
@@ -630,7 +645,7 @@ class YoutubeBridge extends BridgeAbstract
         $item['author'] = $author ?? '';
         $item['timestamp'] = $timestamp;
         $item['uri'] = self::URI . '/watch?v=' . $videoId;
-        if (!$thumbnail) {
+        if (! $thumbnail) {
             // Fallback to default thumbnail if there aren't any provided.
             $thumbnail = '0';
         }
@@ -647,7 +662,7 @@ class YoutubeBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('p'))) {
+        if ($this->getInput('p') !== null) {
             return static::URI . '/playlist?list=' . $this->getInput('p');
         }
         if ($this->feeduri) {

@@ -3,8 +3,11 @@
 class AmazonBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Alexis CHEMEL';
+
     const NAME = 'Amazon';
+
     const URI = 'https://www.amazon.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns products from Amazon search';
 
@@ -71,7 +74,7 @@ class AmazonBridge extends BridgeAbstract
             $item = [];
 
             $title = $element->find('h2', 0);
-            if (!$title) {
+            if (! $title) {
                 continue;
             }
 
@@ -96,7 +99,7 @@ class AmazonBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('tld')) && !is_null($this->getInput('q'))) {
+        if ($this->getInput('tld') !== null && $this->getInput('q') !== null) {
             return 'Amazon.' . $this->getInput('tld') . ': ' . $this->getInput('q');
         }
 

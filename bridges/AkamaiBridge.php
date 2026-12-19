@@ -3,20 +3,25 @@
 class AkamaiBridge extends FeedExpander
 {
     const MAINTAINER = 'Mynacol';
+
     const NAME = 'Akamai Blog';
+
     const URI = 'https://www.akamai.com/blog';
+
     const DESCRIPTION = 'Akamai CDN Blog';
+
     const PARAMETERS = [[
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 5
-        ]
+            'defaultValue' => 5,
+        ],
     ]];
 
     const FEED_URI = 'https://feeds.feedburner.com/akamai/blog';
+
     const HEADERS = [
         'User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0',
         'Accept-Language: en',
@@ -36,7 +41,7 @@ class AkamaiBridge extends FeedExpander
         $page = defaultLinkTo($page, $item['uri']);
 
         $article = $page->find('section.main-content', 0);
-        if (!$article) {
+        if (! $article) {
             return $item;
         }
 

@@ -3,27 +3,31 @@
 class CaschyBridge extends FeedExpander
 {
     const MAINTAINER = 'Tone866';
+
     const NAME = 'Caschys Blog';
+
     const URI = 'https://stadt-bremerhaven.de/';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns the full articles instead of only the intro';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Category',
             'type' => 'list',
             'values' => [
-                'Alle News'
-                => 'https://stadt-bremerhaven.de/feed/'
-            ]
+                'Alle News' => 'https://stadt-bremerhaven.de/feed/',
+            ],
         ],
         'limit' => [
             'name' => 'Limit',
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 5
-        ]
+            'defaultValue' => 5,
+        ],
     ]];
+
     const LIMIT = 5;
 
     public function collectData(): void
@@ -36,7 +40,7 @@ class CaschyBridge extends FeedExpander
 
     protected function parseItem(array $item)
     {
-        if (strpos($item['uri'], 'https://stadt-bremerhaven.de/') !== 0) {
+        if (! str_starts_with($item['uri'], 'https://stadt-bremerhaven.de/')) {
             return $item;
         }
 

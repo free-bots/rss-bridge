@@ -3,7 +3,9 @@
 class MistralAIBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'Mistral AI';
+
     const URI = 'https://mistral.ai/';
 
     const CACHE_TIMEOUT = 3600; // 1 hour
@@ -15,9 +17,9 @@ class MistralAIBridge extends BridgeAbstract
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => true,
-                'defaultValue' => 10
+                'defaultValue' => 10,
             ],
-        ]
+        ],
     ];
 
     public function collectData(): void

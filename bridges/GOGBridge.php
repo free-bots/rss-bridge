@@ -3,8 +3,11 @@
 class GOGBridge extends BridgeAbstract
 {
     const NAME = 'GOGBridge';
+
     const MAINTAINER = 'teromene';
+
     const URI = 'https://gog.com';
+
     const DESCRIPTION = 'Returns the latest releases from GOG.com';
 
     public function collectData(): void
@@ -26,7 +29,7 @@ class GOGBridge extends BridgeAbstract
             }
 
             $this->items[] = $item;
-            $limit += 1;
+            ++$limit;
 
             if ($limit === 10) {
                 break;

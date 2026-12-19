@@ -3,11 +3,14 @@
 class GBAtempBridge extends BridgeAbstract
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'GBAtemp';
+
     const URI = 'https://gbatemp.net/';
+
     const DESCRIPTION = 'GBAtemp is a user friendly underground video game community.';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'type' => [
             'name' => 'Type',
             'type' => 'list',
@@ -15,9 +18,9 @@ class GBAtempBridge extends BridgeAbstract
                 'News' => 'N',
                 'Reviews' => 'R',
                 'Tutorials' => 'T',
-                'Forum' => 'F'
-            ]
-        ]
+                'Forum' => 'F',
+            ],
+        ],
     ]];
 
     public function collectData(): void
@@ -81,13 +84,13 @@ class GBAtempBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOMCached($uri);
         $var = $html->find('#review_main', 0);
-        if (!$var) {
+        if (! $var) {
             $var = $html->find('div.message-userContent article.message-body', 0);
         }
         return $this->cleanupPostContent($var->innertext);
     }
 
-    private function buildItem($uri, string $title, $author, $timestamp, $thumbnail, string $content): array
+    private function buildItem($uri, string $title, $author, int|false $timestamp, $thumbnail, string $content): array
     {
         $item = [];
         $item['uri'] = $uri;
@@ -95,7 +98,7 @@ class GBAtempBridge extends BridgeAbstract
         $item['author'] = $author;
         $item['timestamp'] = $timestamp;
         $item['content'] = $content;
-        if (!empty($thumbnail)) {
+        if (! empty($thumbnail)) {
             $item['enclosures'] = [$thumbnail];
         }
         return $item;
@@ -117,7 +120,7 @@ class GBAtempBridge extends BridgeAbstract
         return $this->decodeHtmlEntities($content);
     }
 
-    private function findItemDate($item)
+    private function findItemDate($item): int|false
     {
         $dateField = $item->find('time', 0);
         if (is_object($dateField)) {
@@ -133,7 +136,7 @@ class GBAtempBridge extends BridgeAbstract
         if ($paramPos !== false) {
             $img = substr($img, 0, $paramPos);
         }
-        if (!str_ends_with($img, '.png') && !str_ends_with($img, '.jpg')) {
+        if (! str_ends_with($img, '.png') && ! str_ends_with($img, '.jpg')) {
             $img .= '#.image';
         }
         return urljoin(self::URI, $img);
@@ -141,7 +144,7 @@ class GBAtempBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('type'))) {
+        if ($this->getInput('type') !== null) {
             return 'GBAtemp ' . $this->getKey('type');
         }
 

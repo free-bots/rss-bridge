@@ -3,34 +3,39 @@
 class FarsideNitterBridge extends FeedExpander
 {
     const NAME = 'Farside Nitter';
+
     const DESCRIPTION = "Returns an user's recent tweets";
+
     const URI = 'https://farside.link/nitter/';
+
     const HOST = 'https://twitter.com/';
+
     const MAX_RETRIES = 3;
+
     const PARAMETERS = [
         [
             'username' => [
                 'name' => 'username',
                 'required' => true,
-                'exampleValue' => 'NASA'
+                'exampleValue' => 'NASA',
             ],
             'noreply' => [
                 'name' => 'Without replies',
                 'type' => 'checkbox',
-                'title' => 'Only return initial tweets'
+                'title' => 'Only return initial tweets',
             ],
             'noretweet' => [
                 'name' => 'Without retweets',
                 'required' => false,
                 'type' => 'checkbox',
-                'title' => 'Hide retweets'
+                'title' => 'Hide retweets',
             ],
             'linkbacktotwitter' => [
                 'name' => 'Link back to twitter',
                 'required' => false,
                 'type' => 'checkbox',
-                'title' => 'Rewrite links back to twitter.com'
-            ]
+                'title' => 'Rewrite links back to twitter.com',
+            ],
         ],
     ];
 
@@ -41,7 +46,7 @@ class FarsideNitterBridge extends FeedExpander
                 'username' => $matches[4],
                 'noreply' => true,
                 'noretweet' => true,
-                'linkbacktotwitter' => true
+                'linkbacktotwitter' => true,
             ];
         }
         return null;
@@ -66,10 +71,10 @@ class FarsideNitterBridge extends FeedExpander
 
     protected function parseItem(array $item): ?array
     {
-        if ($this->getInput('noreply') && substr($item['title'], 0, 5) == 'R to ') {
+        if ($this->getInput('noreply') && str_starts_with($item['title'], 'R to ')) {
             return null;
         }
-        if ($this->getInput('noretweet') && substr($item['title'], 0, 6) == 'RT by ') {
+        if ($this->getInput('noretweet') && str_starts_with($item['title'], 'RT by ')) {
             return null;
         }
         $item['title'] = truncate($item['title']);

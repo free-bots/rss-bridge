@@ -3,8 +3,11 @@
 class FunkBridge extends BridgeAbstract
 {
     const MAINTAINER = 'µKöff';
+
     const NAME = 'Funk';
+
     const URI = 'https://www.funk.net/';
+
     const DESCRIPTION = 'Videos per channel of German public video-on-demand service Funk';
 
     const PARAMETERS = [
@@ -13,14 +16,14 @@ class FunkBridge extends BridgeAbstract
                 'name' => 'Slug',
                 'type' => 'text',
                 'required' => true,
-                'exampleValue' => 'game-two-856'
+                'exampleValue' => 'game-two-856',
             ],
             'max' => [
                 'name' => 'Maximum',
                 'type' => 'number',
-                'defaultValue' => '-1'
-            ]
-        ]
+                'defaultValue' => '-1',
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -28,7 +31,7 @@ class FunkBridge extends BridgeAbstract
         switch ($this->queriedContext) {
             case 'Channel':
                 $url = static::URI . 'data/videos/byChannelAlias/' . $this->getInput('channel') . '/';
-                if (!empty($this->getInput('max')) && $this->getInput('max') >= 0) {
+                if (! empty($this->getInput('max')) && $this->getInput('max') >= 0) {
                     $url .= '?size=' . $this->getInput('max');
                 }
 
@@ -57,7 +60,7 @@ class FunkBridge extends BridgeAbstract
             'author' => str_replace('-' . $element['channelId'], '', $element['channelAlias']),
             'content' => $element['shortDescription'],
             'enclosures' => [
-                'https://www.funk.net/api/v4.0/thumbnails/' . $element['imageLandscape']
+                'https://www.funk.net/api/v4.0/thumbnails/' . $element['imageLandscape'],
             ],
             'uid' => $element['entityId'],
         ];
@@ -69,7 +72,7 @@ class FunkBridge extends BridgeAbstract
         if (preg_match($regex, $url, $urlMatches) > 0) {
             return [
                 'context' => 'Channel',
-                'channel' => $urlMatches[1]
+                'channel' => $urlMatches[1],
             ];
         }
         return null;
@@ -83,7 +86,7 @@ class FunkBridge extends BridgeAbstract
     public function getName()
     {
         if ($this->queriedContext == 'Channel') {
-            if (!empty($this->getInput('channel'))) {
+            if (! empty($this->getInput('channel'))) {
                 return $this->getInput('channel');
             }
         }

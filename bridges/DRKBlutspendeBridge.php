@@ -3,12 +3,18 @@
 class DRKBlutspendeBridge extends FeedExpander
 {
     const MAINTAINER = 'User123698745';
+
     const NAME = 'DRK-Blutspende';
+
     const BASE_URI = 'https://www.drk-blutspende.de';
+
     const URI = self::BASE_URI;
+
     const CACHE_TIMEOUT = 60 * 60; // 1 hour
     const DESCRIPTION = 'German Red Cross (Deutsches Rotes Kreuz) blood donation service feed with more details';
+
     const CONTEXT_APPOINTMENTS = 'Termine';
+
     const PARAMETERS = [
         self::CONTEXT_APPOINTMENTS => [
             'term' => [
@@ -33,8 +39,8 @@ class DRKBlutspendeBridge extends FeedExpander
                 'type' => 'number',
                 'required' => true,
                 'defaultValue' => 20,
-            ]
-        ]
+            ],
+        ],
     ];
 
     const OFFER_LOW_PRIORITIES = [
@@ -48,7 +54,7 @@ class DRKBlutspendeBridge extends FeedExpander
         'Terminreservierung',
         'Du möchtest das erste Mal Blut spenden?',
         'Spende-Check',
-        'Sie haben Fragen vor Ihrer Blutspende?'
+        'Sie haben Fragen vor Ihrer Blutspende?',
     ];
 
     const IMAGE_PRIORITIES = [
@@ -117,7 +123,7 @@ class DRKBlutspendeBridge extends FeedExpander
             HTML;
         }
 
-        $majorOffers = array_filter($offers, fn($title): bool => !in_array($title, self::OFFER_LOW_PRIORITIES, true), ARRAY_FILTER_USE_KEY);
+        $majorOffers = array_filter($offers, fn ($title): bool => ! in_array($title, self::OFFER_LOW_PRIORITIES, true), ARRAY_FILTER_USE_KEY);
         foreach ($majorOffers as $offerTitle => [$offerText, $offerImages]) {
             $itemContent .= <<<HTML
             <div>
@@ -155,7 +161,7 @@ class DRKBlutspendeBridge extends FeedExpander
             HTML;
         }
 
-        $minorOffers = array_filter($offers, fn($title): bool => in_array($title, self::OFFER_LOW_PRIORITIES, true), ARRAY_FILTER_USE_KEY);
+        $minorOffers = array_filter($offers, fn ($title): bool => in_array($title, self::OFFER_LOW_PRIORITIES, true), ARRAY_FILTER_USE_KEY);
         foreach ($minorOffers as $offerTitle => [$offerText]) {
             $itemContent .= <<<HTML
             <div>
@@ -204,12 +210,12 @@ class DRKBlutspendeBridge extends FeedExpander
             $elements = $parentElement->find('a[data-lightbox]');
             foreach ($elements as $i => $element) {
                 $url = trim($element->getAttribute('href'));
-                if (!$url) {
+                if (! $url) {
                     continue;
                 }
 
                 $title = trim($element->getAttribute('title'));
-                if (!$title) {
+                if (! $title) {
                     $number = $i + 1;
                     $title = "Foto {$number}";
                 }
@@ -228,7 +234,7 @@ class DRKBlutspendeBridge extends FeedExpander
         foreach ($offerElements as $element) {
             $title = self::getCleanPlainText($element->find(':is(h1,h2,h3,h4,h5,h6)', 0));
             $text = trim(substr(self::getCleanPlainText($element), strlen($title)));
-            if (!$title || !$text) {
+            if (! $title || ! $text) {
                 continue;
             }
 
@@ -236,7 +242,7 @@ class DRKBlutspendeBridge extends FeedExpander
             foreach ($linkElements as $linkElement) {
                 $linkText = trim($linkElement->plaintext);
                 $linkUrl = trim($linkElement->getAttribute('href'));
-                if (!$linkText || !$linkUrl) {
+                if (! $linkText || ! $linkUrl) {
                     continue;
                 }
 
@@ -262,6 +268,6 @@ class DRKBlutspendeBridge extends FeedExpander
      */
     private function explodeLines(string $text): array
     {
-        return array_map('trim', preg_split('/(\s*(\r\n|\n|\r)\s*)+/', $text));
+        return array_map(trim(...), preg_split('/(\s*(\r\n|\n|\r)\s*)+/', $text));
     }
 }

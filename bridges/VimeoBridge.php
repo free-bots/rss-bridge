@@ -3,8 +3,11 @@
 class VimeoBridge extends BridgeAbstract
 {
     const NAME = 'Vimeo';
+
     const URI = 'https://vimeo.com/';
+
     const DESCRIPTION = 'Returns search results from Vimeo';
+
     const MAINTAINER = 'logmanoriginal';
 
     const PARAMETERS = [
@@ -13,7 +16,7 @@ class VimeoBridge extends BridgeAbstract
                 'name' => 'Search Query',
                 'type' => 'text',
                 'exampleValue' => 'birds',
-                'required' => true
+                'required' => true,
             ],
             'type' => [
                 'name' => 'Show results for',
@@ -24,10 +27,10 @@ class VimeoBridge extends BridgeAbstract
                     'On Demand' => 'search/ondemand',
                     'People' => 'search/people',
                     'Channels' => 'search/channels',
-                    'Groups' => 'search/groups'
-                ]
-            ]
-        ]
+                    'Groups' => 'search/groups',
+                ],
+            ],
+        ],
     ];
 
     public function getURI()
@@ -70,7 +73,7 @@ class VimeoBridge extends BridgeAbstract
             foreach (explode("\n", $script) as $line) {
                 $line = trim($line);
 
-                if (strpos($line, 'vimeo.config') !== 0) {
+                if (! str_starts_with($line, 'vimeo.config')) {
                     continue;
                 }
 
@@ -80,7 +83,7 @@ class VimeoBridge extends BridgeAbstract
             }
         }
 
-        if (is_null($json)) {
+        if ($json === null) {
             throwClientException('No results for this query!');
         }
 
@@ -118,7 +121,7 @@ class VimeoBridge extends BridgeAbstract
         $item['timestamp'] = strtotime($element->clip->created_time);
 
         $item['enclosures'] = [
-            end($element->clip->pictures->sizes)->link
+            end($element->clip->pictures->sizes)->link,
         ];
 
         $item['content'] = "<img src={$item['enclosures'][0]} />";
@@ -139,7 +142,7 @@ class VimeoBridge extends BridgeAbstract
         }
 
         $item['enclosures'] = [
-            end($element->ondemand->pictures->sizes)->link
+            end($element->ondemand->pictures->sizes)->link,
         ];
 
         $item['content'] = "<img src={$item['enclosures'][0]} />";
@@ -155,7 +158,7 @@ class VimeoBridge extends BridgeAbstract
         $item['title'] = $element->people->name;
 
         $item['enclosures'] = [
-            end($element->people->pictures->sizes)->link
+            end($element->people->pictures->sizes)->link,
         ];
 
         $item['content'] = "<img src={$item['enclosures'][0]} />";
@@ -171,7 +174,7 @@ class VimeoBridge extends BridgeAbstract
         $item['title'] = $element->channel->name;
 
         $item['enclosures'] = [
-            end($element->channel->pictures->sizes)->link
+            end($element->channel->pictures->sizes)->link,
         ];
 
         $item['content'] = "<img src={$item['enclosures'][0]} />";
@@ -187,7 +190,7 @@ class VimeoBridge extends BridgeAbstract
         $item['title'] = $element->group->name;
 
         $item['enclosures'] = [
-            end($element->group->pictures->sizes)->link
+            end($element->group->pictures->sizes)->link,
         ];
 
         $item['content'] = "<img src={$item['enclosures'][0]} />";

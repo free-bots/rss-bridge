@@ -3,9 +3,13 @@
 class FlaschenpostBridge extends BridgeAbstract
 {
     const NAME = 'Flaschenpost';
+
     const URI = 'https://www.flaschenpost.de/';
+
     const DESCRIPTION = 'Aktuelle Angebote auf Flaschenpost.de';
+
     const MAINTAINER = 'sal0max';
+
     const CACHE_TIMEOUT = 3600; // 1 hour
     const PARAMETERS = [
         [
@@ -49,7 +53,7 @@ class FlaschenpostBridge extends BridgeAbstract
                 'name' => 'Haushalt',
                 'type' => 'checkbox',
             ],
-        ]
+        ],
     ];
 
     public function collectData(): void
@@ -149,8 +153,10 @@ class FlaschenpostBridge extends BridgeAbstract
             try {
                 $url = sprintf('https://www.flaschenpost.de/%s?plz=%s', $category, $this->getInput('zip-code'));
                 // Gives redirect on unknown zip-code
-                $html = getSimpleHTMLDOM($url, [], [CURLOPT_FOLLOWLOCATION => false]);
-            } catch (\Exception $e) {
+                $html = getSimpleHTMLDOM($url, [], [
+                    CURLOPT_FOLLOWLOCATION => false,
+                ]);
+            } catch (\Exception) {
                 // skip
                 continue;
             }
@@ -237,25 +243,25 @@ class FlaschenpostBridge extends BridgeAbstract
             $imageUrl = 'https://image.flaschenpost.de/cdn-cgi/image/width=120,height=120,q=50/articles/small/'
                 . $article->articleId . '.png';
             $pricePerUnit = str_replace(['(', ')'], '', $article->pricePerUnit);
-            $deposit = $article->deposit ? "Pfand: $article->deposit" : 'Pfandfrei';
+            $deposit = $article->deposit ? "Pfand: {$article->deposit}" : 'Pfandfrei';
             $alcohol = $product->alcoholInfo ? str_replace(['enthält', 'Vol.-', 'Alkohol'], '', $product->alcoholInfo)
                 . ' Alkohol' : '';
             $description = <<<EOD
 <div style="padding: 20px; display: flex;">
 <img src="{$imageUrl}" alt="{$name}" style="float: left; margin-right: 35px;"/>
 <p style="display: inline-block; align-self: center; line-height: 1.5rem;">
-$pricePerUnit
+{$pricePerUnit}
 <br>
 {$article->shortDescription}
 <br>
-$deposit
+{$deposit}
 <br>
-$alcohol
+{$alcohol}
 </p>
 </div>
 EOD;
 
-            $item['title'] = "$name: $discountPriceString statt $regularPriceString (-$discount\u{2009}%)";
+            $item['title'] = "{$name}: {$discountPriceString} statt {$regularPriceString} (-{$discount}\u{2009}%)";
             $item['content'] = $description;
 
             // use current date (@midnight) as timestamp
@@ -280,7 +286,7 @@ EOD;
                     break;
                 }
             }
-            if (!$exists) {
+            if (! $exists) {
                 $this->items[] = $item;
             }
         }
@@ -326,15 +332,15 @@ EOD;
         $len = strlen($json);
         for ($l = $c = $i = 0; $i < $len; $i++) {
             if ($json[$i] == '"' && ($i > 0 ? $json[$i - 1] : '') !== '\\') {
-                $q = !$q;
+                $q = ! $q;
             }
-            if (!$q && in_array($json[$i], [' ', "\r", "\n", "\t"], true)) {
+            if (! $q && in_array($json[$i], [' ', "\r", "\n", "\t"], true)) {
                 continue;
             }
-            if (in_array($json[$i], ['{', '['], true) && !$q) {
+            if (in_array($json[$i], ['{', '['], true) && ! $q) {
                 $l++;
             }
-            if (in_array($json[$i], ['}', ']'], true) && !$q) {
+            if (in_array($json[$i], ['}', ']'], true) && ! $q) {
                 $l--;
             }
             $objects[$c] = ($objects[$c] ?? '') . $json[$i];

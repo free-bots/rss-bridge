@@ -3,7 +3,9 @@
 class NovayaGazetaEuropeBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'Novaya Gazeta Europe';
+
     const URI = 'https://novayagazeta.eu';
 
     const CACHE_TIMEOUT = 3600; // 1 hour
@@ -18,16 +20,16 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
                 'values' => [
                     'Russian' => 'ru',
                     'English' => 'en',
-                ]
+                ],
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => false,
                 'title' => 'Maximum number of items to return',
-                'defaultValue' => 20
-            ]
-        ]
+                'defaultValue' => 20,
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -41,29 +43,29 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
         $data = json_decode($json);
 
         foreach ($data->records as $record) {
-            if (!isset($record->blocks)) {
+            if (! isset($record->blocks)) {
                 continue;
             }
             foreach ($record->blocks as $block) {
-                if (!property_exists($block, 'date')) {
+                if (! property_exists($block, 'date')) {
                     continue;
                 }
                 $title = strip_tags($block->title);
-                if (!empty($block->subtitle)) {
+                if (! empty($block->subtitle)) {
                     $title .= '. ' . strip_tags($block->subtitle);
                 }
                 $item = [
                     'uri' => self::URI . '/articles/' . $block->slug,
                     'block' => $block,
                     'title' => $title,
-                    'author' => implode(', ', array_map(fn($author) => $author->name, $block->authors)),
+                    'author' => implode(', ', array_map(fn ($author) => $author->name, $block->authors)),
                     'timestamp' => $block->date / 1000,
-                    'categories' => $block->tags
+                    'categories' => $block->tags,
                 ];
                 $this->items[] = $item;
             }
         }
-        usort($this->items, fn(array $item1, array $item2): int => $item2['timestamp'] <=> $item1['timestamp']);
+        usort($this->items, fn (array $item1, array $item2): int => $item2['timestamp'] <=> $item1['timestamp']);
         if ($this->getInput('limit') !== null) {
             $this->items = array_slice($this->items, 0, $this->getInput('limit'));
         }
@@ -84,7 +86,7 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
     private function convertBody($data): string
     {
         $body = '';
-        if ($data->previewUrl !== null && !$data->isPreviewHidden) {
+        if ($data->previewUrl !== null && ! $data->isPreviewHidden) {
             $body .= '<figure><img src="' . $data->previewUrl . '"/>';
             if ($data->previewCaption !== null) {
                 $body .= '<figcaption>' . $data->previewCaption . '</figcaption>';
@@ -94,7 +96,7 @@ class NovayaGazetaEuropeBridge extends BridgeAbstract
         if ($data->lead !== null) {
             $body .= "<p><b>{$data->lead}</b></p>";
         }
-        if (!empty($data->body)) {
+        if (! empty($data->body)) {
             foreach ($data->body as $datum) {
                 $body .= self::convertElement($datum);
             }

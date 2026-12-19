@@ -3,10 +3,15 @@
 class AO3Bridge extends BridgeAbstract
 {
     const NAME = 'AO3';
+
     const URI = 'https://archiveofourown.org/';
+
     const CACHE_TIMEOUT = 1800;
+
     const DESCRIPTION = 'Returns works or chapters from Archive of Our Own';
+
     const MAINTAINER = 'Phantop';
+
     const PARAMETERS = [
         'List' => [
             'url' => [
@@ -51,8 +56,9 @@ class AO3Bridge extends BridgeAbstract
                 // Example: latest chapters from A Better Past by LysSerris
                 'exampleValue' => '18181853',
             ],
-        ]
+        ],
     ];
+
     // AO3 asked us to identify as a bot rather than imitate a browser (#3188)
     private const HEADERS = [
         'User-Agent: rss-bridge bot (https://github.com/RSS-Bridge/rss-bridge)',
@@ -67,6 +73,7 @@ class AO3Bridge extends BridgeAbstract
         'Upgrade-Insecure-Requests:',
         'Priority:',
     ];
+
     private $title;
 
     /**
@@ -143,7 +150,7 @@ class AO3Bridge extends BridgeAbstract
             $item = [];
 
             $title = $element->find('div h4 a', 0);
-            if (!isset($title)) {
+            if (! isset($title)) {
                 continue; // discard deleted works
             }
             $item['title'] = $title->plaintext;
@@ -171,22 +178,21 @@ class AO3Bridge extends BridgeAbstract
             // bookmarked series and external works do not have a chapters count
             $chapters = (isset($chapters) ? $chapters->plaintext : 0);
             if ($this->getInput('unique')) {
-                $item['uid'] = $item['uri'] . "/$strdate/$chapters";
+                $item['uid'] = $item['uri'] . "/{$strdate}/{$chapters}";
             } else {
                 $item['uid'] = $item['uri'];
             }
-
 
             // Fetch workskin of desired chapter(s) in list
             if ($this->getInput('range') && ($limit == 0 || $count++ < $limit)) {
                 $url = $item['uri'];
                 switch ($this->getInput('range')) {
-                    case ('all'):
+                    case 'all':
                         $url .= '?view_full_work=true';
                         break;
-                    case ('first'):
+                    case 'first':
                         break;
-                    case ('last'):
+                    case 'last':
                         // only way to get this is using the navigate page unfortunately
                         $url .= '/navigate';
                         $response = getContents($url, $headers);
@@ -197,7 +203,7 @@ class AO3Bridge extends BridgeAbstract
                 }
                 try {
                     $response = $this->getContentsWithFallback($url, $headers);
-                } catch (HttpException $e) {
+                } catch (HttpException) {
                 }
 
                 $html = \str_get_html($response);
@@ -251,7 +257,7 @@ class AO3Bridge extends BridgeAbstract
             $strdate = str_replace(')', '', $strdate);
             $item['timestamp'] = strtotime($strdate);
 
-            $item['uid'] = $item['uri'] . "/$strdate";
+            $item['uid'] = $item['uri'] . "/{$strdate}";
 
             $this->items[] = $item;
         }
@@ -261,9 +267,9 @@ class AO3Bridge extends BridgeAbstract
 
     public function getName(): string
     {
-        $name = parent::getName() . " $this->queriedContext";
+        $name = parent::getName() . " {$this->queriedContext}";
         if ($this->title !== null) {
-            $name .= " - $this->title";
+            $name .= " - {$this->title}";
         }
         return $name;
     }

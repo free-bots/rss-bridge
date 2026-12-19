@@ -3,9 +3,13 @@
 class UnraidCommunityApplicationsBridge extends BridgeAbstract
 {
     const NAME = 'Unraid Community Applications';
+
     const URI = 'https://forums.unraid.net/topic/38582-plug-in-community-applications/';
+
     const DESCRIPTION = 'Fetches the latest fifteen new apps/plugins from Unraid Community Applications';
+
     const MAINTAINER = 'Paroleen';
+
     const CACHE_TIMEOUT = 3600;
 
     const APPSURI = 'https://raw.githubusercontent.com/Squidly271/AppFeed/master/applicationFeed.json';
@@ -20,7 +24,7 @@ class UnraidCommunityApplicationsBridge extends BridgeAbstract
 
     private function sortApps(): void
     {
-        usort($this->apps, fn(array $app1, array $app2): int => $app1['FirstSeen'] < $app2['FirstSeen'] ? 1 : -1);
+        usort($this->apps, fn (array $app1, array $app2): int => $app1['FirstSeen'] < $app2['FirstSeen'] ? 1 : -1);
     }
 
     public function collectData(): void

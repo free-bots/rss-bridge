@@ -1,25 +1,27 @@
 <?php
 
 /**
- *
  * this code downloads the HTML page with product news from ARGOS website (https://www.i4wifi.cz), parses it, extracts key information
  *  about each article (title, link, date, description, images), and formats it into a structured form,
  *  likely for further processing, such as creating an RSS feed.
  */
-
 class ElektroARGOSBridge extends BridgeAbstract
 {
     const NAME = 'Elektro ARGOS';
+
     const URI = 'https://www.argos.cz/';
+
     const DESCRIPTION = 'News, events and promotions on ARGOS electro shop - www.argos.cz - Czech Republic';
+
     const MAINTAINER = 'pprenghyorg';
+
     const CACHE_TIMEOUT = 86400;
 
     // Only Weekly offer and Promotional letter are supported
     const PARAMETERS = [
         'News and articles' => [],
         'Events' => [],
-        'Topics and Promos' => []
+        'Topics and Promos' => [],
     ];
 
     /**
@@ -105,7 +107,7 @@ class ElektroARGOSBridge extends BridgeAbstract
      * We don't know the timezone, so just assume +00:00 (or whatever
      * DateTime chooses)
      */
-    private function fixDate($date): string
+    private function fixDate(string $date): string
     {
         $df = $this->parseDateTimeFromString($date);
 
@@ -149,10 +151,10 @@ class ElektroARGOSBridge extends BridgeAbstract
 
             // Add URI
             $item['uri'] = $this->extractNewsUri($article);
-//            echo $item['uri'] . '<BR>';
+            //            echo $item['uri'] . '<BR>';
             // Add title
             $item['title'] = $this->extractNewsTitle($article);
-//            echo $item['title'] . '<BR>';
+            //            echo $item['title'] . '<BR>';
             $item['enclosures'] = $this->extractImages($article);
 
             // Add to rss query
@@ -236,7 +238,6 @@ class ElektroARGOSBridge extends BridgeAbstract
     {
         return $article->href;
     }
-
 
     /**
      * Extracts the URI of the news article.
@@ -378,7 +379,7 @@ class ElektroARGOSBridge extends BridgeAbstract
             // This is important to ensure that the format matches the ENTIRE string.
             if ($dateTime !== false) {
                 $errors = DateTime::getLastErrors();
-                if (!($errors)) {
+                if (! ($errors)) {
                     // Success! We found a valid format for the entire string.
                     return $dateTime;
                 }

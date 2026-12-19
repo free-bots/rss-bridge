@@ -2,17 +2,22 @@
 
 class PicalaBridge extends BridgeAbstract
 {
-    const TYPES      = [
+    const TYPES = [
         'Actualités' => 'actualites',
         'Économie'   => 'economie',
         'Tests'      => 'tests',
         'Pratique'   => 'pratique',
     ];
-    const NAME          = 'Picala';
-    const URI           = 'https://www.picala.fr';
-    const DESCRIPTION   = 'Dernière nouvelles du média indépendant sur le vélo électrique';
-    const MAINTAINER    = 'Chouchen';
-    const PARAMETERS    = [
+
+    const NAME = 'Picala';
+
+    const URI = 'https://www.picala.fr';
+
+    const DESCRIPTION = 'Dernière nouvelles du média indépendant sur le vélo électrique';
+
+    const MAINTAINER = 'Chouchen';
+
+    const PARAMETERS = [
         [
             'type' => [
                 'name' => 'Type',
@@ -24,7 +29,7 @@ class PicalaBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('type'))) {
+        if ($this->getInput('type') !== null) {
             return sprintf('%s/%s', static::URI, $this->getInput('type'));
         }
 
@@ -38,7 +43,7 @@ class PicalaBridge extends BridgeAbstract
 
     public function getDescription()
     {
-        if (!is_null($this->getInput('type'))) {
+        if ($this->getInput('type') !== null) {
             return sprintf('%s - %s', static::DESCRIPTION, array_search($this->getInput('type'), self::TYPES, true));
         }
 
@@ -47,7 +52,7 @@ class PicalaBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('type'))) {
+        if ($this->getInput('type') !== null) {
             return sprintf('%s - %s', static::NAME, array_search($this->getInput('type'), self::TYPES, true));
         }
 

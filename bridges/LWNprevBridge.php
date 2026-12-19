@@ -3,24 +3,28 @@
 class LWNprevBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Pierre Mazière';
+
     const NAME = 'LWN Free Weekly Edition';
+
     const URI = 'https://lwn.net/';
+
     const CACHE_TIMEOUT = 604800; // 1 week
     const DESCRIPTION = 'LWN Free Weekly Edition available one week late';
+
     const LIMIT = 2;
 
-    private $editionTimeStamp;
+    private int|false|null $editionTimeStamp = null;
 
     public function getURI(): string
     {
         return self::URI . 'free/bigpage';
     }
 
-    private function jumpToNextTag(&$node): void
+    private function jumpToNextTag(?\DOMNode &$node): void
     {
-        while ($node && $node->nodeType === XML_TEXT_NODE) {
+        while ($node instanceof \DOMNode && $node->nodeType === XML_TEXT_NODE) {
             $nextNode = $node->nextSibling;
-            if (!$nextNode) {
+            if (! $nextNode instanceof \DOMNode) {
                 break;
             }
             $node = $nextNode;
@@ -31,7 +35,7 @@ class LWNprevBridge extends BridgeAbstract
     {
         while ($node && $node->nodeType === XML_TEXT_NODE) {
             $previousNode = $node->previousSibling;
-            if (!$previousNode) {
+            if (! $previousNode) {
                 break;
             }
             $node = $previousNode;
@@ -56,7 +60,7 @@ class LWNprevBridge extends BridgeAbstract
         $contents = explode('<b>Page editor</b>', $content);
 
         foreach ($contents as $content) {
-            if (strpos($content, '<html>') === false) {
+            if (! str_contains($content, '<html>')) {
                 $content = <<<EOD
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html><head><title>LWN</title></head><body>{$content}</body></html>
@@ -78,9 +82,9 @@ EOD;
                 );
             }
 
-            if (strpos($content, 'Cat1HL') === false) {
+            if (! str_contains($content, 'Cat1HL')) {
                 $items = $this->getFeatureContents($html);
-            } elseif (strpos($content, 'Cat3HL') === false) {
+            } elseif (! str_contains($content, 'Cat3HL')) {
                 $items = $this->getBriefItems($html);
             } else {
                 $items = $this->getAnnouncements($html);
@@ -90,12 +94,12 @@ EOD;
         }
     }
 
-    private function getArticleContent(&$title)
+    private function getArticleContent(\DOMNode &$title): array
     {
         $link = $title->firstChild;
         $this->jumpToNextTag($link);
         $item['uri'] = self::URI;
-        if ($link->nodeName === 'a') {
+        if ($link instanceof \DOMElement && $link->nodeName === 'a') {
             $item['uri'] .= $link->getAttribute('href');
         }
 
@@ -104,15 +108,15 @@ EOD;
         $node = $title;
         $content = '';
         $contentEnd = false;
-        while (!$contentEnd) {
+        while (! $contentEnd) {
             $node = $node->nextSibling;
             if (
-                !$node || (
+                ! $node instanceof \DOMNode || (
                     $node->nodeType !== XML_TEXT_NODE &&
                     $node->nodeName === 'h3' || (
-                        !is_null($node->attributes) &&
-                        !is_null($class = $node->attributes->getNamedItem('class')) &&
-                        in_array($class->nodeValue, ['Cat1HL','Cat2HL'])
+                        $node->attributes instanceof \DOMNamedNodeMap &&
+                        ($class = $node->attributes->getNamedItem('class')) instanceof \DOMNode &&
+                        in_array($class->nodeValue, ['Cat1HL', 'Cat2HL'], true)
                     )
                 )
             ) {
@@ -137,7 +141,7 @@ EOD;
 
             $author = $title->nextSibling;
             $this->jumpToNextTag($author);
-            if ($author->getAttribute('class') === 'FeatureByline') {
+            if ($author instanceof \DOMElement && $author->getAttribute('class') === 'FeatureByline') {
                 $item['author'] = $author->getElementsByTagName('b')->item(0)->textContent;
             } else {
                 continue;
@@ -192,7 +196,7 @@ EOD;
         }
 
         $prefix = '';
-        if (!empty($cats[0])) {
+        if (! empty($cats[0])) {
             $prefix .= '[' . $cats[0] . ($cats[1] ? '/' . $cats[1] : '') . '] ';
         }
         return $prefix;
@@ -204,7 +208,7 @@ EOD;
     private function getAnnouncements(\DOMDocument &$html): array
     {
         $items = [];
-        $cats = ['','',''];
+        $cats = ['', '', ''];
 
         foreach ($html->getElementsByTagName('p') as $newsletters) {
             if ($newsletters->getAttribute('class') !== 'Cat3HL') {
@@ -227,14 +231,14 @@ EOD;
             $node = $newsletters;
             $content = '';
             $contentEnd = false;
-            while (!$contentEnd) {
+            while (! $contentEnd) {
                 $node = $node->nextSibling;
                 if (
-                    !$node instanceof \DOMNode || (
+                    ! $node instanceof \DOMNode || (
                         $node->nodeType !== XML_TEXT_NODE && (
-                            !is_null($node->attributes) &&
-                            !is_null($class = $node->attributes->getNamedItem('class')) &&
-                            in_array($class->nodeValue, ['Cat1HL','Cat2HL','Cat3HL'], true)
+                            $node->attributes instanceof \DOMNamedNodeMap &&
+                            ($class = $node->attributes->getNamedItem('class')) instanceof \DOMNode &&
+                            in_array($class->nodeValue, ['Cat1HL', 'Cat2HL', 'Cat3HL'], true)
                         )
                     )
                 ) {
@@ -269,7 +273,7 @@ EOD;
     private function getBriefItems(\DOMDocument &$html): array
     {
         $items = [];
-        $cats = ['','',''];
+        $cats = ['', '', ''];
         foreach ($html->getElementsByTagName('h2') as $title) {
             if ($title->getAttribute('class') !== 'SummaryHL') {
                 continue;

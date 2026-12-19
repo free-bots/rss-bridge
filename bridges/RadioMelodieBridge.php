@@ -3,8 +3,11 @@
 class RadioMelodieBridge extends BridgeAbstract
 {
     const NAME = 'Radio Melodie Actu';
+
     const URI = 'https://www.radiomelodie.com';
+
     const DESCRIPTION = 'Retourne les actualités publiées par Radio Melodie';
+
     const MAINTAINER = 'sysadminstory';
 
     public function getIcon(): string
@@ -31,8 +34,7 @@ class RadioMelodieBridge extends BridgeAbstract
 
                 // Fix the CSS for the author
                 $textDOM->find('div[class=author]', 0)->find('img', 0)
-                       ->setAttribute('style', 'width: 60px; margin: 0 15px; display: inline-block; vertical-align: top;');
-
+                    ->setAttribute('style', 'width: 60px; margin: 0 15px; display: inline-block; vertical-align: top;');
 
                 // Initialise arrays
                 $item = [];
@@ -135,7 +137,7 @@ class RadioMelodieBridge extends BridgeAbstract
     /*
      * Function to parse the article date
      */
-    private function parseDate(string $date_fr)
+    private function parseDate(string $date_fr): int|false
     {
         // French date texts
         $search_fr = [
@@ -157,7 +159,7 @@ class RadioMelodieBridge extends BridgeAbstract
             'jeudi',
             'vendredi',
             'samedi',
-            'dimanche'
+            'dimanche',
         ];
 
         // English replacement date text
@@ -180,7 +182,7 @@ class RadioMelodieBridge extends BridgeAbstract
             'thursday',
             'friday',
             'saturday',
-            'sunday'
+            'sunday',
         ];
 
         $dateFormat = 'l j F Y \à H:i';

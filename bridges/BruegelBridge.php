@@ -3,9 +3,13 @@
 class BruegelBridge extends BridgeAbstract
 {
     const NAME = 'Bruegel';
+
     const URI = 'https://www.bruegel.org';
+
     const DESCRIPTION = 'European think-tank commentary and publications.';
+
     const MAINTAINER = 'KappaPrajd';
+
     const PARAMETERS = [
         [
             'category' => [
@@ -14,10 +18,10 @@ class BruegelBridge extends BridgeAbstract
                 'defaultValue' => '/publications',
                 'values' => [
                     'Publications' => '/publications',
-                    'Commentary' => '/commentary'
-                ]
-            ]
-        ]
+                    'Commentary' => '/commentary',
+                ],
+            ],
+        ],
     ];
 
     public function getIcon(): string
@@ -54,7 +58,7 @@ class BruegelBridge extends BridgeAbstract
     {
         $authorsElements = $article->find('.c-list-item__authors a');
 
-        $authors = array_map(fn($author) => $author->plaintext, $authorsElements);
+        $authors = array_map(fn ($author) => $author->plaintext, $authorsElements);
 
         return implode(', ', $authors);
     }

@@ -3,10 +3,15 @@
 class WaggaCouncilBridge extends BridgeAbstract
 {
     const NAME = 'Wagga Wagga Council';
+
     const URI = 'https://news.wagga.nsw.gov.au/';
+
     const DESCRIPTION = 'Wagga Wagga Council updates';
+
     const MAINTAINER = 'Scrub000';
+
     const CACHE_TIMEOUT = 3600;
+
     const PARAMETERS = [
         [
             'section' => [
@@ -23,7 +28,7 @@ class WaggaCouncilBridge extends BridgeAbstract
                 ],
                 'defaultValue' => 'council',
             ],
-        ]
+        ],
     ];
 
     public function getURI(): string
@@ -41,7 +46,7 @@ class WaggaCouncilBridge extends BridgeAbstract
             $linkElement = $container->find('a', 0);
             $timeElement = $container->find('small.text-muted', 0);
 
-            if (!$titleElement || !$linkElement || !$timeElement) {
+            if (! $titleElement || ! $linkElement || ! $timeElement) {
                 continue;
             }
 

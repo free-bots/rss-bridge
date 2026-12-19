@@ -3,37 +3,41 @@
 class FlashbackBridge extends BridgeAbstract
 {
     const MAINTAINER = 'fatuus';
+
     const NAME = 'Flashback forum';
+
     const URI = 'https://www.flashback.org';
+
     const DESCRIPTION = 'Returns post from forum';
+
     const CACHE_TIMEOUT = 10800; // 3h
 
     const PARAMETERS = [
-    'Category' => [
-    'c' => [
+        'Category' => [
+            'c' => [
                 'name' => 'Category number',
                 'type' => 'number',
                 'exampleValue' => '249',
-                'required' => true
-                ]
-    ],
-    'Tag' => [
-    'a' => [
+                'required' => true,
+            ],
+        ],
+        'Tag' => [
+            'a' => [
                 'name' => 'Tag',
                 'type' => 'text',
                 'exampleValue' => 'stockholm',
-                'required' => true
-                ]
-    ],
-    'Thread' => [
-    't' => [
+                'required' => true,
+            ],
+        ],
+        'Thread' => [
+            't' => [
                 'name' => 'Thread number',
                 'type' => 'number',
                 'exampleValue' => '1420554',
-                'required' => true
-                ]
-    ],
-    /*'User' => array(
+                'required' => true,
+            ],
+        ],
+        /*'User' => array(
     'u' => array(
                 'name' => 'User number',
                 'type' => 'text',
@@ -41,23 +45,23 @@ class FlashbackBridge extends BridgeAbstract
                 'required' => true
                 )
     ),*/
-    'Search string' => [
-    's' => [
+        'Search string' => [
+            's' => [
                 'name' => 'Words',
                 'type' => 'text',
                 'exampleValue' => 'sök',
-                'required' => true
-                ],
-    'type' => [
+                'required' => true,
+            ],
+            'type' => [
                 'name' => 'Type of search',
                 'type' => 'list',
                 'defaultValue' => 'Posts',
                 'values' => [
                     'Posts' => 'posts',
-                    'Subjects' => 'subjects'
-                ]
-    ]
-    ]
+                    'Subjects' => 'subjects',
+                ],
+            ],
+        ],
     ];
 
     public function getName(): string
@@ -115,9 +119,11 @@ class FlashbackBridge extends BridgeAbstract
             foreach ($array as $element) {
                 $item = [];
                 $item['uri'] = self::URI . $element->find('td.td_title a', 0)->href;
-                $item['title'] = trim(utf8_encode($element->find('td.td_title a', 0)->innertext));
-                $item['author'] = trim(utf8_encode(
-                    $element->find('td.td_title span.thread-poster span', 0)->innertext
+                $item['title'] = trim(mb_convert_encoding($element->find('td.td_title a', 0)->innertext, 'UTF-8', 'ISO-8859-1'));
+                $item['author'] = trim(mb_convert_encoding(
+                    $element->find('td.td_title span.thread-poster span', 0)->innertext,
+                    'UTF-8',
+                    'ISO-8859-1'
                 ));
                 $timestamp = $element->find('td.td_last_post div', 0);
                 if (isset($timestamp->plaintext)) {
@@ -145,7 +151,7 @@ class FlashbackBridge extends BridgeAbstract
                 $item['uri'] = self::URI . '/' . preg_split('/(\/s)/', $item['uri_post'])[1] . '#' .
                     preg_split('/(\/s)/', $item['uri_post'])[1];
                 $item['uri_thread'] = $page;
-                $item['author'] = utf8_encode($element->find('div.post-user ul li', 0)->innertext);
+                $item['author'] = mb_convert_encoding($element->find('div.post-user ul li', 0)->innertext, 'UTF-8', 'ISO-8859-1');
                 $item['author_link'] = self::URI . $element->find('div.post-user ul li a', 0)->href;
                 $item['post_nr'] = $element->find('div.post-heading a strong', 0)->innertext;
                 $item['timestamp'] = strtotime(
@@ -158,7 +164,7 @@ class FlashbackBridge extends BridgeAbstract
                     )
                 );
                 if ($element->find('div.smallfont strong', 0)) {
-                    $item['title'] = trim(utf8_encode($element->find('div.smallfont strong', 0)->innertext));
+                    $item['title'] = trim(mb_convert_encoding($element->find('div.smallfont strong', 0)->innertext, 'UTF-8', 'ISO-8859-1'));
                 }
                 if (empty($item['title'])) {
                     $item['title'] = date('D j M y H:i', $item['timestamp']);
@@ -166,7 +172,7 @@ class FlashbackBridge extends BridgeAbstract
                 $item['content'] = trim(preg_replace('/\t+/', '', $element->find('div.post_message', 0)));
                 $item['uid'] = preg_split('/(\#|\/)/', $element->find('div.post-heading a', 2)->href)[1];
                 foreach ($tags as $tag) {
-                    $item['categories'][] = trim(utf8_encode($tag->innertext));
+                    $item['categories'][] = trim(mb_convert_encoding($tag->innertext, 'UTF-8', 'ISO-8859-1'));
                 }
                 $this->items[] = $item;
             }
@@ -181,13 +187,13 @@ class FlashbackBridge extends BridgeAbstract
                 $item['author_link'] = self::URI . $element->find('div.post-body a', 1)->href;
                 $time = preg_split('/(\>)/', $element->find('div.post-heading', 0)->innertext);
                 $item['timestamp'] = strtotime(trim(end($time)));
-                $item['title'] = trim(utf8_encode($element->find('div.post-body strong', 0)->innertext));
+                $item['title'] = trim(mb_convert_encoding($element->find('div.post-body strong', 0)->innertext, 'UTF-8', 'ISO-8859-1'));
                 if (empty($item['title'])) {
                     $item['title'] = date('D j M y H:i', $item['timestamp']);
                 }
 
                 $item['datetime'] = (trim(end($time)));
-                $item['categories'][] = trim(utf8_encode($element->find('div.post-heading a', 0)->innertext));
+                $item['categories'][] = trim(mb_convert_encoding($element->find('div.post-heading a', 0)->innertext, 'UTF-8', 'ISO-8859-1'));
                 $item['content'] = trim(preg_replace('/\t+/', '', $element->find('div.post_message', 0)));
                 $item['uid'] = preg_split('/(\#|\/)/', $element->find('div.post-body a', 0)->href)[1];
                 $this->items[] = $item;

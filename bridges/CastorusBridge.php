@@ -3,8 +3,11 @@
 class CastorusBridge extends BridgeAbstract
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'Castorus';
+
     const URI = 'https://www.castorus.com';
+
     const CACHE_TIMEOUT = 600; // 10min
     const DESCRIPTION = 'Returns the latest changes';
 
@@ -16,8 +19,8 @@ class CastorusBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'exampleValue' => '7',
-                'title' => 'Insert ZIP code (complete or partial). e.g: 78125 OR 781 OR 7'
-            ]
+                'title' => 'Insert ZIP code (complete or partial). e.g: 78125 OR 781 OR 7',
+            ],
         ],
         'Get latest changes via city name' => [
             'city' => [
@@ -25,9 +28,9 @@ class CastorusBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'exampleValue' => 'Paris',
-                'title' => 'Insert city name (complete or partial). e.g: Paris OR Par OR P'
-            ]
-        ]
+                'title' => 'Insert city name (complete or partial). e.g: Paris OR Par OR P',
+            ],
+        ],
     ];
 
     // Extracts the title from an actitiy
@@ -35,7 +38,7 @@ class CastorusBridge extends BridgeAbstract
     {
         $title = $activity->find('a', 0);
 
-        if (!$title) {
+        if (! $title) {
             throwServerException('Cannot find title!');
         }
 
@@ -47,7 +50,7 @@ class CastorusBridge extends BridgeAbstract
     {
         $url = $activity->find('a', 0);
 
-        if (!$url) {
+        if (! $url) {
             throwServerException('Cannot find url!');
         }
 
@@ -55,13 +58,13 @@ class CastorusBridge extends BridgeAbstract
     }
 
     // Extracts the time from an activity
-    private function extractActivityTime($activity)
+    private function extractActivityTime($activity): int|false
     {
         // Unfortunately the time is part of the parent node,
         // so we have to clear all child nodes first
         $nodes = $activity->find('*');
 
-        if (!$nodes) {
+        if (! $nodes) {
             throwServerException('Cannot find nodes!');
         }
 
@@ -77,7 +80,7 @@ class CastorusBridge extends BridgeAbstract
     {
         $price = $activity->find('span', 1);
 
-        if (!$price) {
+        if (! $price) {
             throwServerException('Cannot find price!');
         }
 
@@ -93,7 +96,7 @@ class CastorusBridge extends BridgeAbstract
 
         $activities = $html->find('div#activite > li');
 
-        if (!$activities) {
+        if (! $activities) {
             throwServerException('Failed to find activities!');
         }
 
@@ -112,7 +115,7 @@ class CastorusBridge extends BridgeAbstract
             . '</p>';
 
             if (
-                substr($item['title'], 0, strlen($zip_filter)) !== $zip_filter
+                ! str_starts_with($item['title'], $zip_filter)
             ) {
                 continue; // Skip this item
             }

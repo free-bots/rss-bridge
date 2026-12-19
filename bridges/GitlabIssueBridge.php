@@ -3,8 +3,11 @@
 class GitlabIssueBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Mynacol';
+
     const NAME = 'Gitlab Issue/Merge Request/Epic';
+
     const URI = 'https://gitlab.com/';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns  comments of an issue/MR/Epic of a gitlab project';
 
@@ -14,44 +17,43 @@ class GitlabIssueBridge extends BridgeAbstract
                 'name' => 'Gitlab instance host name',
                 'exampleValue' => 'gitlab.com',
                 'defaultValue' => 'gitlab.com',
-                'required' => true
+                'required' => true,
             ],
             'u' => [
                 'name' => 'User/Organization name',
                 'exampleValue' => 'gitlab-org',
-                'required' => true
+                'required' => true,
             ],
             'p' => [
                 'name' => 'Project name',
                 'exampleValue' => 'gitlab-foss',
-                'required' => true
-            ]
-
+                'required' => true,
+            ],
         ],
         'Issue comments' => [
             'i' => [
                 'name' => 'Issue number',
                 'type' => 'number',
                 'exampleValue' => '1',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Merge Request comments' => [
             'i' => [
                 'name' => 'Merge Request number',
                 'type' => 'number',
                 'exampleValue' => '1',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'Epic comments' => [
             'i' => [
                 'name' => 'Epic number',
                 'type' => 'number',
                 'exampleValue' => '1',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
     public function getName()
@@ -231,8 +233,8 @@ class GitlabIssueBridge extends BridgeAbstract
             return null;
         }
 
-        $authors = array_map(fn($author): string => $author->plaintext, $authors);
-        $editors = array_map(fn($author): string => $author->plaintext, $editors);
+        $authors = array_map(fn ($author): string => $author->plaintext, $authors);
+        $editors = array_map(fn ($author): string => $author->plaintext, $editors);
 
         $author_str = implode(' ', $authors);
         if ($editors !== []) {

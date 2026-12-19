@@ -3,22 +3,27 @@
 class ScribdBridge extends BridgeAbstract
 {
     const NAME = 'Scribd';
+
     const URI = 'https://www.scribd.com';
+
     const DESCRIPTION = 'Returns documents uploaded by a user.';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [[
         'profile' => [
             'name' => 'Profile URL',
             'type' => 'text',
             'required' => true,
             'title' => 'Profile URL. Example: https://www.scribd.com/user/164147088/Ars-Technica',
-            'exampleValue' => 'https://www.scribd.com/user/164147088/Ars-Technica'
+            'exampleValue' => 'https://www.scribd.com/user/164147088/Ars-Technica',
         ],
     ]];
 
     const CACHE_TIMEOUT = 3600;
 
     private string $profileUrlRegex = '/scribd\.com\/(user\/[0-9]+\/[\w-]+)\/?/';
+
     private $feedName = '';
 
     public function collectData(): void
@@ -69,7 +74,7 @@ EOD;
 
     public function getURI()
     {
-        if (!is_null($this->getInput('profile'))) {
+        if ($this->getInput('profile') !== null) {
             preg_match($this->profileUrlRegex, $this->getInput('profile'), $user) || throwServerException('Could not extract user ID and name from given profile URL.');
 
             return self::URI . '/' . $user[1] . '/uploads';

@@ -5,16 +5,21 @@ declare(strict_types=1);
 class AtmoNouvelleAquitaineBridge extends BridgeAbstract
 {
     const NAME = 'Atmo Nouvelle Aquitaine';
+
     const URI = 'https://www.atmo-nouvelleaquitaine.org';
+
     const DESCRIPTION = 'Fetches the latest air polution of cities in Nouvelle Aquitaine from Atmo';
+
     const MAINTAINER = 'floviolleau';
+
     const PARAMETERS = [[
         'city' => [
             'name' => 'Ville',
             'required' => true,
-            'exampleValue' => 'bordeaux'
-        ]
+            'exampleValue' => 'bordeaux',
+        ],
     ]];
+
     const CACHE_TIMEOUT = 7200; // 2h
 
     // Lists every commune of the region as { properties: { nom, code } , ... }.
@@ -28,7 +33,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         // Commune names can contain spaces/accents (e.g. "La Rochelle"); the site
         // only actually looks at the INSEE code, but the URL still needs to be
         // well-formed.
-        $citySlug = implode('/', array_map('rawurlencode', explode('/', $city)));
+        $citySlug = implode('/', array_map(rawurlencode(...), explode('/', $city)));
         $airUri = self::URI . '/air-commune/' . $citySlug . '/indice-atmo';
         $pollenUri = self::URI . '/air-commune/' . $citySlug . '/pollen';
 
@@ -39,7 +44,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         $item['uri'] = $airUri;
         $today = date('d/m/Y');
 
-        $item['title'] = "Bulletin de l'air du $today pour la région Nouvelle Aquitaine.";
+        $item['title'] = "Bulletin de l'air du {$today} pour la région Nouvelle Aquitaine.";
         $item['title'] .= " Retrouvez plus d'informations en allant sur atmo-nouvelleaquitaine.org #QualiteAir. " . $message;
         $item['author'] = self::MAINTAINER;
         $item['content'] = $message;
@@ -53,7 +58,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         $html = getSimpleHTMLDOM($uri);
 
         $gaugeDom = $html->find('#indice-gauge .c-gauge-title', 0);
-        if (!$gaugeDom) {
+        if (! $gaugeDom) {
             throwServerException(
                 "Impossible de trouver l'indice de qualité de l'air pour cette ville. Le site a probablement changé de structure."
             );
@@ -74,7 +79,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         $html = getSimpleHTMLDOM($uri . '?date=' . $tomorrow);
 
         $gaugeDom = $html->find('#indice-gauge .c-gauge-title', 0);
-        if (!$gaugeDom) {
+        if (! $gaugeDom) {
             throwServerException(
                 "Impossible de trouver l'indice de qualité de l'air de demain pour cette ville. Le site a probablement changé de structure."
             );
@@ -95,7 +100,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         foreach ($html->find('.c-indice-polluant') as $polluant) {
             $titleDom = $polluant->find('.c-indice-polluant-title', 0);
             $qualificatifDom = $polluant->find('.home-map-legend-item span', 0);
-            if (!$titleDom || !$qualificatifDom) {
+            if (! $titleDom || ! $qualificatifDom) {
                 continue;
             }
 
@@ -105,9 +110,9 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
             $name = $this->cleanText(str_replace($codeDom ? $codeDom->outertext : '', '', $titleDom->innertext));
             $code = $codeDom ? trim($codeDom->plaintext) : '';
 
-            $label = $code !== '' ? "$name ($code)" : $name;
+            $label = $code !== '' ? "{$name} ({$code})" : $name;
             $qualificatif = $this->cleanText($qualificatifDom->plaintext);
-            $parts[] = "$label : $qualificatif";
+            $parts[] = "{$label} : {$qualificatif}";
         }
 
         return $parts !== [] ? implode('; ', $parts) . '.' : '';
@@ -123,7 +128,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         $html = getSimpleHTMLDOM($uri);
 
         $scriptDom = $html->find('script[data-drupal-selector=drupal-settings-json]', 0);
-        if (!$scriptDom) {
+        if (! $scriptDom) {
             return '';
         }
         $settings = json_decode($scriptDom->innertext, true);
@@ -153,11 +158,11 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         $code = $dayData ? (string) $dayData['indice_pollen'] : null;
         $label = $code !== null ? ($legend[$code]['qualificatif'] ?? null) : null;
 
-        if (!$label) {
-            return "$when, le niveau de pollens est inconnu pour le moment.";
+        if (! $label) {
+            return "{$when}, le niveau de pollens est inconnu pour le moment.";
         }
 
-        $message = "$when, le niveau de pollens $verb : $label.";
+        $message = "{$when}, le niveau de pollens {$verb} : {$label}.";
 
         // Detail every pollen type the site tracks (Graminées, Ambroisie,
         // Armoise, Aulne, Bouleau, Olivier...), not just the overall index.
@@ -166,7 +171,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
             $taxonLabel = $taxons[$taxon['taxon_id']]['label'] ?? null;
             $taxonQualif = $legend[(string) $taxon['indice_pollen']]['qualificatif'] ?? null;
             if ($taxonLabel && $taxonQualif) {
-                $taxonParts[] = "$taxonLabel : $taxonQualif";
+                $taxonParts[] = "{$taxonLabel} : {$taxonQualif}";
             }
         }
         if ($taxonParts !== []) {
@@ -227,7 +232,7 @@ class AtmoNouvelleAquitaineBridge extends BridgeAbstract
         if (count($matches) > 1) {
             $options = [];
             foreach ($matches as $code => $nom) {
-                $options[] = "$nom/$code";
+                $options[] = "{$nom}/{$code}";
             }
             throwServerException(
                 sprintf(

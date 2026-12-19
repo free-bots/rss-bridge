@@ -3,9 +3,13 @@
 class SubstackProfileBridge extends BridgeAbstract
 {
     const NAME = 'Substack Profile';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://substack.com/';
+
     const DESCRIPTION = 'Returns posts from profiles on Substack';
+
     const PARAMETERS = [[
         'profile' => [
             'name' => 'Profile name to use',
@@ -14,7 +18,9 @@ class SubstackProfileBridge extends BridgeAbstract
     ]];
 
     private $name;
+
     private $icon;
+
     public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI());
@@ -28,7 +34,7 @@ class SubstackProfileBridge extends BridgeAbstract
         $this->icon = $profile['photo_url'];
 
         $id = $profile['id'];
-        $json = getContents(parent::getURI() . "api/v1/reader/feed/profile/$id");
+        $json = getContents(parent::getURI() . "api/v1/reader/feed/profile/{$id}");
         foreach (json_decode($json, true)['items'] as $element) {
             $this->items[] = $this->processAttachment($element);
         }
@@ -83,7 +89,7 @@ class SubstackProfileBridge extends BridgeAbstract
             $element['imageUrl'] ?? null,
         ];
 
-        $item['categories'] = array_map(fn(array $tag) => $tag['name'], $element['postTags'] ?? []);
+        $item['categories'] = array_map(fn (array $tag) => $tag['name'], $element['postTags'] ?? []);
         $item['comments'] = $item['uri'] . '/restacks/notes';
 
         if (isset($element['attachments'])) {
@@ -102,7 +108,7 @@ class SubstackProfileBridge extends BridgeAbstract
 
     private function fetchPost(string $id)
     {
-        $json = getContents(parent::getURI() . "api/v1/posts/by-id/$id");
+        $json = getContents(parent::getURI() . "api/v1/posts/by-id/{$id}");
         $json = json_decode($json, true)['post'];
         $html = str_get_html($json['body_html']);
         $body = $html->root;
@@ -195,7 +201,7 @@ class SubstackProfileBridge extends BridgeAbstract
     {
         $name = parent::getName();
         if ($this->name !== null) {
-            $name .= " - $this->name";
+            $name .= " - {$this->name}";
         }
         return $name;
     }

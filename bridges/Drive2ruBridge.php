@@ -3,10 +3,14 @@
 class Drive2ruBridge extends BridgeAbstract
 {
     const MAINTAINER = 'dotter-ak';
+
     const NAME = 'Drive2.ru';
+
     const URI = 'https://drive2.ru/';
+
     const DESCRIPTION = 'Лента новостей и тестдрайвов, бортжурналов по выбранной марке или модели
 		(также работает с фильтром по категориям), блогов пользователей и публикаций по темам.';
+
     const PARAMETERS = [
         'Новости и тест-драйвы' => [],
         'Бортжурналы (По модели или марке)' => [
@@ -15,7 +19,7 @@ class Drive2ruBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Например: https://www.drive2.ru/experience/suzuki/g4895/',
-                'exampleValue' => 'https://www.drive2.ru/experience/suzuki/g4895/'
+                'exampleValue' => 'https://www.drive2.ru/experience/suzuki/g4895/',
             ],
         ],
         'Личные блоги' => [
@@ -24,8 +28,8 @@ class Drive2ruBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Например: Mickey',
-                'exampleValue' => 'Mickey'
-            ]
+                'exampleValue' => 'Mickey',
+            ],
         ],
         'Публикации по темам (Стоит почитать)' => [
             'topic' => [
@@ -63,17 +67,17 @@ class Drive2ruBridge extends BridgeAbstract
                     'Фотосессии' => '120',
                     'Шины и диски' => '140',
                     'Электрика' => '130',
-                    'Электромобили' => '131'
+                    'Электромобили' => '131',
                 ],
                 'defaultValue' => '16',
-            ]
+            ],
         ],
         'global' => [
             'full_articles' => [
                 'name' => 'Загружать в ленту полный текст',
-                'type' => 'checkbox'
-            ]
-        ]
+                'type' => 'checkbox',
+            ],
+        ],
     ];
 
     private $title;
@@ -96,7 +100,7 @@ class Drive2ruBridge extends BridgeAbstract
                 $item['content'] = $this->addReadMoreLink($article->find('div.c-post-preview__lead', 0), $item['uri']);
             }
             $item['author'] = $article->find('a.c-username--wrap', 0)->plaintext;
-            if (!is_null($article->find('img', 1))) {
+            if ($article->find('img', 1) !== null) {
                 $item['enclosures'][] = $article->find('img', 1)->src;
             }
             $this->items[] = $item;
@@ -121,7 +125,7 @@ class Drive2ruBridge extends BridgeAbstract
                 $item['content'] = $this->addReadMoreLink($article->find('div.c-post-preview__lead', 0), $item['uri']);
             }
             $item['author'] = $article->find('a.c-username--wrap', 0)->plaintext;
-            if (!is_null($article->find('img', 1))) {
+            if ($article->find('img', 1) !== null) {
                 $item['enclosures'][] = $article->find('img', 1)->src;
             }
             $this->items[] = $item;
@@ -146,7 +150,7 @@ class Drive2ruBridge extends BridgeAbstract
                 $item['content'] = $this->addReadMoreLink($article->find('div.c-article-card__lead', 0), $item['uri']);
             }
             $item['author'] = 'Новости и тест-драйвы на Drive2.ru';
-            if (!is_null($article->find('img', 0))) {
+            if ($article->find('img', 0) !== null) {
                 $item['enclosures'][] = $article->find('img', 0)->src;
             }
             $this->items[] = $item;
@@ -185,7 +189,7 @@ class Drive2ruBridge extends BridgeAbstract
 
     private function addReadMoreLink($content, $url): string
     {
-        if (!is_null($content)) {
+        if ($content !== null) {
             return preg_replace('!\s+!', ' ', str_replace('Читать дальше', '', $content->plaintext)) .
                 '<br><a href="' . $url . '">Читать далее</a>';
         }
@@ -200,13 +204,13 @@ class Drive2ruBridge extends BridgeAbstract
                 $this->getNews();
                 break;
             case 'Бортжурналы (По модели или марке)':
-                if (!preg_match('/^https:\/\/www.drive2.ru\/experience/', $this->getInput('url'))) {
+                if (! preg_match('/^https:\/\/www.drive2.ru\/experience/', $this->getInput('url'))) {
                     throwServerException('Invalid url');
                 }
                 $this->getLogbooksContent($this->getInput('url'));
                 break;
             case 'Личные блоги':
-                if (!preg_match('/^[a-zA-Z0-9-]{3,16}$/', $this->getInput('username'))) {
+                if (! preg_match('/^[a-zA-Z0-9-]{3,16}$/', $this->getInput('username'))) {
                     throwServerException('Invalid username');
                 }
                 $this->getUserContent('https://www.drive2.ru/users/' . $this->getInput('username'));

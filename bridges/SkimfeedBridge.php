@@ -3,18 +3,26 @@
 class SkimfeedBridge extends BridgeAbstract
 {
     const CONTEXT_NEWS_BOX = 'News box';
+
     const CONTEXT_HOT_TOPICS = 'Hot topics';
+
     const CONTEXT_TECH_NEWS = 'Tech news';
+
     const CONTEXT_CUSTOM = 'Custom feed';
 
     const NAME = 'Skimfeed';
+
     const URI = 'https://skimfeed.com';
+
     const DESCRIPTION = 'Returns feeds from Skimfeed, also supports custom feeds!';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 3600;
 
     const PARAMETERS = [
-        self::CONTEXT_NEWS_BOX => [ // auto-generated (see below)
+        self::CONTEXT_NEWS_BOX => [
+            // auto-generated (see below)
             'box_channel' => [
                 'name' => 'Channel',
                 'type' => 'list',
@@ -59,11 +67,12 @@ class SkimfeedBridge extends BridgeAbstract
                     'Venture Beat' => '/news/venture-beat.html',
                     'ReadWriteWeb' => '/news/readwriteweb.html',
                     'High Scalability' => '/news/high-scalability.html',
-                ]
-            ]
+                ],
+            ],
         ],
         self::CONTEXT_HOT_TOPICS => [],
-        self::CONTEXT_TECH_NEWS => [ // auto-generated (see below)
+        self::CONTEXT_TECH_NEWS => [
+            // auto-generated (see below)
             'tech_channel' => [
                 'name' => 'Tech channel',
                 'type' => 'list',
@@ -393,7 +402,7 @@ class SkimfeedBridge extends BridgeAbstract
                         'Austin Evans' => '/news/austin-evans.html',
                         'NCIX' => '/news/ncix.html',
                     ],
-                ]
+                ],
             ],
         ],
         self::CONTEXT_CUSTOM => [
@@ -402,17 +411,17 @@ class SkimfeedBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Enter feed numbers from Skimfeed! e.g: 5,8,2,l,p,9,23',
-                'exampleValue' => '5'
-            ]
+                'exampleValue' => '5',
+            ],
         ],
         'global' => [
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'title' => 'Limits the number of returned items in the feed',
-                'exampleValue' => 10
-            ]
-        ]
+                'exampleValue' => 10,
+            ],
+        ],
     ];
 
     public function getURI()
@@ -450,7 +459,7 @@ class SkimfeedBridge extends BridgeAbstract
 
     public function detectParameters($url): ?array
     {
-        if (0 !== strpos($url, (string) static::URI)) {
+        if (! str_starts_with($url, (string) static::URI)) {
             return null;
         }
 
@@ -632,7 +641,7 @@ class SkimfeedBridge extends BridgeAbstract
                 or throwServerException('Could not find box anchor!');
 
             $author = '<a href="' . $anchor->href . '">' . trim($anchor->plaintext) . '</a>';
-            $uri    = $anchor->href;
+            $uri = $anchor->href;
 
             $box_html = getSimpleHTMLDOM($uri);
 

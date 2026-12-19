@@ -3,8 +3,11 @@
 class KleinanzeigenBridge extends BridgeAbstract
 {
     const MAINTAINER = 'knrdl';
+
     const NAME = 'Kleinanzeigen';
+
     const URI = 'https://www.kleinanzeigen.de';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = '(ebay) Kleinanzeigen';
 
@@ -18,7 +21,7 @@ class KleinanzeigenBridge extends BridgeAbstract
             'category' => [
                 'name' => 'category',
                 'required' => false,
-                'title' => 'search category, e.g. "Damenschuhe" or "Notebooks"'
+                'title' => 'search category, e.g. "Damenschuhe" or "Notebooks"',
             ],
             'location' => [
                 'name' => 'location',
@@ -36,13 +39,13 @@ class KleinanzeigenBridge extends BridgeAbstract
                 'name' => 'minimum price',
                 'required' => false,
                 'type' => 'number',
-                'title' => 'in euros'
+                'title' => 'in euros',
             ],
             'maxprice' => [
                 'name' => 'maximum price',
                 'required' => false,
                 'type' => 'number',
-                'title' => 'in euros'
+                'title' => 'in euros',
             ],
             'pages' => [
                 'name' => 'pages',
@@ -57,14 +60,14 @@ class KleinanzeigenBridge extends BridgeAbstract
                 'type' => 'checkbox',
                 'title' => 'whether Buy It Now is offered',
                 'defaultValue' => 'unchecked',
-            ]
+            ],
         ],
         'By profile' => [
             'userid' => [
                 'name' => 'user id',
                 'required' => true,
                 'type' => 'number',
-                'exampleValue' => 12345678
+                'exampleValue' => 12345678,
             ],
             'pages' => [
                 'name' => 'pages',
@@ -72,7 +75,7 @@ class KleinanzeigenBridge extends BridgeAbstract
                 'type' => 'number',
                 'title' => 'how many pages to fetch',
                 'defaultValue' => 2,
-            ]
+            ],
         ],
     ];
 
@@ -104,7 +107,7 @@ class KleinanzeigenBridge extends BridgeAbstract
                     $this->addItem($element);
                     $foundItem = true;
                 }
-                if (!$foundItem) {
+                if (! $foundItem) {
                     break;
                 }
             }
@@ -128,7 +131,7 @@ class KleinanzeigenBridge extends BridgeAbstract
 
                 $html = getSimpleHTMLDOM($searchUrl);
 
-                if (!$this->collectSearchPage($html, $page)) {
+                if (! $this->collectSearchPage($html, $page)) {
                     break;
                 }
             }
@@ -139,7 +142,7 @@ class KleinanzeigenBridge extends BridgeAbstract
     {
         $currentPage = $html->find('.pagination-current, #pagination-container .cursor-default', 0);
         // A single page of results has no pagination controls.
-        if (($currentPage && trim($currentPage->plaintext) != $page) || (!$currentPage && $page > 1)) {
+        if (($currentPage && trim($currentPage->plaintext) != $page) || (! $currentPage && $page > 1)) {
             return false;
         }
 
@@ -215,19 +218,19 @@ class KleinanzeigenBridge extends BridgeAbstract
         $date = $element->find('div.aditem-main--top--right', 0);
         $dateString = trim($calendar ? $calendar->parent()->plaintext : ($date ? $date->plaintext : ''));
         if ($dateString) {
-                $dateString = str_ireplace(
-                    ['Gestern', 'Heute'],
-                    ['yesterday', 'today'],
-                    $dateString
-                );
+            $dateString = str_ireplace(
+                ['Gestern', 'Heute'],
+                ['yesterday', 'today'],
+                $dateString
+            );
 
-                $item['timestamp'] = strtotime($dateString);
+            $item['timestamp'] = strtotime($dateString);
         } else {
-            $item['timestamp']  = time();
+            $item['timestamp'] = time();
         }
 
         if ($element->find('img', 0)) {
-            //enhance img quality. Cannot use convertLazyLoading() here due to non-standard URI suffix in srcset.
+            // enhance img quality. Cannot use convertLazyLoading() here due to non-standard URI suffix in srcset.
             $item['enclosures'] = [preg_replace('/rule=\$_\d+\.AUTO/i', 'rule=$_57.AUTO', $element->find('img', 0)->getAttribute('src')) . '#.image'];
         };
 
@@ -239,7 +242,7 @@ class KleinanzeigenBridge extends BridgeAbstract
         if ($this->getInput('category')) {
             $html = getSimpleHTMLDOM($this->getURI() . '/s-kategorie-baum.html');
             foreach ($html->find('a[data-val]') as $element) {
-                $catId = (int)$element->getAttribute('data-val');
+                $catId = (int) $element->getAttribute('data-val');
                 $catName = $element->plaintext;
                 if (str_contains(strtolower($catName), strtolower($this->getInput('category')))) {
                     return $catId;

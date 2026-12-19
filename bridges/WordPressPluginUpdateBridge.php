@@ -3,8 +3,11 @@
 final class WordPressPluginUpdateBridge extends BridgeAbstract
 {
     const MAINTAINER = 'dvikan';
+
     const NAME = 'WordPress Plugins Update';
+
     const URI = 'https://wordpress.org/plugins/';
+
     const DESCRIPTION = 'Returns latest updates of wordpress.org plugins.';
 
     const PARAMETERS = [
@@ -15,8 +18,8 @@ final class WordPressPluginUpdateBridge extends BridgeAbstract
                 'exampleValue' => 'akismet',
                 'required' => true,
                 'title' => 'Slug or url',
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -45,7 +48,7 @@ final class WordPressPluginUpdateBridge extends BridgeAbstract
             ];
         }
 
-        usort($this->items, fn(array $a, array $b): int => version_compare($b['title'], $a['title']));
+        usort($this->items, fn (array $a, array $b): int => version_compare($b['title'], $a['title']));
     }
 
     /**

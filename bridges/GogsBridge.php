@@ -3,9 +3,13 @@
 class GogsBridge extends BridgeAbstract
 {
     const NAME = 'Gogs';
+
     const URI = 'https://gogs.io';
+
     const DESCRIPTION = 'Returns the latest issues, commits or releases';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 300; // 5 minutes
 
     const PARAMETERS = [
@@ -62,7 +66,6 @@ class GogsBridge extends BridgeAbstract
      * Note: detectParamters doesn't make sense for this bridge because there is
      * no "single" host for this service. Anyone can host it.
      */
-
     public function getURI()
     {
         switch ($this->queriedContext) {

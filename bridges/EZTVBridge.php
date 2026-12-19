@@ -8,8 +8,11 @@ declare(strict_types=1);
 class EZTVBridge extends BridgeAbstract
 {
     const MAINTAINER = 'alexAubin';
+
     const NAME = 'EZTV';
+
     const URI = 'https://eztvstatus.com';
+
     const DESCRIPTION = 'Search for torrents by IMDB id. You can find IMDB id in the url of a tv show.';
 
     const PARAMETERS = [
@@ -18,34 +21,34 @@ class EZTVBridge extends BridgeAbstract
                 'name' => 'IMDB ids',
                 'exampleValue' => '8740790,1733785',
                 'required' => true,
-                'title' => 'One or more IMDB ids'
+                'title' => 'One or more IMDB ids',
             ],
             'no480' => [
                 'name' => 'No 480p',
                 'type' => 'checkbox',
-                'title' => 'Activate to exclude 480p torrents'
+                'title' => 'Activate to exclude 480p torrents',
             ],
             'no720' => [
                 'name' => 'No 720p',
                 'type' => 'checkbox',
-                'title' => 'Activate to exclude 720p torrents'
+                'title' => 'Activate to exclude 720p torrents',
             ],
             'no1080' => [
                 'name' => 'No 1080p',
                 'type' => 'checkbox',
-                'title' => 'Activate to exclude 1080p torrents'
+                'title' => 'Activate to exclude 1080p torrents',
             ],
             'no2160' => [
                 'name' => 'No 2160p',
                 'type' => 'checkbox',
-                'title' => 'Activate to exclude 2160p torrents'
+                'title' => 'Activate to exclude 2160p torrents',
             ],
             'noUnknownRes' => [
                 'name' => 'No Unknown resolution',
                 'type' => 'checkbox',
-                'title' => 'Activate to exclude unknown resolution torrents'
+                'title' => 'Activate to exclude unknown resolution torrents',
             ],
-        ]
+        ],
     ];
 
     public function collectData(): void
@@ -56,7 +59,7 @@ class EZTVBridge extends BridgeAbstract
             $url = sprintf('%s/api/get-torrents?imdb_id=%s', $eztv_uri, $id);
             $json = getContents($url);
             $data = json_decode($json);
-            if (!isset($data->torrents)) {
+            if (! isset($data->torrents)) {
                 // No results
                 continue;
             }
@@ -80,7 +83,7 @@ class EZTVBridge extends BridgeAbstract
                 $this->items[] = $this->getItemFromTorrent($torrent);
             }
         }
-        usort($this->items, fn(array $torrent1, array $torrent2): int => $torrent2['timestamp'] <=> $torrent1['timestamp']);
+        usort($this->items, fn (array $torrent1, array $torrent2): int => $torrent2['timestamp'] <=> $torrent1['timestamp']);
     }
 
     protected function getEztvUri()
@@ -95,7 +98,7 @@ class EZTVBridge extends BridgeAbstract
                 if ($response->isOK()) {
                     return $url;
                 }
-            } catch (HttpException $e) {
+            } catch (HttpException) {
                 // pass
             }
         }

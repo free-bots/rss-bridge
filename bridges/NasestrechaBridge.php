@@ -1,22 +1,21 @@
 <?php
 
 /**
- *
  * NaseStrecha.cz is a specialized Czech news and advice portal focusing on roofs, construction, and home improvement, offering reliable expert guidance on roofing materials, insulation, and energy-saving techniques nasestrecha.cz . It is run by the team behind the Strechy-Solar-Remeslo trade fair and includes up-to-date news, practical tips, and industry events..
- *
  */
-
 class NasestrechaBridge extends BridgeAbstract
 {
     const NAME = 'Nasestrecha';
+
     const URI = 'https://www.nasestrecha.cz/';
+
     const DESCRIPTION = 'Articles from Nasestrecha.cz news site - Czech Republic / Spolehlivé informace pro Vaší střechu i stavbu';
+
     const MAINTAINER = 'pprenghyorg';
 
     // Only Articles are supported
     const PARAMETERS = [
-        'Articles, news and reviews from from construction and housing' => [
-        ],
+        'Articles, news and reviews from from construction and housing' => [],
     ];
 
     /**
@@ -106,7 +105,7 @@ class NasestrechaBridge extends BridgeAbstract
         return $images;
     }
 
-    #region Articles
+    # region Articles
 
     /**
      * Collects uri, timestamp, title, content and images in the news articles from the HTML and transforms to rss.
@@ -252,8 +251,8 @@ class NasestrechaBridge extends BridgeAbstract
             // e.g. 'j. F Y' (10. abren 2025) - requires Czech locale
         ];
 
-            // Set locale for parsing month/day names (if using F, M, l, D)
-            // E.g. setlocale(LC_TIME, 'cs_CZ.UTF-8'); or 'en_US.UTF-8');
+        // Set locale for parsing month/day names (if using F, M, l, D)
+        // E.g. setlocale(LC_TIME, 'cs_CZ.UTF-8'); or 'en_US.UTF-8');
 
         foreach ($possibleFormats as $format) {
             // We will try to create a DateTime object from the given format
@@ -264,7 +263,7 @@ class NasestrechaBridge extends BridgeAbstract
             // This is important to ensure that the format matches the ENTIRE string.
             if ($dateTime !== false) {
                 $errors = DateTime::getLastErrors();
-                if (!($errors)) {
+                if (! ($errors)) {
                     // Success! We found a valid format for the entire string.
                     return $dateTime;
                 }
@@ -275,5 +274,5 @@ class NasestrechaBridge extends BridgeAbstract
         return null;
     }
 
-    #endregion
+    # endregion
 }

@@ -3,10 +3,15 @@
 class BodaccBridge extends BridgeAbstract
 {
     const NAME = 'BODACC';
+
     const URI = 'https://bodacc-datadila.opendatasoft.com/';
+
     const DESCRIPTION = 'Fetches announces from the French Government "Bulletin Officiel Des Annonces Civiles et Commerciales".';
+
     const CACHE_TIMEOUT = 86400;
+
     const MAINTAINER = 'quent1';
+
     const PARAMETERS = [
         'Annonces commerciales' => [
             'departement' => [
@@ -122,8 +127,8 @@ class BodaccBridge extends BridgeAbstract
                     'Wallis-et-Futuna' => '986',
                     'Polynésie française' => '987',
                     'Nouvelle-Calédonie' => '988',
-                    'Île de Clipperton' => '989'
-                ]
+                    'Île de Clipperton' => '989',
+                ],
             ],
             'famille' => [
                 'name' => 'Famille',
@@ -139,8 +144,8 @@ class BodaccBridge extends BridgeAbstract
                     'Procédures de conciliation' => 'conciliation',
                     'Procédures de rétablissement professionnel' => 'retablissement_professionnel',
                     'Radiations' => 'radiation',
-                    'Ventes et cessions' => 'vente'
-                ]
+                    'Ventes et cessions' => 'vente',
+                ],
             ],
             'type' => [
                 'name' => 'Type',
@@ -149,10 +154,10 @@ class BodaccBridge extends BridgeAbstract
                     'Tous' => null,
                     'Avis initial' => 'annonce',
                     "Avis d'annulation" => 'annulation',
-                    'Avis rectificatif' => 'rectificatif'
-                ]
-            ]
-        ]
+                    'Avis rectificatif' => 'rectificatif',
+                ],
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -164,15 +169,15 @@ class BodaccBridge extends BridgeAbstract
         ];
 
         $where = [];
-        if (!empty($this->getInput('departement'))) {
+        if (! empty($this->getInput('departement'))) {
             $where[] = 'numerodepartement="' . $this->getInput('departement') . '"';
         }
 
-        if (!empty($this->getInput('famille'))) {
+        if (! empty($this->getInput('famille'))) {
             $where[] = 'familleavis="' . $this->getInput('famille') . '"';
         }
 
-        if (!empty($this->getInput('type'))) {
+        if (! empty($this->getInput('type'))) {
             $where[] = 'typeavis="' . $this->getInput('type') . '"';
         }
 
@@ -186,7 +191,7 @@ class BodaccBridge extends BridgeAbstract
 
         foreach ($data->results as $result) {
             if (
-                !isset(
+                ! isset(
                     $result->id,
                     $result->dateparution,
                     $result->typeavis_lib,

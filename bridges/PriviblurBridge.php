@@ -3,21 +3,26 @@
 class PriviblurBridge extends BridgeAbstract
 {
     const NAME = 'Priviblur';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://github.com/syeopite/priviblur';
+
     const DESCRIPTION = 'Returns Tumblr posts from a Priviblur link';
+
     const PARAMETERS = [
         [
             'url' => [
                 'name' => 'URL',
                 'exampleValue' => 'https://priviblur.fly.dev',
                 'required' => true,
-            ]
-        ]
+            ],
+        ],
     ];
 
     private $title;
-    private $favicon = 'https://www.tumblr.com/favicon.ico';
+
+    private string $favicon = 'https://www.tumblr.com/favicon.ico';
 
     public function collectData(): void
     {
@@ -45,7 +50,7 @@ class PriviblurBridge extends BridgeAbstract
             if ($element->find('.post-tags', 0)) {
                 $tags = html_entity_decode($element->find('.post-tags', 0)->plaintext);
                 $tags = explode('#', $tags);
-                $tags = array_map('trim', $tags);
+                $tags = array_map(trim(...), $tags);
                 array_shift($tags);
                 $item['categories'] = $tags;
             }
@@ -69,7 +74,7 @@ class PriviblurBridge extends BridgeAbstract
         return $this->getInput('url') ?? parent::getURI();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return $this->favicon;
     }

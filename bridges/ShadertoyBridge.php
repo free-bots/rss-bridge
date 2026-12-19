@@ -3,9 +3,13 @@
 class ShadertoyBridge extends BridgeAbstract
 {
     const NAME = 'Shadertoy';
+
     const URI = 'https://www.shadertoy.com';
+
     const DESCRIPTION = 'Latest submissions on Shadertoy';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const PARAMETERS = [
         [
@@ -19,12 +23,12 @@ class ShadertoyBridge extends BridgeAbstract
                     'Popular' => 'popular',
                     'Newest' => 'newest',
                     'Hot' => 'hot',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
-    public function postprocessDescription($content)
+    public function postprocessDescription($content): ?string
     {
         // replace [url] tags
         $pattern = '/\[\/?url.*?\]/';
@@ -61,7 +65,7 @@ class ShadertoyBridge extends BridgeAbstract
             $opts = [
                 CURLOPT_POST => true,
                 CURLOPT_POSTFIELDS => $data,
-                CURLOPT_RETURNTRANSFER => true
+                CURLOPT_RETURNTRANSFER => true,
             ];
             $json = getContents($url, $header, $opts);
         } else {
@@ -73,7 +77,7 @@ class ShadertoyBridge extends BridgeAbstract
 
         $json = Json::decode($json);
 
-        if (!$json) {
+        if (! $json) {
             throw new Exception(sprintf('Unable to find css selector on `%s`', static::URI));
         }
 

@@ -3,13 +3,18 @@
 class GithubTrendingBridge extends BridgeAbstract
 {
     const MAINTAINER = 'liamka';
+
     const NAME = 'Github Trending';
+
     const URI = 'https://github.com/trending';
+
     const URI_ITEM = 'https://github.com';
+
     const CACHE_TIMEOUT = 43200; // 12hr
     const DESCRIPTION = 'See what the GitHub community is most excited repos.';
+
     const PARAMETERS = [
-    // If you are changing context and/or parameter names, change them also in getName().
+        // If you are changing context and/or parameter names, change them also in getName().
         'By language' => [
             'language' => [
                 'name' => 'Select language',
@@ -570,8 +575,8 @@ class GithubTrendingBridge extends BridgeAbstract
                     'ZIL' => 'zil',
                     'Zimpl' => 'zimpl',
                 ],
-                'defaultValue' => 'All languages'
-            ]
+                'defaultValue' => 'All languages',
+            ],
         ],
 
         'global' => [
@@ -583,14 +588,14 @@ class GithubTrendingBridge extends BridgeAbstract
                     'Weekly' => 'weekly',
                     'Monthly' => 'monthly',
                 ],
-                'defaultValue' => 'today'
+                'defaultValue' => 'today',
             ],
             'spokenLanguage' => [
                 'name' => 'Spoken Language Code',
                 'type' => 'text',
                 'exampleValue' => 'en',
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -624,7 +629,7 @@ class GithubTrendingBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('language'))) {
+        if ($this->getInput('language') !== null) {
             return self::NAME . ': ' . $this->getKey('language');
         }
 
@@ -638,17 +643,17 @@ class GithubTrendingBridge extends BridgeAbstract
         $dateRange = $this->getInput('date_range');
         $spokenLanguage = $this->getInput('spokenLanguage');
 
-        if (!empty($language)) {
+        if (! empty($language)) {
             $url .= '/' . $language;
         }
 
         $queryParams = [];
 
-        if (!empty($dateRange)) {
+        if (! empty($dateRange)) {
             $queryParams['since'] = $dateRange;
         }
 
-        if (!empty($spokenLanguage)) {
+        if (! empty($spokenLanguage)) {
             $queryParams['spoken_language_code'] = trim($spokenLanguage);
         }
 

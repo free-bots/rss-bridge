@@ -3,28 +3,32 @@
 class ArsTechnicaBridge extends FeedExpander
 {
     const MAINTAINER = 'phantop';
+
     const NAME = 'Ars Technica';
+
     const URI = 'https://arstechnica.com/';
+
     const DESCRIPTION = 'Returns the latest articles from Ars Technica';
+
     const PARAMETERS = [[
-            'section' => [
-                'name' => 'Site section',
-                'type' => 'list',
-                'defaultValue' => 'index',
-                'values' => [
-                    'All' => 'index',
-                    'Apple' => 'apple',
-                    'Board Games' => 'cardboard',
-                    'Cars' => 'cars',
-                    'Features' => 'features',
-                    'Gaming' => 'gaming',
-                    'Information Technology' => 'technology-lab',
-                    'Science' => 'science',
-                    'Staff Blogs' => 'staff-blogs',
-                    'Tech Policy' => 'tech-policy',
-                    'Tech' => 'gadgets',
-                    ]
-            ]
+        'section' => [
+            'name' => 'Site section',
+            'type' => 'list',
+            'defaultValue' => 'index',
+            'values' => [
+                'All' => 'index',
+                'Apple' => 'apple',
+                'Board Games' => 'cardboard',
+                'Cars' => 'cars',
+                'Features' => 'features',
+                'Gaming' => 'gaming',
+                'Information Technology' => 'technology-lab',
+                'Science' => 'science',
+                'Staff Blogs' => 'staff-blogs',
+                'Tech Policy' => 'tech-policy',
+                'Tech' => 'gadgets',
+            ],
+        ],
     ]];
 
     public function collectData(): void

@@ -3,9 +3,13 @@
 class NpciBridge extends BridgeAbstract
 {
     const MAINTAINER = 'captn3m0';
+
     const NAME = 'NCPI Circulars';
+
     const URI = 'https://npci.org.in';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'Returns circulars from National Payments Corporation of India)';
 
     const URL_SUFFIX = [
@@ -40,9 +44,9 @@ class NpciBridge extends BridgeAbstract
                 'AePS' => 'aeps',
                 'BHIM Aadhaar' => 'bhim-aadhaar',
                 'e-RUPI' => 'e-rupi',
-                'Bharat BillPay' => 'bharat-billpay'
-            ]
-        ]
+                'Bharat BillPay' => 'bharat-billpay',
+            ],
+        ],
     ]];
 
     public function getName(): string
@@ -63,7 +67,7 @@ class NpciBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOMCached($this->getURI());
         $year = date('Y');
-        $elements = $html->find("div[id=year$year] .pdf-item");
+        $elements = $html->find("div[id=year{$year}] .pdf-item");
 
         foreach ($elements as $element) {
             $title = $element->find('p', 0)->innertext;
@@ -84,8 +88,8 @@ class NpciBridge extends BridgeAbstract
                 'content' => $title,
                 'uid' => sha1($pdfLink ?? $title),
                 'enclosures' => [
-                    $uri
-                ]
+                    $uri,
+                ],
             ];
 
             $this->items[] = $item;

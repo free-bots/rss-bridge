@@ -3,8 +3,11 @@
 class CourrierInternationalBridge extends FeedExpander
 {
     const MAINTAINER = 'teromene';
+
     const NAME = 'Courrier International';
+
     const URI = 'https://www.courrierinternational.com/';
+
     const CACHE_TIMEOUT = 300; // 5 min
     const DESCRIPTION = 'Returns the newest articles';
 
@@ -17,7 +20,7 @@ class CourrierInternationalBridge extends FeedExpander
     {
         $articlePage = getSimpleHTMLDOMCached($item['uri']);
         $content = $articlePage->find('.article-text, depeche-text', 0);
-        if (!$content) {
+        if (! $content) {
             return $item;
         }
         $item['content'] = sanitize($content);

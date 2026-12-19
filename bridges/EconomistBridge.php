@@ -3,15 +3,18 @@
 class EconomistBridge extends FeedExpander
 {
     const MAINTAINER = 'bockiii, sqrtminusone';
+
     const NAME = 'Economist';
+
     const URI = 'https://www.economist.com/';
-    const CACHE_TIMEOUT = 3600; //1hour
+
+    const CACHE_TIMEOUT = 3600; // 1hour
     const DESCRIPTION = 'Returns the latest articles for the selected category';
 
     const CONFIGURATION = [
         'cookie' => [
             'required' => false,
-        ]
+        ],
     ];
 
     const PARAMETERS = [
@@ -21,8 +24,8 @@ class EconomistBridge extends FeedExpander
                 'required' => true,
                 'type' => 'number',
                 'defaultValue' => 10,
-                'title' => 'Maximum number of returned feed items. Maximum 30, default 10'
-            ]
+                'title' => 'Maximum number of returned feed items. Maximum 30, default 10',
+            ],
         ],
         'Topics' => [
             'topic' => [
@@ -53,8 +56,8 @@ class EconomistBridge extends FeedExpander
                     'Graphic detail' => 'graphic-detail',
                     'Indicators' => 'economic-and-financial-indicators',
                     'The Economist Reads' => 'the-economist-reads',
-                ]
-            ]
+                ],
+            ],
         ],
         'Blogs' => [
             'blog' => [
@@ -74,9 +77,9 @@ class EconomistBridge extends FeedExpander
                     'Kaffeeklatsch' => 'kaffeeklatsch',
                     'Prospero' => 'prospero',
                     'The Economist Explains' => 'the-economist-explains',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -93,8 +96,8 @@ class EconomistBridge extends FeedExpander
                 $category = 'latest';
         }
         // limit the returned articles to 30 at max
-        if ((int)$this->getInput('limit') <= 30) {
-            $limit = (int)$this->getInput('limit');
+        if ((int) $this->getInput('limit') <= 30) {
+            $limit = (int) $this->getInput('limit');
         } else {
             $limit = 30;
         }
@@ -114,7 +117,7 @@ class EconomistBridge extends FeedExpander
                 'Cache-control: max-age=0',
                 'Cookie: ' . $this->getOption('cookie'),
                 'Upgrade-insecure-requests: 1',
-                'User-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36'
+                'User-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36',
             ];
         }
         try {
@@ -185,7 +188,7 @@ class EconomistBridge extends FeedExpander
             $svelte->parent->removeChild($svelte);
         }
         foreach ($elem->find('img') as $strange_img) {
-            if (!str_contains($strange_img->src, 'economist.com')) {
+            if (! str_contains($strange_img->src, 'economist.com')) {
                 $strange_img->src = 'https://economist.com' . $strange_img->src;
             }
         }
@@ -196,7 +199,7 @@ class EconomistBridge extends FeedExpander
             $ds_img->style = 'max-width: min(100%, 700px); overflow: hidden; margin: 2rem auto;';
             $g_artboard = null;
             foreach ($ds_img->find('div.g-artboard') as $g_artboard_cand) {
-                if (!str_contains($g_artboard_cand->style, 'display: none')) {
+                if (! str_contains($g_artboard_cand->style, 'display: none')) {
                     $g_artboard = $g_artboard_cand;
                 }
             }

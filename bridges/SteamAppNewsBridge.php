@@ -3,37 +3,41 @@
 class SteamAppNewsBridge extends BridgeAbstract
 {
     const NAME = 'Steam App News';
+
     const URI = 'https://www.steamcommunity.com';
+
     const DESCRIPTION = 'Get the latest news for a game on Steam.';
+
     const MAINTAINER = 'otakuf';
+
     const CACHE_TIMEOUT = 3600; // 1h
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'appid' => [
             'name' => 'App ID',
             'title' => 'App ID (only digits). Find your App ID with steamdb.info',
             'type' => 'number',
             'exampleValue' => '730',
-            'required' => true
+            'required' => true,
         ],
         'maxlength' => [
             'name' => 'Max Length',
             'title' => 'Maximum length for the content to return, 0 for full content',
             'type' => 'number',
-            'defaultValue' => 0
+            'defaultValue' => 0,
         ],
         'count' => [
             'name' => 'Count',
             'title' => '# of posts to retrieve (default 20)',
             'type' => 'number',
-            'defaultValue' => 20
+            'defaultValue' => 20,
         ],
         'tags' => [
             'name' => 'Tag Filter',
             'title' => 'Comma-separated list of tags to filter by',
             'type' => 'text',
-            'exampleValue' => 'patchnotes'
-        ]
+            'exampleValue' => 'patchnotes',
+        ],
     ]];
 
     public function collectData(): void
@@ -79,7 +83,7 @@ class SteamAppNewsBridge extends BridgeAbstract
 
     private function replaceBBcodes($text): ?string
     {
-        //$text = strip_tags($text);
+        // $text = strip_tags($text);
         $text = nl2br($text);
         // BBcode array, all list available: https://steamcommunity.com/comment/ForumTopic/formattinghelp
         $find = [
@@ -100,7 +104,7 @@ class SteamAppNewsBridge extends BridgeAbstract
             '~\[code\](.*?)\[/code\]~s',
             '~\{STEAM_CLAN_IMAGE\}~s',
             '~\[url=([^"><]*?)\](.*?)\[/url\]~s',
-            '~\[img\](https?://[^"><]*?\.(?:jpg|jpeg|gif|png|bmp))\[/img\]~s'
+            '~\[img\](https?://[^"><]*?\.(?:jpg|jpeg|gif|png|bmp))\[/img\]~s',
         ];
         // HTML tags to replace BBcode
         $replace = [
@@ -121,7 +125,7 @@ class SteamAppNewsBridge extends BridgeAbstract
             '<code>$1</code>',
             'https://steamcdn-a.akamaihd.net/steamcommunity/public/images/clans',
             '<a href="$1">$2</a>',
-            '<img src="$1" alt="" />'
+            '<img src="$1" alt="" />',
         ];
         // Replacing the BBcodes with corresponding HTML tags
         return preg_replace($find, $replace, $text);

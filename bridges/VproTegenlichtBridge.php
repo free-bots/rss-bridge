@@ -3,8 +3,11 @@
 class VproTegenlichtBridge extends BridgeAbstract
 {
     const MAINTAINER = 'vincentvd';
+
     const NAME = 'VPRO tegenlicht';
+
     const URI = 'https://www.vpro.nl/programmas/tegenlicht/lees/artikelen.html';
+
     const CACHE_TIMEOUT = 900; // 15 minutes
     const DESCRIPTION = 'RSS feed for the VPRO tegenlicht website';
 
@@ -32,7 +35,7 @@ class VproTegenlichtBridge extends BridgeAbstract
                 'author' => $author,
                 'title' => $title,
                 'timestamp' => $timestamp,
-                'content' => $content
+                'content' => $content,
             ];
 
             $this->items[] = $item;

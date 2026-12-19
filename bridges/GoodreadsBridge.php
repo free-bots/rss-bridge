@@ -3,8 +3,11 @@
 class GoodreadsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'captn3m0';
+
     const NAME = 'Goodreads';
+
     const URI = 'https://www.goodreads.com/';
+
     const CACHE_TIMEOUT = 0; // 30min
     const DESCRIPTION = 'Various RSS feeds from Goodreads';
 
@@ -19,7 +22,7 @@ class GoodreadsBridge extends BridgeAbstract
                 'required' => true,
                 'title' => 'Should look somewhat like goodreads.com/author/show/',
                 'pattern' => '^(https:\/\/)?(www.)?goodreads\.com\/author\/show\/\d+\..*$',
-                'exampleValue' => 'https://www.goodreads.com/author/show/38550.Brandon_Sanderson'
+                'exampleValue' => 'https://www.goodreads.com/author/show/38550.Brandon_Sanderson',
             ],
             'published_only' => [
                 'name' => 'Show published books only',
@@ -39,7 +42,7 @@ class GoodreadsBridge extends BridgeAbstract
 
         $authorSlug = $matches[1];
 
-        $authorListUrl = "https://www.goodreads.com/author/list/$authorSlug?sort=original_publication_year";
+        $authorListUrl = "https://www.goodreads.com/author/list/{$authorSlug}?sort=original_publication_year";
 
         $html = getSimpleHTMLDOMCached($authorListUrl, self::CACHE_TIMEOUT);
 
@@ -54,7 +57,7 @@ class GoodreadsBridge extends BridgeAbstract
                 // but we can't pick a dynamic date either to keep clients from getting
                 // confused. So we pick a guaranteed date of 1st-Jan instead.
                 $date = $matches[1] . '-01-01';
-            } elseif (!$this->getInput('published_only')) {
+            } elseif (! $this->getInput('published_only')) {
                 // We can return unpublished books as well
                 $date = date('Y-01-01');
             } else {
@@ -73,7 +76,7 @@ class GoodreadsBridge extends BridgeAbstract
             . '"></a>';
             $item['timestamp'] = $date;
             $item['enclosures'] = [
-            $row->find('.bookCover', 0)->getAttribute('src')
+                $row->find('.bookCover', 0)->getAttribute('src'),
             ];
 
             $this->items[] = $item; // Add item to the list

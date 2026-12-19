@@ -7,18 +7,22 @@
 class PixivBridge extends BridgeAbstract
 {
     const NAME = 'Pixiv';
+
     const URI = 'https://www.pixiv.net/';
+
     const DESCRIPTION = 'Returns the tag search from pixiv.net';
+
     const MAINTAINER = 'mruac';
+
     const CONFIGURATION = [
         'cookie' => [
             'required' => false,
-            'defaultValue' => null
+            'defaultValue' => null,
         ],
         'proxy_url' => [
             'required' => false,
-            'defaultValue' => null
-        ]
+            'defaultValue' => null,
+        ],
     ];
 
     const PARAMETERS = [
@@ -26,11 +30,11 @@ class PixivBridge extends BridgeAbstract
             'posts' => [
                 'name' => 'Post Limit',
                 'type' => 'number',
-                'defaultValue' => '10'
+                'defaultValue' => '10',
             ],
             'fullsize' => [
                 'name' => 'Full-size Image',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'mode' => [
                 'name' => 'Post Type',
@@ -39,32 +43,32 @@ class PixivBridge extends BridgeAbstract
                     'All Works' => 'all',
                     'Illustrations' => 'illustrations/',
                     'Manga' => 'manga/',
-                    'Novels' => 'novels/'
-                ]
+                    'Novels' => 'novels/',
+                ],
             ],
             'mature' => [
                 'name' => 'Include R-18 works',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'ai' => [
                 'name' => 'Include AI-Generated works',
-                'type' => 'checkbox'
-            ]
+                'type' => 'checkbox',
+            ],
         ],
         'Tag' => [
             'tag' => [
                 'name' => 'Query to search',
                 'exampleValue' => 'オリジナル',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
         'User' => [
             'userid' => [
                 'name' => 'User ID from profile URL',
                 'exampleValue' => '11',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
     // maps from URLs to json keys by context
@@ -72,13 +76,13 @@ class PixivBridge extends BridgeAbstract
         'Tag' => [
             'illustrations/' => 'illust',
             'manga/' => 'manga',
-            'novels/' => 'novel'
+            'novels/' => 'novel',
         ],
         'User' => [
             'illustrations/' => 'illusts',
             'manga/' => 'manga',
-            'novels/' => 'novels'
-        ]
+            'novels/' => 'novels',
+        ],
     ];
 
     // Hold the username for getName()
@@ -199,24 +203,24 @@ class PixivBridge extends BridgeAbstract
         $proxy_url = $proxy_url ? rtrim($proxy_url, '/') : null;
 
         $content = $this->collectWorksArray();
-        $content = array_filter($content, fn($v, $k): bool => !array_key_exists('isAdContainer', $v), ARRAY_FILTER_USE_BOTH);
+        $content = array_filter($content, fn ($v, $k): bool => ! array_key_exists('isAdContainer', $v), ARRAY_FILTER_USE_BOTH);
 
         // Sort by updateDate to get newest works
-        usort($content, fn(array $a, array $b): int => $b['updateDate'] <=> $a['updateDate']);
+        usort($content, fn (array $a, array $b): int => $b['updateDate'] <=> $a['updateDate']);
 
-        //exclude AI generated works if unchecked.
+        // exclude AI generated works if unchecked.
         if ($this->getInput('ai') !== true) {
             $content = array_filter($content, function (array $v): bool {
                 $isAI = $v['aiType'] === 2;
-                return !$isAI;
+                return ! $isAI;
             });
         }
 
-        //exclude R-18 works if unchecked.
+        // exclude R-18 works if unchecked.
         if ($this->getInput('mature') !== true) {
             $content = array_filter($content, function (array $v): bool {
                 $isMature = $v['xRestrict'] > 0;
-                return !$isMature;
+                return ! $isMature;
             });
         }
 
@@ -224,7 +228,7 @@ class PixivBridge extends BridgeAbstract
 
         foreach ($content as $result) {
             // Store username for getName()
-            if (!$this->username) {
+            if (! $this->username) {
                 $this->username = $result['userName'];
             }
 
@@ -240,7 +244,7 @@ class PixivBridge extends BridgeAbstract
             $item['categories'] = $result['tags'];
 
             if ($proxy_url) {
-                //use proxy image host if set.
+                // use proxy image host if set.
                 if ($this->getInput('fullsize')) {
                     $ajax_uri = static::URI . 'ajax/illust/' . $result['id'];
                     $imagejson = $this->getData($ajax_uri, true, true);
@@ -270,7 +274,7 @@ class PixivBridge extends BridgeAbstract
     {
         $proxy = $this->getOption('proxy_url');
         if ($proxy) {
-            if (!preg_match('/https?:\/\/.*/', $proxy)) {
+            if (! preg_match('/https?:\/\/.*/', $proxy)) {
                 throwServerException('Invalid proxy_url value set. The proxy must include the HTTP/S at the beginning of the url.');
             }
         }
@@ -278,7 +282,7 @@ class PixivBridge extends BridgeAbstract
         $cookie = $this->getCookie();
         if ($cookie) {
             $isAuth = $this->loadCacheValue('is_authenticated');
-            if (!$isAuth) {
+            if (! $isAuth) {
                 $res = $this->getData('https://www.pixiv.net/ajax/webpush', true, true);
                 if ($res['error'] === false) {
                     $this->saveCacheValue('is_authenticated', true);
@@ -295,7 +299,11 @@ class PixivBridge extends BridgeAbstract
         if (array_key_exists('set-cookie', $headers)) {
             foreach ($headers['set-cookie'] as $value) {
                 if (str_starts_with($value, 'PHPSESSID=')) {
-                    parse_str(strtr($value, ['&' => '%26', '+' => '%2B', ';' => '&']), $cookie);
+                    parse_str(strtr($value, [
+                        '&' => '%26',
+                        '+' => '%2B',
+                        ';' => '&',
+                    ]), $cookie);
                     if ($cookie['PHPSESSID'] != $this->getCookie()) {
                         $this->saveCacheValue('cookie', $cookie['PHPSESSID']);
                     }
@@ -309,7 +317,7 @@ class PixivBridge extends BridgeAbstract
     {
         // checks if cookie is set, if not initialise it with the cookie from the config
         $value = $this->loadCacheValue('cookie');
-        if (!$value) {
+        if (! $value) {
             $value = $this->getOption('cookie');
 
             // 30 days + 1 day to let cookie chance to renew
@@ -318,7 +326,7 @@ class PixivBridge extends BridgeAbstract
         return $value;
     }
 
-    //Cache getContents by default
+    // Cache getContents by default
     /**
      * @param array<int, mixed> $curlOptions
      */
@@ -331,7 +339,7 @@ class PixivBridge extends BridgeAbstract
 
         if ($cache) {
             $response = $this->loadCacheValue($url);
-            if (!$response || is_array($response)) {
+            if (! $response || is_array($response)) {
                 $response = getContents($url, $httpHeaders, $curlOptions, true);
                 $this->saveCacheValue($url, $response);
             }

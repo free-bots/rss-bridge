@@ -3,9 +3,13 @@
 class BinanceBridge extends BridgeAbstract
 {
     const NAME = 'Binance Blog';
+
     const URI = 'https://www.binance.com/en/blog';
+
     const DESCRIPTION = 'Subscribe to the Binance blog.';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 3600; // 1h
 
     public function collectData(): void
@@ -17,11 +21,11 @@ class BinanceBridge extends BridgeAbstract
             $item = [];
             $item['title'] = $post->title;
             // Url slug not in json
-            //$item['uri'] = $uri;
+            // $item['uri'] = $uri;
             $item['timestamp'] = $post->postTimeUTC / 1000;
             $item['author'] = 'Binance';
             $item['content'] = $post->brief;
-            //$item['categories'] = $category;
+            // $item['categories'] = $category;
             $item['uid'] = $post->idStr;
             $this->items[] = $item;
         }

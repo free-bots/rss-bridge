@@ -3,10 +3,15 @@
 class NineGagBridge extends BridgeAbstract
 {
     const NAME = '9gag';
+
     const URI = 'https://9gag.com/';
+
     const DESCRIPTION = 'Returns latest quotes from 9gag.';
+
     const MAINTAINER = 'ZeNairolf';
+
     const CACHE_TIMEOUT = 3600;
+
     const PARAMETERS = [
         'Popular' => [
             'd' => [
@@ -126,6 +131,7 @@ class NineGagBridge extends BridgeAbstract
     ];
 
     const MIN_NBR_PAGE = 1;
+
     const MAX_NBR_PAGE = 6;
 
     protected $p;
@@ -166,7 +172,7 @@ class NineGagBridge extends BridgeAbstract
                     break;
             }
 
-            if (!$AvoidElement) {
+            if (! $AvoidElement) {
                 $item['uri'] = preg_replace('/^http:/i', 'https:', $post['url']);
                 $item['title'] = $post['title'];
                 $item['content'] = self::getContent($post);
@@ -190,7 +196,7 @@ class NineGagBridge extends BridgeAbstract
                 $name = sprintf('%s [%s]', $name, $this->getKey('t'));
             }
         }
-        if (!empty($name)) {
+        if (! empty($name)) {
             return $name;
         }
 
@@ -314,10 +320,10 @@ class NineGagBridge extends BridgeAbstract
         $medias = $post['article']['medias'];
         $contents = [];
         foreach ($blocks as $block) {
-            if ('Media' === $block['type']) {
+            if ($block['type'] === 'Media') {
                 $mediaId = $block['mediaId'];
                 $contents[] = self::getContent($medias[$mediaId]);
-            } elseif ('RichText' === $block['type']) {
+            } elseif ($block['type'] === 'RichText') {
                 $contents[] = self::getRichText($block['content']);
             }
         }

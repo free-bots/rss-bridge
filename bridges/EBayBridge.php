@@ -3,9 +3,13 @@
 class EBayBridge extends BridgeAbstract
 {
     const NAME = 'eBay';
+
     const DESCRIPTION = 'Returns the search results from the eBay auctioning platforms';
+
     const URI = 'https://www.eBay.com';
+
     const MAINTAINER = 'NotsoanoNimus, wrobelda';
+
     const PARAMETERS = [[
         'url' => [
             'name' => 'Search URL',
@@ -41,7 +45,7 @@ class EBayBridge extends BridgeAbstract
     public function getName()
     {
         $url = $this->getInput('url');
-        if (!$url) {
+        if (! $url) {
             return parent::getName();
         }
         $urlQueries = explode('&', parse_url($url, PHP_URL_QUERY));
@@ -85,10 +89,10 @@ class EBayBridge extends BridgeAbstract
             $item = [];
 
             // Define a closure to shorten the ugliness of querying the current listing.
-            $find = fn($query, $altText = '') => $listing->find($query, 0)->plaintext ?? $altText;
+            $find = fn ($query, $altText = '') => $listing->find($query, 0)->plaintext ?? $altText;
 
             $item['title'] = $find('.s-card__title');
-            if (!$item['title']) {
+            if (! $item['title']) {
                 // Skip entries where the title cannot be found (for w/e reason).
                 continue;
             }
@@ -173,12 +177,12 @@ class EBayBridge extends BridgeAbstract
 
             // Build the final item's content to display and add the item onto the list.
             $item['content'] = <<<CONTENT
-<p>$sellerInfo $location</p>
-<p><strong>$price</strong> $obo ($listingTypeDetails)
-    $discountLine
-    <br /><small>$shippingFree $localDelivery $logisticsCost</small></p>
+<p>{$sellerInfo} {$location}</p>
+<p><strong>{$price}</strong> {$obo} ({$listingTypeDetails})
+    {$discountLine}
+    <br /><small>{$shippingFree} {$localDelivery} {$logisticsCost}</small></p>
 <p>{$subtitle}</p>
-$searchLink
+{$searchLink}
 CONTENT;
 
             $this->items[] = $item;

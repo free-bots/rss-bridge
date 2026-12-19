@@ -3,9 +3,13 @@
 class AssociatedPressNewsBridge extends BridgeAbstract
 {
     const NAME = 'Associated Press News';
+
     const URI = 'https://apnews.com/';
+
     const DESCRIPTION = 'Returns latest articles from categories';
+
     const MAINTAINER = 'anlar';
+
     const PARAMETERS = [
         'Standard Category' => [
             'category' => [
@@ -49,12 +53,22 @@ class AssociatedPressNewsBridge extends BridgeAbstract
     ];
 
     const TEST_DETECT_PARAMETERS = [
-        'https://apnews.com/' => ['context' => 'Standard Category', 'category' => '/'],
-        'https://apnews.com/health' => ['context' => 'Standard Category', 'category' => '/health'],
-        'https://apnews.com/hub/animals' => ['context' => 'Custom Category', 'category' => '/hub/animals'],
+        'https://apnews.com/' => [
+            'context' => 'Standard Category',
+            'category' => '/',
+        ],
+        'https://apnews.com/health' => [
+            'context' => 'Standard Category',
+            'category' => '/health',
+        ],
+        'https://apnews.com/hub/animals' => [
+            'context' => 'Custom Category',
+            'category' => '/hub/animals',
+        ],
     ];
 
     const GRAPHQL_ENDPOINT = 'https://apnews.com/graphql/delivery/ap/v1';
+
     const PERSISTED_QUERY_HASH = '3bc305abbf62e9e632403a74cc86dc1cba51156d2313f09b3779efec51fc3acb';
 
     public function detectParameters($url): ?array
@@ -63,11 +77,17 @@ class AssociatedPressNewsBridge extends BridgeAbstract
 
         $standardPaths = array_values(self::PARAMETERS['Standard Category']['category']['values']);
         if (in_array($path, $standardPaths, true)) {
-            return ['context' => 'Standard Category', 'category' => $path];
+            return [
+                'context' => 'Standard Category',
+                'category' => $path,
+            ];
         }
 
         if (str_starts_with($url, self::URI)) {
-            return ['context' => 'Custom Category', 'category' => $path];
+            return [
+                'context' => 'Custom Category',
+                'category' => $path,
+            ];
         }
 
         return null;
@@ -88,12 +108,14 @@ class AssociatedPressNewsBridge extends BridgeAbstract
 
         $url = self::GRAPHQL_ENDPOINT . '?' . http_build_query([
             'operationName' => 'ContentPageQuery',
-            'variables' => json_encode(['path' => $path], JSON_UNESCAPED_SLASHES),
+            'variables' => json_encode([
+                'path' => $path,
+            ], JSON_UNESCAPED_SLASHES),
             'extensions' => json_encode([
                 'persistedQuery' => [
                     'version' => 1,
                     'sha256Hash' => self::PERSISTED_QUERY_HASH,
-                ]
+                ],
             ]),
         ]);
 
@@ -136,7 +158,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
                     $id = $promo['id'] ?? null;
                     $url = $promo['url'] ?? null;
 
-                    if (!$url || !$id || isset($seen[$id])) {
+                    if (! $url || ! $id || isset($seen[$id])) {
                         continue;
                     }
                     $seen[$id] = true;
@@ -166,7 +188,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
             }
         }
 
-        usort($this->items, fn(array $a, array $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
+        usort($this->items, fn (array $a, array $b): int => ($b['timestamp'] ?? 0) <=> ($a['timestamp'] ?? 0));
 
         $limit = (int) $this->getInput('limit');
         if ($limit > 0) {
@@ -225,7 +247,7 @@ class AssociatedPressNewsBridge extends BridgeAbstract
         $authorsDiv = $html->find('div.Page-authors', 0);
         if ($authorsDiv) {
             $nodes = $authorsDiv->find('a, span.Link');
-            $names = array_map(fn($n) => $n->plaintext, $nodes);
+            $names = array_map(fn ($n) => $n->plaintext, $nodes);
             if ($names !== []) {
                 $item['author'] = implode(', ', $names);
             }

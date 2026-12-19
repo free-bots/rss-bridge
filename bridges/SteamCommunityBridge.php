@@ -3,9 +3,13 @@
 class SteamCommunityBridge extends BridgeAbstract
 {
     const NAME = 'Steam Community';
+
     const URI = 'https://www.steamcommunity.com';
+
     const DESCRIPTION = 'Get the latest community updates for a game on Steam.';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 3600; // 1h
 
     const PARAMETERS = [
@@ -13,7 +17,7 @@ class SteamCommunityBridge extends BridgeAbstract
             'i' => [
                 'name' => 'App ID',
                 'exampleValue' => '730',
-                'required' => true
+                'required' => true,
             ],
             'category' => [
                 'name' => 'category',
@@ -24,10 +28,10 @@ class SteamCommunityBridge extends BridgeAbstract
                     'Artwork' => 'images',
                     'Screenshots' => 'screenshots',
                     'Videos' => 'videos',
-                    'Workshop' => 'workshop'
-                ]
-            ]
-        ]
+                    'Workshop' => 'workshop',
+                ],
+            ],
+        ],
     ];
 
     public function getIcon(): string
@@ -44,7 +48,7 @@ class SteamCommunityBridge extends BridgeAbstract
     {
         $category = $this->getInput('category');
 
-        if (is_null($category)) {
+        if ($category === null) {
             return self::NAME;
         }
 
@@ -52,7 +56,7 @@ class SteamCommunityBridge extends BridgeAbstract
 
         $titleItem = $html->find('div.apphub_AppName', 0);
 
-        if (!$titleItem) {
+        if (! $titleItem) {
             return self::NAME;
         }
 

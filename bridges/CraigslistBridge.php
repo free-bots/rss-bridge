@@ -3,7 +3,9 @@
 class CraigslistBridge extends BridgeAbstract
 {
     const NAME = 'Craigslist';
+
     const URI = 'https://craigslist.org/';
+
     const DESCRIPTION = 'Returns craigslist search results';
 
     const PARAMETERS = [
@@ -12,31 +14,31 @@ class CraigslistBridge extends BridgeAbstract
                 'name' => 'Region',
                 'title' => 'The subdomain before craigslist.org in the URL',
                 'exampleValue' => 'sfbay',
-                'required' => true
+                'required' => true,
             ],
             'search' => [
                 'name' => 'Search Query',
                 'title' => 'Everything in the URL after /search/',
                 'exampleValue' => 'sya?query=laptop',
-                'required' => true
+                'required' => true,
             ],
             'limit' => [
                 'name' => 'Number of Posts',
                 'type' => 'number',
                 'title' => 'The maximum number of posts is 120. Use 0 for unlimited posts.',
-                'defaultValue' => '25'
-            ]
-        ]
+                'defaultValue' => '25',
+            ],
+        ],
     ];
 
     const TEST_DETECT_PARAMETERS = [
         'https://sfbay.craigslist.org/search/sya?query=laptop' => [
             'region' => 'sfbay',
-            'search' => 'sya?query=laptop'
+            'search' => 'sya?query=laptop',
         ],
         'https://newyork.craigslist.org/search/sss?query=32gb+flash+drive&bundleDuplicates=1&max_price=20' => [
             'region' => 'newyork',
-            'search' => 'sss?query=32gb+flash+drive&bundleDuplicates=1&max_price=20'
+            'search' => 'sss?query=32gb+flash+drive&bundleDuplicates=1&max_price=20',
         ],
     ];
 
@@ -45,14 +47,17 @@ class CraigslistBridge extends BridgeAbstract
     public function detectParameters($url): ?array
     {
         if (preg_match(self::URL_REGEX, $url, $matches)) {
-            return ['region' => $matches['region'], 'search' => $matches['search']];
+            return [
+                'region' => $matches['region'],
+                'search' => $matches['search'],
+            ];
         }
         return null;
     }
 
     public function getURI()
     {
-        if (!is_null($this->getInput('region'))) {
+        if ($this->getInput('region') !== null) {
             $domain = 'https://' . $this->getInput('region') . '.craigslist.org/search/';
             return urljoin($domain, $this->getInput('search'));
         }
@@ -87,7 +92,7 @@ class CraigslistBridge extends BridgeAbstract
             $item['content'] = sprintf('%s %s', $price, $location);
 
             $images = $queryResultsImages[$i] ?? [];
-            if (!empty($images)) {
+            if (! empty($images)) {
                 $item['content'] .= '<br>';
                 foreach ($images as $imageUrl) {
                     $item['content'] .= '<img src="' . $imageUrl . '">';

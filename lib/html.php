@@ -20,11 +20,11 @@ function render(string $template, array $context = []): string
     if (Configuration::getConfig('system', 'env') === 'dev') {
         $context['messages'][] = [
             'body' => 'System environment: dev',
-            'level' => 'error'
+            'level' => 'error',
         ];
         $context['messages'][] = [
             'body' => sprintf('Cache type: %s', Configuration::getConfig('cache', 'type')),
-            'level' => 'info'
+            'level' => 'info',
         ];
     }
     $context['page'] = render_template($template, $context);
@@ -124,7 +124,7 @@ function html_tag(
         'selected',
     ];
 
-    $s = "<$name";
+    $s = "<{$name}";
 
     foreach ($attributes as $k => $v) {
         if (in_array($k, $strings, true)) {
@@ -178,7 +178,7 @@ function sanitize(
             $element->outertext = '';
         } else {
             foreach ($element->getAllAttributes() as $attributeName => $attribute) {
-                if (!in_array($attributeName, $attributes_to_keep)) {
+                if (! in_array($attributeName, $attributes_to_keep)) {
                     $element->removeAttribute($attributeName);
                 }
             }
@@ -264,9 +264,9 @@ function defaultLinkTo($dom, $url)
 
     // Work around bug in simple_html_dom->getElementsByTagName
     if ($dom instanceof simple_html_dom) {
-        $findByTag = fn($name) => $dom->getElementsByTagName($name, null);
+        $findByTag = fn ($name) => $dom->getElementsByTagName($name, null);
     } else {
-        $findByTag = fn($name) => $dom->getElementsByTagName($name);
+        $findByTag = fn ($name) => $dom->getElementsByTagName($name);
     }
 
     foreach ($findByTag('img') as $image) {
@@ -370,15 +370,15 @@ function convertLazyLoading($dom)
 
     // Process standalone images, embeds and picture sources
     foreach ($dom->find('img, iframe, source') as $img) {
-        if (!empty($img->getAttribute('data-src'))) {
+        if (! empty($img->getAttribute('data-src'))) {
             $img->src = $img->getAttribute('data-src');
-        } elseif (!empty($img->getAttribute('data-srcset'))) {
+        } elseif (! empty($img->getAttribute('data-srcset'))) {
             $img->src = parseSrcsetLargestImageUrl($img->getAttribute('data-srcset'));
-        } elseif (!empty($img->getAttribute('data-lazy-src'))) {
+        } elseif (! empty($img->getAttribute('data-lazy-src'))) {
             $img->src = $img->getAttribute('data-lazy-src');
-        } elseif (!empty($img->getAttribute('data-orig-file'))) {
+        } elseif (! empty($img->getAttribute('data-orig-file'))) {
             $img->src = $img->getAttribute('data-orig-file');
-        } elseif (!empty($img->getAttribute('srcset'))) {
+        } elseif (! empty($img->getAttribute('srcset'))) {
             $img->src = parseSrcsetLargestImageUrl($img->getAttribute('srcset'));
         } else {
             continue; // Proceed to next element without removing attributes
@@ -404,7 +404,7 @@ function convertLazyLoading($dom)
     // so we replace the whole <picture> with a standalone <img> from within the <picture>
     foreach ($dom->find('picture') as $picture) {
         $img = $picture->find('img, source', 0);
-        if (!empty($img)) {
+        if (! empty($img)) {
             if ($img->tag == 'source') {
                 $img->tag = 'img';
             }
@@ -417,7 +417,7 @@ function convertLazyLoading($dom)
     // If the expected return type is object, reload the DOM to make sure
     // all $picture->outertext rewritten above are converted back to objects
     $dom = $dom->outertext;
-    if (!$string_convert) {
+    if (! $string_convert) {
         $dom = str_get_html($dom);
     }
 
@@ -430,12 +430,12 @@ function convertLazyLoading($dom)
  * @param string $string Input string, e.g. `<div>Post author: John Doe</div>`
  * @param string $start Start delimiter, e.g. `author: `
  * @param string $end End delimiter, e.g. `<`
- * @return string|bool Extracted string, e.g. `John Doe`, or false if the
+ * @return string|false Extracted string, e.g. `John Doe`, or false if the
  * delimiters were not found.
  */
-function extractFromDelimiters($string, $start, $end)
+function extractFromDelimiters($string, $start, $end): string|false
 {
-    if (strpos($string, $start) !== false) {
+    if (str_contains($string, $start)) {
         $section_retrieved = substr($string, strpos($string, $start) + strlen($start));
         return substr($section_retrieved, 0, strpos($section_retrieved, $end));
     }
@@ -452,7 +452,7 @@ function extractFromDelimiters($string, $start, $end)
  */
 function stripWithDelimiters($string, $start, $end)
 {
-    while (strpos($string, $start) !== false) {
+    while (str_contains($string, $start)) {
         $section_to_remove = substr($string, strpos($string, $start));
         $section_to_remove = substr($section_to_remove, 0, strpos($section_to_remove, $end) + strlen($end));
         $string = str_replace($section_to_remove, '', $string);
@@ -486,9 +486,9 @@ function stripRecursiveHTMLSection($string, $tag_name, $tag_start)
     $close_tag_length = strlen($close_tag);
 
     // Make sure the provided $tag_start argument matches the provided $tag_name argument
-    if (strpos($tag_start, $open_tag) === 0) {
+    if (str_starts_with($tag_start, $open_tag)) {
         // While tag_start is present, there is at least one remaining section to remove
-        while (strpos($string, $tag_start) !== false) {
+        while (str_contains($string, $tag_start)) {
             // In order to locate the end of the section, we attempt each closing tag until we find the right one
             // We know we found the right one when the amount of "<tag" is the same as amount of "</tag"
             // When the attempted "</tag" is not the correct one, we increase $search_offset to skip it
@@ -535,7 +535,7 @@ function markdownToHtml($string, $config = [])
         } elseif ($option === 'urlsLinked') {
             $Parsedown->setUrlsLinked($value);
         } else {
-            throw new \InvalidArgumentException("Invalid Parsedown option \"$option\"");
+            throw new \InvalidArgumentException("Invalid Parsedown option \"{$option}\"");
         }
     }
     return $Parsedown->text($string);

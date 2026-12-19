@@ -3,8 +3,11 @@
 class PinterestBridge extends FeedExpander
 {
     const MAINTAINER = 'pauder';
+
     const NAME = 'Pinterest';
+
     const URI = 'https://www.pinterest.com';
+
     const DESCRIPTION = 'Returns the newest images on a board';
 
     const PARAMETERS = [
@@ -12,14 +15,14 @@ class PinterestBridge extends FeedExpander
             'u' => [
                 'name' => 'username',
                 'exampleValue' => 'VIGOIndustries',
-                'required' => true
+                'required' => true,
             ],
             'b' => [
                 'name' => 'board',
                 'exampleValue' => 'bathroom-remodels',
-                'required' => true
-            ]
-        ]
+                'required' => true,
+            ],
+        ],
     ];
 
     public function getIcon(): string

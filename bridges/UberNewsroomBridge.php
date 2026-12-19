@@ -3,11 +3,17 @@
 class UberNewsroomBridge extends BridgeAbstract
 {
     const NAME = 'Uber Newsroom';
+
     const URI = 'https://www.uber.com';
+
     const URI_API_DATA = 'https://newsroomapi.uber.com/wp-json/newsroom/v1/data?locale=';
+
     const URI_API_POST = 'https://newsroomapi.uber.com/wp-json/wp/v2/posts/';
+
     const DESCRIPTION = 'Returns news posts';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [[
         'region' => [
             'name' => 'Region',
@@ -120,7 +126,7 @@ class UberNewsroomBridge extends BridgeAbstract
                 ],
             ],
             'defaultValue' => 'en-US',
-        ]
+        ],
     ]];
 
     const CACHE_TIMEOUT = 3600;
@@ -151,7 +157,7 @@ class UberNewsroomBridge extends BridgeAbstract
 
     public function getURI(): string
     {
-        if (is_null($this->getInput('region')) === false) {
+        if ($this->getInput('region') !== null) {
             return self::URI . '/' . $this->getInput('region') . '/newsroom';
         }
 
@@ -160,7 +166,7 @@ class UberNewsroomBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (is_null($this->getInput('region')) === false) {
+        if ($this->getInput('region') !== null) {
             return $this->regionName . ' - Uber Newsroom';
         }
 

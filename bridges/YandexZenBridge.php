@@ -3,9 +3,13 @@
 class YandexZenBridge extends BridgeAbstract
 {
     const NAME = 'YandexZen';
+
     const URI = 'https://dzen.ru';
+
     const DESCRIPTION = 'Latest posts from the specified channel.';
+
     const MAINTAINER = 'llamasblade';
+
     const PARAMETERS = [
         [
             'channelURL' => [
@@ -28,13 +32,14 @@ class YandexZenBridge extends BridgeAbstract
 
     # credit: https://github.com/teromene see #1032
     const _BASE_API_URL_WITH_CHANNEL_NAME = 'https://dzen.ru/api/v3/launcher/export?country_code=ru&clid=1400&lang=ru&referrer_place=more&channel_name=';
+
     const _CHANNEL_LOOKUP_API_URL_WITH_CHANNEL_ID = 'https://dzen.ru/api/v3/launcher/more?channel_id=';
 
     const _ACCOUNT_URL_WITH_CHANNEL_ID_REGEX = '#^https?://dzen\.ru/id/(?<channelID>[a-z0-9]{24})#';
+
     const _ACCOUNT_URL_WITH_CHANNEL_NAME_REGEX = '#^https?://dzen\.ru/(?<channelName>[\w\.]+)#';
 
     private $channelRealName;  # as shown in the webpage, not in the URL
-
 
     public function collectData(): void
     {
@@ -80,7 +85,7 @@ EOT);
             $postImage = $post->image ?? null;
             $item['content'] = $post->text;
             if ($postImage) {
-                $item['content'] .= "<br /><img src='$postImage' />";
+                $item['content'] .= "<br /><img src='{$postImage}' />";
                 $item['enclosures'] = [$postImage];
             }
 
@@ -90,7 +95,7 @@ EOT);
 
     public function getURI()
     {
-        if (is_null($this->getInput('channelURL'))) {
+        if ($this->getInput('channelURL') === null) {
             return parent::getURI();
         }
         return $this->getInput('channelURL');
@@ -98,7 +103,7 @@ EOT);
 
     public function getName()
     {
-        if (is_null($this->channelRealName)) {
+        if ($this->channelRealName === null) {
             return parent::getName();
         }
         return $this->channelRealName . "'s latest zen.yandex posts";

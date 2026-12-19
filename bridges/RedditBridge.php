@@ -11,8 +11,11 @@
 class RedditBridge extends BridgeAbstract
 {
     const MAINTAINER = 'dawidsowa';
+
     const NAME = 'Reddit';
+
     const URI = 'https://old.reddit.com';
+
     const CACHE_TIMEOUT = 60 * 60 * 2; // 2h
     const DESCRIPTION = 'Return hot submissions from Reddit';
 
@@ -40,7 +43,7 @@ class RedditBridge extends BridgeAbstract
                 'type' => 'number',
                 'exampleValue' => 100,
                 'title' => 'Filter out posts with lower number of comments. Set to -1 to disable. If both score and comments are set, an OR is applied.',
-                'defaultValue' => -1
+                'defaultValue' => -1,
             ],
             'd' => [
                 'name' => 'Sort By',
@@ -53,7 +56,7 @@ class RedditBridge extends BridgeAbstract
                     'Top' => 'top',
                     'Comments' => 'comments',
                 ],
-                'defaultValue' => 'Hot'
+                'defaultValue' => 'Hot',
             ],
             't' => [
                 'name' => 'Time',
@@ -67,13 +70,13 @@ class RedditBridge extends BridgeAbstract
                     'Day' => 'day',
                     'Hour' => 'hour',
                 ],
-                'defaultValue' => 'week'
+                'defaultValue' => 'week',
             ],
             'search' => [
                 'name' => 'Keyword search',
                 'required' => false,
                 'exampleValue' => 'cats, dogs',
-                'title' => 'Keyword search, separated by commas'
+                'title' => 'Keyword search, separated by commas',
             ],
             'frontend' => [
                 'type' => 'list',
@@ -83,45 +86,45 @@ class RedditBridge extends BridgeAbstract
                     'old.reddit.com' => 'https://old.reddit.com',
                     'reddit.com' => 'https://reddit.com',
                     'libreddit.kavin.rocks' => 'https://libreddit.kavin.rocks',
-                ]
-            ]
+                ],
+            ],
         ],
         'single' => [
             'r' => [
                 'name' => 'SubReddit',
                 'required' => true,
                 'exampleValue' => 'selfhosted',
-                'title' => 'SubReddit name'
+                'title' => 'SubReddit name',
             ],
             'f' => [
                 'name' => 'Flair',
                 'required' => false,
                 'exampleValue' => 'Proxy',
-                'title' => 'Flair filter'
-            ]
+                'title' => 'Flair filter',
+            ],
         ],
         'multi' => [
             'rs' => [
                 'name' => 'SubReddits',
                 'required' => true,
                 'exampleValue' => 'selfhosted, php',
-                'title' => 'SubReddit names, separated by commas'
-            ]
+                'title' => 'SubReddit names, separated by commas',
+            ],
         ],
         'user' => [
             'u' => [
                 'name' => 'User',
                 'required' => true,
                 'exampleValue' => 'shwikibot',
-                'title' => 'User name'
+                'title' => 'User name',
             ],
             'comments' => [
                 'type' => 'checkbox',
                 'name' => 'Comments',
                 'title' => 'Whether to return comments',
-                'defaultValue' => false
-            ]
-        ]
+                'defaultValue' => false,
+            ],
+        ],
     ];
 
     private ?RedditClient $redditClient = null;
@@ -193,7 +196,7 @@ class RedditBridge extends BridgeAbstract
             $parsedJson = Json::decode($response->getBody(), false);
 
             foreach ($parsedJson->data->children as $post) {
-                if ($post->kind == 't1' && !$comments) {
+                if ($post->kind == 't1' && ! $comments) {
                     continue;
                 }
 
@@ -272,8 +275,8 @@ class RedditBridge extends BridgeAbstract
                     $images = [];
                     foreach ($data->gallery_data->items as $media) {
                         $id = $media->media_id;
-                        $type = $data->media_metadata->$id->m == 'image/gif' ? 'gif' : 'u';
-                        $src = $data->media_metadata->$id->s->$type;
+                        $type = $data->media_metadata->{$id}->m == 'image/gif' ? 'gif' : 'u';
+                        $src = $data->media_metadata->{$id}->s->{$type};
                         $images[] = '<figure><img src="' . $src . '"/></figure><br>';
                     }
 
@@ -304,7 +307,7 @@ class RedditBridge extends BridgeAbstract
             }
         }
         // Sort the order to put the latest posts first, even for mixed subreddits
-        usort($this->items, fn(array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
+        usort($this->items, fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 
     /**
@@ -331,7 +334,7 @@ class RedditBridge extends BridgeAbstract
             'q' => $keywords . $flair . ($user ? 'author:' : 'subreddit:') . $name,
             'sort' => $section,
             'include_over_18' => 'on',
-            't' => $time
+            't' => $time,
         ];
     }
 
@@ -353,7 +356,7 @@ class RedditBridge extends BridgeAbstract
 
     private function urlEncodePathParts($link): string
     {
-        return self::URI . implode('/', array_map('urlencode', explode('/', $link)));
+        return self::URI . implode('/', array_map(urlencode(...), explode('/', $link)));
     }
 
     private function createFigureLink($href, $src, $caption): string
@@ -369,8 +372,8 @@ class RedditBridge extends BridgeAbstract
     private function createVideoContent(\stdClass $video): string
     {
         return <<<HTML
-            <video width="$video->width" height="$video->height" controls>
-                <source src="$video->fallback_url" type="video/mp4">
+            <video width="{$video->width}" height="{$video->height}" controls>
+                <source src="{$video->fallback_url}" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
         HTML;
@@ -380,7 +383,7 @@ class RedditBridge extends BridgeAbstract
     {
         try {
             $urlObject = Url::fromString($url);
-        } catch (UrlException $e) {
+        } catch (UrlException) {
             return null;
         }
 

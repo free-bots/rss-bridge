@@ -3,9 +3,13 @@
 class BandcampDailyBridge extends BridgeAbstract
 {
     const NAME = 'Bandcamp Daily';
+
     const URI = 'https://daily.bandcamp.com';
+
     const DESCRIPTION = 'Returns newest articles';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [
         'Latest articles' => [],
         'Best of' => [
@@ -86,7 +90,7 @@ class BandcampDailyBridge extends BridgeAbstract
                 ],
                 'defaultValue' => 'lists',
             ],
-        ]
+        ],
     ];
 
     const CACHE_TIMEOUT = 3600; // 1 hour

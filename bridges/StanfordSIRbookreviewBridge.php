@@ -3,20 +3,25 @@
 class StanfordSIRbookreviewBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Kidman1670';
+
     const NAME = 'StanfordSIRbookreviewBridge';
+
     const URI = 'https://ssir.org/books/';
+
     const CACHE_TIMEOUT = 21600;
+
     const DESCRIPTION = 'Return results from SSIR book review.';
-    const PARAMETERS = [ [
-             'style' => [
-                'name' => 'style',
-                'type' => 'list',
-                'values' => [
-                    'reviews' => 'reviews',
-                    'excerpts' => 'excerpts',
-                ]
-             ]
-        ]
+
+    const PARAMETERS = [[
+        'style' => [
+            'name' => 'style',
+            'type' => 'list',
+            'values' => [
+                'reviews' => 'reviews',
+                'excerpts' => 'excerpts',
+            ],
+        ],
+    ],
     ];
 
     public function collectData(): void

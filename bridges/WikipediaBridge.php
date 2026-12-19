@@ -6,11 +6,14 @@ define('WIKIPEDIA_SUBJECT_DYK', 1); // Did you know...
 class WikipediaBridge extends BridgeAbstract
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'Wikipedia bridge for many languages';
+
     const URI = 'https://www.wikipedia.org/';
+
     const DESCRIPTION = 'Returns articles for a language of your choice';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'language' => [
             'name' => 'Language',
             'type' => 'list',
@@ -23,7 +26,7 @@ class WikipediaBridge extends BridgeAbstract
                 'Esperanto' => 'eo',
                 'French' => 'fr',
                 'German' => 'de',
-            ]
+            ],
         ],
         'subject' => [
             'name' => 'Subject',
@@ -32,19 +35,19 @@ class WikipediaBridge extends BridgeAbstract
             'exampleValue' => "Today's featured article",
             'values' => [
                 "Today's featured article" => 'tfa',
-                'Did you know…' => 'dyk'
-            ]
+                'Did you know…' => 'dyk',
+            ],
         ],
         'fullarticle' => [
             'name' => 'Load full article',
             'type' => 'checkbox',
-            'title' => 'Activate to always load the full article'
-        ]
+            'title' => 'Activate to always load the full article',
+        ],
     ]];
 
     public function getURI()
     {
-        if (!is_null($this->getInput('language'))) {
+        if ($this->getInput('language') !== null) {
             return 'https://'
             . strtolower($this->getInput('language'))
             . '.wikipedia.org';
@@ -66,24 +69,14 @@ class WikipediaBridge extends BridgeAbstract
                 return parent::getName();
         }
 
-        switch ($subject) {
-            case WIKIPEDIA_SUBJECT_TFA:
-                $name = "Today's featured article from "
-                . strtolower($this->getInput('language'))
-                . '.wikipedia.org';
-                break;
-            case WIKIPEDIA_SUBJECT_DYK:
-                $name = 'Did you know? - articles from '
-                . strtolower($this->getInput('language'))
-                . '.wikipedia.org';
-                break;
-            default:
-                $name = 'Articles from '
-                . strtolower($this->getInput('language'))
-                . '.wikipedia.org';
-                break;
-        }
-        return $name;
+        return match ($subject) {
+            WIKIPEDIA_SUBJECT_TFA => "Today's featured article from "
+            . strtolower($this->getInput('language'))
+            . '.wikipedia.org',
+            WIKIPEDIA_SUBJECT_DYK => 'Did you know? - articles from '
+            . strtolower($this->getInput('language'))
+            . '.wikipedia.org',
+        };
     }
 
     public function collectData(): void
@@ -110,22 +103,22 @@ class WikipediaBridge extends BridgeAbstract
         */
         $function = 'getContents' . ucfirst(strtolower($this->getInput('language')));
 
-        if (!method_exists($this, $function)) {
+        if (! method_exists($this, $function)) {
             throwServerException("A function to get the contents for your language is missing ('" . $function . "')!");
         }
 
         /*
         * The method takes care of creating all items.
         */
-        $this->$function($html, $subject, $fullArticle);
+        $this->{$function}($html, $subject, $fullArticle);
     }
 
     /**
-    * Replaces all relative URIs with absolute ones
-    * @param $element A simplehtmldom element
-    * @return string The $element->innertext with all URIs replaced
-    */
-    private function replaceUriInHtmlElement($element)
+     * Replaces all relative URIs with absolute ones
+     * @param $element A simplehtmldom element
+     * @return string The $element->innertext with all URIs replaced
+     */
+    private function replaceUriInHtmlElement($element): string
     {
         return str_replace('href="/', 'href="' . $this->getURI() . '/', $element->innertext);
     }
@@ -154,7 +147,7 @@ class WikipediaBridge extends BridgeAbstract
         // the string '...' in most wikis ('full article ...')
         $target = $element->find('p a', $anchorFallbackIndex);
         foreach ($element->find('//a') as $anchor) {
-            if (strpos($anchor->innertext, $anchorText) !== false) {
+            if (str_contains($anchor->innertext, $anchorText)) {
                 $target = $anchor;
                 break;
             }
@@ -164,7 +157,7 @@ class WikipediaBridge extends BridgeAbstract
         $item['uri'] = urljoin($this->getURI(), $target->href);
         $item['title'] = $target->title;
 
-        if (!$fullArticle) {
+        if (! $fullArticle) {
             $item['content'] = strip_tags($this->replaceUriInHtmlElement($element), '<a><p><br><img>');
         } else {
             $item['content'] = $this->loadFullArticle($item['uri']);
@@ -185,7 +178,7 @@ class WikipediaBridge extends BridgeAbstract
             $item['uri'] = urljoin($this->getURI(), $entry->find('a', 0)->href);
             $item['title'] = strip_tags($entry->innertext);
 
-            if (!$fullArticle) {
+            if (! $fullArticle) {
                 $item['content'] = $this->replaceUriInHtmlElement($entry);
             } else {
                 $item['content'] = $this->loadFullArticle($item['uri']);
@@ -196,15 +189,15 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Loads the full article from a given URI
-    */
-    private function loadFullArticle($uri)
+     * Loads the full article from a given URI
+     */
+    private function loadFullArticle($uri): string
     {
         $content_html = getSimpleHTMLDOMCached($uri);
 
         $content = $content_html->find('#mw-content-text', 0);
 
-        if (!$content) {
+        if (! $content) {
             throwServerException('Could not find content in page: ' . $uri . '!');
         }
 
@@ -222,8 +215,8 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Implementation for de.wikipedia.org
-    */
+     * Implementation for de.wikipedia.org
+     */
     private function getContentsDe($html, $subject, $fullArticle): void
     {
         switch ($subject) {
@@ -241,8 +234,8 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Implementation for fr.wikipedia.org
-    */
+     * Implementation for fr.wikipedia.org
+     */
     private function getContentsFr($html, $subject, $fullArticle): void
     {
         switch ($subject) {
@@ -260,8 +253,8 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Implementation for en.wikipedia.org
-    */
+     * Implementation for en.wikipedia.org
+     */
     private function getContentsEn($html, $subject, $fullArticle): void
     {
         switch ($subject) {
@@ -279,8 +272,8 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Implementation for ru.wikipedia.org
-    */
+     * Implementation for ru.wikipedia.org
+     */
     private function getContentsRu($html, $subject, $fullArticle): void
     {
         switch ($subject) {
@@ -298,8 +291,8 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Implementation for eo.wikipedia.org
-    */
+     * Implementation for eo.wikipedia.org
+     */
     private function getContentsEo($html, $subject, $fullArticle): void
     {
         switch ($subject) {
@@ -318,8 +311,8 @@ class WikipediaBridge extends BridgeAbstract
     }
 
     /**
-    * Implementation for nl.wikipedia.org
-    */
+     * Implementation for nl.wikipedia.org
+     */
     private function getContentsNl($html, $subject, $fullArticle): void
     {
         switch ($subject) {

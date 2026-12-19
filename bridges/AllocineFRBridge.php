@@ -3,11 +3,15 @@
 class AllocineFRBridge extends BridgeAbstract
 {
     const MAINTAINER = 'superbaillot.net';
+
     const NAME = 'Allo Cine';
+
     const CACHE_TIMEOUT = 25200; // 7h
     const URI = 'https://www.allocine.fr';
+
     const DESCRIPTION = 'Bridge for allocine.fr';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'category' => [
             'name' => 'Emission',
             'type' => 'list',
@@ -28,13 +32,13 @@ class AllocineFRBridge extends BridgeAbstract
                 'Complètement...' => 'completement',
                 '#Fun Facts' => 'fun-facts',
                 'Origin Story' => 'origin-story',
-            ]
-        ]
+            ],
+        ],
     ]];
 
     public function getURI()
     {
-        if (!is_null($this->getInput('category'))) {
+        if ($this->getInput('category') !== null) {
             $categories = [
                 'faux-raccord' => '/video/programme-12284/',
                 'fanzone' => '/video/programme-12298/',
@@ -50,7 +54,7 @@ class AllocineFRBridge extends BridgeAbstract
                 'cliches' => '/video/programme-24834/',
                 'completement' => '/video/programme-23859/',
                 'fun-facts' => '/video/programme-23040/',
-                'origin-story' => '/video/programme-25667/'
+                'origin-story' => '/video/programme-25667/',
             ];
 
             $category = $this->getInput('category');
@@ -72,7 +76,7 @@ class AllocineFRBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('category'))) {
+        if ($this->getInput('category') !== null) {
             return self::NAME . ' : ' . $this->getKey('category');
         }
 

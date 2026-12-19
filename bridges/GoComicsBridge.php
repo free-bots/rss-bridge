@@ -5,17 +5,21 @@ declare(strict_types=1);
 class GoComicsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'TReKiE';
-    //const MAINTAINER = 'sky';
+
+    // const MAINTAINER = 'sky';
     const NAME = 'GoComics Unofficial RSS';
+
     const URI = 'https://www.gocomics.com/';
+
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'The Unofficial GoComics RSS';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'comicname' => [
             'name' => 'comicname',
             'type' => 'text',
             'exampleValue' => 'heartofthecity',
-            'required' => true
+            'required' => true,
         ],
         'date-in-title' => [
             'name' => "Add date and full name to each day's title",
@@ -26,15 +30,15 @@ class GoComicsBridge extends BridgeAbstract
             'name' => 'Limit',
             'type' => 'number',
             'title' => 'The number of recent comics to get',
-            'defaultValue' => 2
-        ]
+            'defaultValue' => 2,
+        ],
     ]];
 
     public function collectData(): void
     {
         $link = $this->getURI();
         $header = [
-            'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36'
+            'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36',
         ];
         try {
             $landingpage = getSimpleHTMLDOM($link, $header);
@@ -71,10 +75,10 @@ class GoComicsBridge extends BridgeAbstract
             }
         }
 
-        if (!$comicFound) { // fallback if both methods failed (assumes daily comic)
+        if (! $comicFound) { // fallback if both methods failed (assumes daily comic)
             $prevbutton = $landingpage->find('a[class*="ComicNavigation-module-scss-module__"]', 0);
 
-            if (!$prevbutton || empty($prevbutton->href)) {
+            if (! $prevbutton || empty($prevbutton->href)) {
                 throw new \Exception('Could not find the previous comic URL. Please create a new GitHub issue.');
             }
             if (preg_match('/(\d{4}\/\d{2}\/\d{2})/', $prevbutton->href, $nclmatches)) {
@@ -124,7 +128,7 @@ class GoComicsBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('comicname'))) {
+        if ($this->getInput('comicname') !== null) {
             return self::URI . urlencode($this->getInput('comicname'));
         }
 
@@ -133,7 +137,7 @@ class GoComicsBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('comicname'))) {
+        if ($this->getInput('comicname') !== null) {
             return $this->getInput('comicname') . ' - GoComics';
         }
 

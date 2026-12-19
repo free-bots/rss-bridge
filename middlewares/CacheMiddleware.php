@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 class CacheMiddleware implements Middleware
 {
-    private CacheInterface $cache;
-
-    public function __construct(CacheInterface $cache)
-    {
-        $this->cache = $cache;
+    public function __construct(
+        private readonly CacheInterface $cache
+    ) {
     }
 
     public function __invoke(Request $request, $next): Response
@@ -34,7 +32,9 @@ class CacheMiddleware implements Middleware
                 // TODO: \DateTimeImmutable can be compared directly
                 if ($lastModifiedTimestamp <= $modifiedSince) {
                     $modificationTimeGMT = gmdate('D, d M Y H:i:s ', $lastModifiedTimestamp);
-                    return new Response('', 304, ['last-modified' => $modificationTimeGMT . 'GMT']);
+                    return new Response('', 304, [
+                        'last-modified' => $modificationTimeGMT . 'GMT',
+                    ]);
                 }
             }
             return $cachedResponse;

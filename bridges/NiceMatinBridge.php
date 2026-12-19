@@ -3,8 +3,11 @@
 class NiceMatinBridge extends FeedExpander
 {
     const MAINTAINER = 'pit-fgfjiudghdf';
+
     const NAME = 'NiceMatin';
+
     const URI = 'https://www.nicematin.com/';
+
     const DESCRIPTION = 'Returns the 10 newest posts from NiceMatin (full text)';
 
     public function collectData(): void
@@ -23,7 +26,7 @@ class NiceMatinBridge extends FeedExpander
         $html = getSimpleHTMLDOMCached($url);
 
         $content = $html->find('article', 0);
-        if (!$content) {
+        if (! $content) {
             return "Could not find 'section'!";
         }
 

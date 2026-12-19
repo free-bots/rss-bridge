@@ -3,11 +3,16 @@
 class BMDSystemhausBlogBridge extends BridgeAbstract
 {
     const MAINTAINER = 'cn-tools';
+
     const NAME = 'BMD SYSTEMHAUS GesmbH';
-    const CACHE_TIMEOUT = 21600; //6h
+
+    const CACHE_TIMEOUT = 21600; // 6h
     const URI = 'https://www.bmd.com';
+
     const DONATION_URI = 'https://paypal.me/cntools';
+
     const DESCRIPTION = 'BMD Systemhaus - We make business easy';
+
     const BMD_FAV_ICON = 'https://www.bmd.com/favicon.ico';
 
     const ITEMSTYLE = [
@@ -16,7 +21,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         'itcb' => '<div>{data_img}<br />{data_content}</div>',
         'ctib' => '<div>{data_content}<br />{data_img}</div>',
         'co' => '{data_content}',
-        'io' => '{data_img}'
+        'io' => '{data_img}',
     ];
 
     const PARAMETERS = [
@@ -46,11 +51,11 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
                     'Image only' => 'io',
                 ],
                 'defaultValue' => 'ilcr',
-            ]
-        ]
+            ],
+        ],
     ];
 
-    //-----------------------------------------------------
+    // -----------------------------------------------------
     public function collectData(): void
     {
         // get website content
@@ -75,7 +80,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
             // find article image
             $imageTag = '';
             $image = $element->find('div.mediaelement.mediaelement-image img', 0);
-            if (!is_null($image) && $image->src != '') {
+            if ($image !== null && $image->src != '') {
                 $item['enclosures'] = [$image->src];
                 $imageTag = '<img src="' . $image->src . '"/>';
             }
@@ -92,7 +97,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
 
             // get link to article
             $link = $element->find('div#bmdNewsList-Text div#bmdNewsList-Title a', 0);
-            if (!is_null($link)) {
+            if ($link !== null) {
                 $item['uri'] = $link->href;
             }
 
@@ -121,10 +126,10 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
             }
 
             // trim each categorie entries
-            $categories = array_map('trim', $categories);
+            $categories = array_map(trim(...), $categories);
 
             // remove empty entries
-            $categories = array_filter($categories, fn(string $value): bool => $value !== '');
+            $categories = array_filter($categories, fn (string $value): bool => $value !== '');
 
             // set categories
             if (count($categories) > 0) {
@@ -138,16 +143,16 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         }
     }
 
-    //-----------------------------------------------------
+    // -----------------------------------------------------
     public function detectParameters($url): ?array
     {
         try {
             $parsedUrl = Url::fromString($url);
-        } catch (UrlException $e) {
+        } catch (UrlException) {
             return null;
         }
 
-        if (!in_array($parsedUrl->getHost(), ['www.bmd.com', 'bmd.com'], true)) {
+        if (! in_array($parsedUrl->getHost(), ['www.bmd.com', 'bmd.com'], true)) {
             return null;
         }
 
@@ -198,7 +203,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         return $params;
     }
 
-    //-----------------------------------------------------
+    // -----------------------------------------------------
     public function getURI()
     {
         $country = $this->getInput('country') ?? '';
@@ -206,18 +211,18 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         return $lURI !== '' ? $lURI : parent::getURI();
     }
 
-    //-----------------------------------------------------
+    // -----------------------------------------------------
     public function getIcon(): string
     {
         return self::BMD_FAV_ICON;
     }
 
-    //-----------------------------------------------------
+    // -----------------------------------------------------
     private function getMetaItemPropContent($elem, string $key)
     {
-        if ($key !== '' && !is_null($elem)) {
+        if ($key !== '' && $elem !== null) {
             $metaElem = $elem->find('meta[itemprop=' . $key . ']', 0);
-            if (!is_null($metaElem)) {
+            if ($metaElem !== null) {
                 return $metaElem->getAttribute('content');
             }
         }
@@ -225,24 +230,17 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
         return '';
     }
 
-    //-----------------------------------------------------
+    // -----------------------------------------------------
     private function getURIbyCountry($country): string
     {
-        switch (strtolower($country)) {
-            case 'at':
-                return 'https://www.bmd.com/at/ueber-bmd/blog-ohne-filter.html';
-            case 'de':
-                return 'https://www.bmd.com/de/das-ist-bmd/blog.html';
-            case 'ch':
-                return 'https://www.bmd.com/ch/das-ist-bmd/blog.html';
-            case 'sk':
-                return 'https://www.bmd.com/sk/firma/blog.html';
-            case 'cz':
-                return 'https://www.bmd.com/cz/firma/news-blog.html';
-            case 'hu':
-                return 'https://www.bmd.com/hu/rolunk/hirek.html';
-            default:
-                return '';
-        }
+        return match (strtolower($country)) {
+            'at' => 'https://www.bmd.com/at/ueber-bmd/blog-ohne-filter.html',
+            'de' => 'https://www.bmd.com/de/das-ist-bmd/blog.html',
+            'ch' => 'https://www.bmd.com/ch/das-ist-bmd/blog.html',
+            'sk' => 'https://www.bmd.com/sk/firma/blog.html',
+            'cz' => 'https://www.bmd.com/cz/firma/news-blog.html',
+            'hu' => 'https://www.bmd.com/hu/rolunk/hirek.html',
+            default => '',
+        };
     }
 }

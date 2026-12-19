@@ -3,9 +3,13 @@
 class BazarakiBridge extends BridgeAbstract
 {
     const NAME = 'Bazaraki';
+
     const URI = 'https://bazaraki.com';
+
     const DESCRIPTION = 'Fetch adverts from Bazaraki, a Cyprus-based classifieds website.';
+
     const MAINTAINER = 'danwain';
+
     const PARAMETERS = [
         [
             'url' => [
@@ -22,8 +26,8 @@ class BazarakiBridge extends BridgeAbstract
                 'title'        => 'Enter the number of adverts to fetch. (max 50)',
                 'exampleValue' => '10',
                 'defaultValue' => 10,
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -50,13 +54,12 @@ class BazarakiBridge extends BridgeAbstract
             $advert = getSimpleHTMLDOM($item['uri']);
 
             $price = trim($advert->find('div.announcement-price__cost', 0)->plaintext);
-            $name  = trim($element->find('a.advert__content-title', 0)->plaintext);
+            $name = trim($element->find('a.advert__content-title', 0)->plaintext);
 
             $item['title'] = $name . ' - ' . $price;
 
             $time = trim($advert->find('span.date-meta', 0)->plaintext);
             $time = str_replace('Posted: ', '', $time);
-
 
             $item['content'] = $this->processAdvertContent($advert);
             $item['timestamp'] = $this->convertRelativeTime($time);
@@ -120,14 +123,14 @@ class BazarakiBridge extends BridgeAbstract
      * @param string $timeString The relative time string from the website
      * @return string Timestamp in a format compatible with strtotime()
      */
-    private function convertRelativeTime($timeString)
+    private function convertRelativeTime(string $timeString): string
     {
-        if (strpos($timeString, 'Yesterday') !== false) {
+        if (str_contains($timeString, 'Yesterday')) {
             // Replace "Yesterday" with actual date
             $time = str_replace('Yesterday', date('Y-m-d', strtotime('-1 day')), $timeString);
             return date('Y-m-d H:i:s', strtotime($time));
         }
-        if (strpos($timeString, 'Today') !== false) {
+        if (str_contains($timeString, 'Today')) {
             // Replace "Today" with actual date
             $time = str_replace('Today', date('Y-m-d'), $timeString);
             return date('Y-m-d H:i:s', strtotime($time));

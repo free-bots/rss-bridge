@@ -3,15 +3,19 @@
 class CssSelectorFeedExpanderBridge extends CssSelectorBridge
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'CSS Selector Feed Expander';
+
     const URI = 'https://github.com/RSS-Bridge/rss-bridge/';
+
     const DESCRIPTION = 'Expand any site RSS feed using CSS selectors (Advanced Users)';
+
     const PARAMETERS = [
         [
             'feed' => [
                 'name' => 'Feed: URL of truncated RSS feed',
                 'exampleValue' => 'https://example.com/feed.xml',
-                'required' => true
+                'required' => true,
             ],
             'content_selector' => [
                 'name' => 'Selector for each article content',
@@ -20,7 +24,7 @@ class CssSelectorFeedExpanderBridge extends CssSelectorBridge
                     Everything inside that element becomes feed item content.
                     EOT,
                 'exampleValue' => 'article.content',
-                'required' => true
+                'required' => true,
             ],
             'content_cleanup' => [
                 'name' => '[Optional] Content cleanup: List of items to remove',
@@ -42,8 +46,8 @@ class CssSelectorFeedExpanderBridge extends CssSelectorBridge
                 'title' => 'Insert article main image on top of article contents.',
                 'type' => 'checkbox',
             ],
-            'limit' => self::LIMIT
-        ]
+            'limit' => self::LIMIT,
+        ],
     ];
 
     public function collectData(): void
@@ -96,7 +100,7 @@ class CssSelectorFeedExpanderBridge extends CssSelectorBridge
             } else {
                 // Take expanded item, but give priority to metadata already in source item
                 foreach ($item_from_feed as $field => $val) {
-                    if ($field !== 'content' && !empty($val)) {
+                    if ($field !== 'content' && ! empty($val)) {
                         $item_expanded[$field] = $val;
                     }
                 }

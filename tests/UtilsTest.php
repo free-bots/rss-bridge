@@ -25,7 +25,7 @@ final class UtilsTest extends TestCase
         $srcset = 'elva-fairy-480w.jpg 480w, elva-fairy-800w.jpg 800w';
         $expected = [
             '480w' => 'elva-fairy-480w.jpg',
-            '800w' => 'elva-fairy-800w.jpg'
+            '800w' => 'elva-fairy-800w.jpg',
         ];
         $this->assertSame($expected, parseSrcset($srcset));
         $this->assertSame('elva-fairy-800w.jpg', parseSrcsetLargestImageUrl($srcset));
@@ -58,7 +58,7 @@ final class UtilsTest extends TestCase
 
     public function testSanitizePathNameInErrorMessage(): void
     {
-        $raw       = 'Error: Argument 1 passed to foo() must be an instance of kk, string given, called in /home/satoshi/rss-bridge/bridges/RumbleBridge.php';
+        $raw = 'Error: Argument 1 passed to foo() must be an instance of kk, string given, called in /home/satoshi/rss-bridge/bridges/RumbleBridge.php';
         $sanitized = 'Error: Argument 1 passed to foo() must be an instance of kk, string given, called in bridges/RumbleBridge.php';
         $this->assertSame($sanitized, _sanitize_path_name($raw, '/home/satoshi/rss-bridge'));
     }

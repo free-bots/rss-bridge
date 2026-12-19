@@ -3,8 +3,11 @@
 class UnogsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'csisoap';
+
     const NAME = 'uNoGS';
+
     const URI = 'https://unogs.com';
+
     const DESCRIPTION = "Return what's new or removal on Netflix";
 
     const PARAMETERS = [
@@ -15,8 +18,8 @@ class UnogsBridge extends BridgeAbstract
                 'title' => 'Choose whether you want latest movies or removal on Netflix',
                 'values' => [
                     "What's New" => 'new last 7 days',
-                    'Expiring' => 'expiring'
-                ]
+                    'Expiring' => 'expiring',
+                ],
             ],
             'limit' => self::LIMIT,
         ],
@@ -64,10 +67,10 @@ class UnogsBridge extends BridgeAbstract
                     'Turkey' => 432,
                     'Ukraine' => 436,
                     'United Kingdom' => 46,
-                    'United States' => 78
-                ]
-            ]
-        ]
+                    'United States' => 78,
+                ],
+            ],
+        ],
     ];
 
     public function getName(): string
@@ -91,7 +94,7 @@ class UnogsBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function getJSON(string $url)
+    private function getJSON(string $url): mixed
     {
         $header = [
             'Referer: https://unogs.com/',
@@ -136,9 +139,9 @@ class UnogsBridge extends BridgeAbstract
 
         $item['content'] = <<<EOD
 <img src={$image_url}>
-$expired_warning
-<p>$netflix_synopsis</p>
-<p>Details: <a href={$unogs_url}>$unogs_url</a></p>
+{$expired_warning}
+<p>{$netflix_synopsis}</p>
+<p>Details: <a href={$unogs_url}>{$unogs_url}</a></p>
 EOD;
         $this->items[] = $item;
     }

@@ -6,8 +6,11 @@
 class FlickrBridge extends BridgeAbstract
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'Flickr';
+
     const URI = 'https://www.flickr.com/';
+
     const CACHE_TIMEOUT = 21600; // 6 hours
     const DESCRIPTION = 'Returns images from Flickr';
 
@@ -19,7 +22,7 @@ class FlickrBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert keyword',
-                'exampleValue' => 'bird'
+                'exampleValue' => 'bird',
             ],
             'media' => [
                 'name' => 'Media',
@@ -41,7 +44,7 @@ class FlickrBridge extends BridgeAbstract
                     'Interesting' => 'interestingness-desc',
                 ],
                 'defaultValue' => 'relevance',
-            ]
+            ],
         ],
         'By username' => [
             'u' => [
@@ -49,7 +52,7 @@ class FlickrBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert username (as shown in the address bar)',
-                'exampleValue' => 'flickr'
+                'exampleValue' => 'flickr',
             ],
             'content' => [
                 'name' => 'Content',
@@ -80,8 +83,8 @@ class FlickrBridge extends BridgeAbstract
                     'Interesting' => 'interestingness-desc',
                 ],
                 'defaultValue' => 'date-posted-desc',
-            ]
-        ]
+            ],
+        ],
     ];
 
     private $username = '';
@@ -96,7 +99,7 @@ class FlickrBridge extends BridgeAbstract
                 break;
 
             case 'By username':
-                //$filter = 'photo-models';
+                // $filter = 'photo-models';
                 $filter = 'photo-lite-models';
                 $html = getSimpleHTMLDOM($this->getURI());
 
@@ -190,7 +193,7 @@ class FlickrBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function extractJsonModel(\simple_html_dom $html)
+    private function extractJsonModel(\simple_html_dom $html): mixed
     {
         // Find SCRIPT containing JSON data
         $model = $html->find('.modelExport', 0);
@@ -276,7 +279,7 @@ class FlickrBridge extends BridgeAbstract
     private function fixURL($url)
     {
         // For some reason the image URLs don't include the protocol (https)
-        if (strpos($url, '//') === 0) {
+        if (str_starts_with($url, '//')) {
             $url = 'https:' . $url;
         }
 

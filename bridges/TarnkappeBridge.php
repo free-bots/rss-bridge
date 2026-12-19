@@ -3,10 +3,14 @@
 class TarnkappeBridge extends FeedExpander
 {
     const MAINTAINER = 'Tone866';
+
     const NAME = 'tarnkappe';
+
     const URI = 'https://tarnkappe.info/';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns the full articles instead of only the intro';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Category',
@@ -22,9 +26,10 @@ class TarnkappeBridge extends FeedExpander
             'type' => 'number',
             'required' => false,
             'title' => 'Specify number of full articles to return',
-            'defaultValue' => 10
-        ]
+            'defaultValue' => 10,
+        ],
     ]];
+
     const LIMIT = 10;
 
     public function collectData(): void
@@ -43,7 +48,7 @@ class TarnkappeBridge extends FeedExpander
 
     protected function parseItem(array $item)
     {
-        if (strpos($item['uri'], 'https://tarnkappe.info/') !== 0) {
+        if (! str_starts_with($item['uri'], 'https://tarnkappe.info/')) {
             return $item;
         }
 

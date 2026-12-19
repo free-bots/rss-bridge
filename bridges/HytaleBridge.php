@@ -3,19 +3,24 @@
 class HytaleBridge extends BridgeAbstract
 {
     const NAME = 'Hytale';
+
     const URI = 'https://hytale.com/news';
+
     const DESCRIPTION = "All blog posts from Hytale's news blog.";
+
     const MAINTAINER = 'orionblur';
 
     const _CLASS_WITH_ARTICLES = 'space-y-0';
+
     const _DESCRIPTION_ELEMENT = 'span.line-clamp-4';
+
     const _AUTHOR_ELEMENT = 'span.text-right';
 
     public function collectData(): void
     {
         $siteDOM = getSimpleHTMLDOM(self::URI);
         $articlesContainer = $siteDOM->find('div.' . self::_CLASS_WITH_ARTICLES, 0);
-        if (!$articlesContainer) {
+        if (! $articlesContainer) {
             return;
         }
         foreach ($articlesContainer->find('article') as $article) {
@@ -28,7 +33,7 @@ class HytaleBridge extends BridgeAbstract
         $item = [];
 
         $link = $blogPost->find('h4 a', 0);
-        if (!$link) {
+        if (! $link) {
             return;
         }
 

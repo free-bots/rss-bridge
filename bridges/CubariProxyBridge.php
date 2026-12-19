@@ -3,9 +3,13 @@
 class CubariProxyBridge extends BridgeAbstract
 {
     const NAME = 'Cubari Proxy';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://cubari.moe';
+
     const DESCRIPTION = 'Returns chapters from Cubari.';
+
     const PARAMETERS = [[
         'service' => [
             'name' => 'Content service',
@@ -21,7 +25,7 @@ class CubariProxyBridge extends BridgeAbstract
                 'MangaKatana' => 'mangakatana',
                 'NHentai' => 'nhentai',
                 'WeebCentral' => 'weebcentral',
-            ]
+            ],
         ],
         'series' => [
             'name' => 'Series ID/Name',
@@ -36,10 +40,10 @@ class CubariProxyBridge extends BridgeAbstract
             'values' => [
                 'None' => 'n',
                 'Content' => 'c',
-                'Enclosure' => 'e'
-            ]
+                'Enclosure' => 'e',
+            ],
         ],
-        'limit' => self::LIMIT
+        'limit' => self::LIMIT,
     ]];
 
     private $title;
@@ -81,13 +85,13 @@ class CubariProxyBridge extends BridgeAbstract
             $item['uid'] = $pages;
             if (isset($element['folder'])) {
                 $folder = $element['folder'];
-                $prefix = str_replace('/read/manga/', '/media/manga/', $this->getinput('series')) . "/chapters/$folder/$group/";
-                $pages = array_map(fn($item): string => $prefix . $item, $pages);
+                $prefix = str_replace('/read/manga/', '/media/manga/', $this->getinput('series')) . "/chapters/{$folder}/{$group}/";
+                $pages = array_map(fn ($item): string => $prefix . $item, $pages);
                 $item['uid'] = $prefix;
             }
 
             if ($this->getInput('fetch') != 'n') {
-                if (!is_array($pages)) {
+                if (! is_array($pages)) {
                     $api = parent::getURI() . $pages;
                     $item['comments'] = $api;
                     try {

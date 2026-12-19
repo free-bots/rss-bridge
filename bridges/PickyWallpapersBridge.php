@@ -3,31 +3,34 @@
 class PickyWallpapersBridge extends BridgeAbstract
 {
     const MAINTAINER = 'nel50n';
+
     const NAME = 'PickyWallpapers';
+
     const URI = 'https://www.pickywallpapers.com/';
+
     const CACHE_TIMEOUT = 43200; // 12h
     const DESCRIPTION = 'Returns the latests wallpapers from PickyWallpapers';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'c' => [
             'name' => 'category',
             'exampleValue' => 'funny',
-            'required' => true
+            'required' => true,
         ],
         's' => [
-            'name' => 'subcategory'
+            'name' => 'subcategory',
         ],
         'm' => [
             'name' => 'Max number of wallpapers',
             'defaultValue' => 12,
-            'type' => 'number'
+            'type' => 'number',
         ],
         'r' => [
             'name' => 'resolution',
             'exampleValue' => '1920x1200, 1680x1050,…',
             'defaultValue' => '1920x1200',
-            'pattern' => '[0-9]{3,4}x[0-9]{3,4}'
-        ]
+            'pattern' => '[0-9]{3,4}x[0-9]{3,4}',
+        ],
     ]];
 
     public function collectData(): void
@@ -74,7 +77,7 @@ class PickyWallpapersBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('s')) && !is_null($this->getInput('r')) && !is_null($this->getInput('c'))) {
+        if ($this->getInput('s') !== null && $this->getInput('r') !== null && $this->getInput('c') !== null) {
             $subcategory = $this->getInput('s');
 
             return self::URI
@@ -90,7 +93,7 @@ class PickyWallpapersBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('s'))) {
+        if ($this->getInput('s') !== null) {
             $subcategory = $this->getInput('s');
             return 'PickyWallpapers - '
             . $this->getInput('c')

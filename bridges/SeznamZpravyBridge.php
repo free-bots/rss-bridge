@@ -3,9 +3,13 @@
 class SeznamZpravyBridge extends BridgeAbstract
 {
     const NAME = 'Seznam Zprávy';
+
     const URI = 'https://seznamzpravy.cz';
+
     const DESCRIPTION = 'Returns newest stories from Seznam Zprávy';
+
     const MAINTAINER = 'thezeroalpha';
+
     const PARAMETERS = [
         'By Author' => [
             'author' => [
@@ -14,9 +18,9 @@ class SeznamZpravyBridge extends BridgeAbstract
                 'required' => true,
                 'title' => 'The dash-separated author string, as shown in the URL bar.',
                 'pattern' => '[a-z]+-[a-z]+-[0-9]+',
-                'exampleValue' => 'radek-nohl-1'
+                'exampleValue' => 'radek-nohl-1',
             ],
-        ]
+        ],
     ];
 
     private ?string $feedName = null;
@@ -33,14 +37,14 @@ class SeznamZpravyBridge extends BridgeAbstract
             case 'By Author':
                 $url = 'https://www.seznamzpravy.cz/autor/';
                 $selectors = [
-                'breadcrumbs' => 'div[data-dot=ogm-breadcrumb-navigation]',
-                'articleList' => 'ul.ogm-document-timeline-page li article[data-dot=mol-timeline-item]',
-                'articleTitle' => 'a[data-dot=mol-article-card-title]',
-                'articleDM' => 'span.mol-formatted-date__date',
-                'articleTime' => 'span.mol-formatted-date__time',
-                'articleContent' => 'div[data-dot=ogm-article-content]',
-                'articleImage' => 'div[data-dot=ogm-main-media] img',
-                'articleParagraphs' => 'div[data-dot=mol-paragraph]'
+                    'breadcrumbs' => 'div[data-dot=ogm-breadcrumb-navigation]',
+                    'articleList' => 'ul.ogm-document-timeline-page li article[data-dot=mol-timeline-item]',
+                    'articleTitle' => 'a[data-dot=mol-article-card-title]',
+                    'articleDM' => 'span.mol-formatted-date__date',
+                    'articleTime' => 'span.mol-formatted-date__time',
+                    'articleContent' => 'div[data-dot=ogm-article-content]',
+                    'articleImage' => 'div[data-dot=ogm-main-media] img',
+                    'articleParagraphs' => 'div[data-dot=mol-paragraph]',
                 ];
 
                 $html = getSimpleHTMLDOMCached($url . $this->getInput('author'), $ONE_DAY);
@@ -74,7 +78,7 @@ class SeznamZpravyBridge extends BridgeAbstract
 
                     // If the article has an image, put that image at the start
                     $contentInitialValue = isset($articleImageElem) ? $articleImageElem->outertext : '';
-                    $contentText = array_reduce($contentParagraphs, fn($s, $elem): string => $s . $elem->innertext, $contentInitialValue);
+                    $contentText = array_reduce($contentParagraphs, fn ($s, $elem): string => $s . $elem->innertext, $contentInitialValue);
 
                     // Article categories
                     $breadcrumbsElem = $articleContentHTML->find($selectors['breadcrumbs'], 0)
@@ -105,12 +109,12 @@ class SeznamZpravyBridge extends BridgeAbstract
 
                     // Add article to items, potentially with header image as enclosure
                     $item = [
-                    'title' => $titleLink->plaintext,
-                    'uri' => $titleLink->href,
-                    'timestamp' => strtotime($articleDMY . ' ' . $articleTime),
-                    'author' => $author,
-                    'content' => $contentText,
-                    'categories' => $categories
+                        'title' => $titleLink->plaintext,
+                        'uri' => $titleLink->href,
+                        'timestamp' => strtotime($articleDMY . ' ' . $articleTime),
+                        'author' => $author,
+                        'content' => $contentText,
+                        'categories' => $categories,
                     ];
                     if (isset($articleImageElem)) {
                         $item['enclosures'] = ['https:' . $articleImageElem->src];

@@ -106,7 +106,7 @@ function getContents(
         $config['max_filesize'] = $maxFileSize * 2 ** 20;
     }
 
-    if (Configuration::getConfig('proxy', 'url') && !defined('NOPROXY')) {
+    if (Configuration::getConfig('proxy', 'url') && ! defined('NOPROXY')) {
         $config['proxy'] = Configuration::getConfig('proxy', 'url');
     }
 
@@ -141,7 +141,7 @@ function getContents(
             $cacheControl = $response->getHeader('cache-control');
             if ($cacheControl) {
                 $directives = explode(',', $cacheControl);
-                $directives = array_map('trim', $directives);
+                $directives = array_map(trim(...), $directives);
                 if (in_array('no-cache', $directives) || in_array('no-store', $directives)) {
                     // Don't cache as instructed by the server
                     break;
@@ -265,7 +265,7 @@ function getSimpleHTMLDOMCached(
 
     $cacheKey = 'pages_' . $url;
     $content = $cache->get($cacheKey);
-    if (!$content) {
+    if (! $content) {
         $content = getContents($url, $header ?? [], $opts ?? []);
         $cache->set($cacheKey, $content, $ttl);
     }

@@ -6,7 +6,7 @@ final class Json
     public static function encode($value, $pretty = true, bool $asciiSafe = false): string
     {
         $flags = JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES;
-        if (!$asciiSafe) {
+        if (! $asciiSafe) {
             $flags |= JSON_UNESCAPED_UNICODE;
         }
         if ($pretty) {
@@ -15,7 +15,7 @@ final class Json
         return \json_encode($value, $flags);
     }
 
-    public static function decode(string $json, bool $assoc = true)
+    public static function decode(string $json, bool $assoc = true): mixed
     {
         return \json_decode($json, $assoc, 512, JSON_THROW_ON_ERROR);
     }
@@ -33,7 +33,7 @@ function get_home_page_url(): string
         $uri = substr($uri, 0, $pos);
     }
     $scheme = $https === 'on' ? 'https' : 'http';
-    return "$scheme://$host$uri";
+    return "{$scheme}://{$host}{$uri}";
 }
 
 /**
@@ -45,7 +45,7 @@ function get_current_url(): string
     $host = $_SERVER['HTTP_HOST'] ?? '';
     $uri = $_SERVER['REQUEST_URI'] ?? '';
     $scheme = $https === 'on' ? 'https' : 'http';
-    return "$scheme://$host$uri";
+    return "{$scheme}://{$host}{$uri}";
 }
 
 function create_sane_exception_message(\Throwable $e): string
@@ -54,7 +54,7 @@ function create_sane_exception_message(\Throwable $e): string
     $sanitizedFilepath = sanitize_root($e->getFile());
     return sprintf(
         '%s: %s in %s line %s',
-        get_class($e),
+        $e::class,
         $sanitizedMessage,
         $sanitizedFilepath,
         $e->getLine()
@@ -91,7 +91,7 @@ function trace_from_exception(\Throwable $e): array
 
 function trace_to_call_points(array $trace): array
 {
-    return array_map(fn($frame): string => frame_to_call_point($frame), $trace);
+    return array_map(frame_to_call_point(...), $trace);
 }
 
 /**
@@ -139,7 +139,7 @@ function sanitize_root(string $filePath): string
 function _sanitize_path_name(string $s, string $pathName): string
 {
     // Remove all occurrences of $pathName in the string
-    return str_replace(["$pathName/", $pathName], '', $s);
+    return str_replace(["{$pathName}/", $pathName], '', $s);
 }
 
 /**
@@ -168,7 +168,7 @@ function parse_mime_type($url)
 {
     static $mime = null;
 
-    if (is_null($mime)) {
+    if ($mime === null) {
         // Default values, overriden by /etc/mime.types when present
         $mime = [
             'jpg' => 'image/jpeg',
@@ -186,7 +186,7 @@ function parse_mime_type($url)
                 $file = fopen('/etc/mime.types', 'r');
                 while (($line = fgets($file)) !== false) {
                     $line = trim(preg_replace('/#.*/', '', $line));
-                    if (!$line) {
+                    if (! $line) {
                         continue;
                     }
                     $parts = preg_split('/\s+/', $line);
@@ -203,9 +203,9 @@ function parse_mime_type($url)
         }
     }
 
-    if (strpos($url, '?') !== false) {
+    if (str_contains($url, '?')) {
         $url_temp = substr($url, 0, strpos($url, '?'));
-        if (strpos($url, '#') !== false) {
+        if (str_contains($url, '#')) {
             $anchor = substr($url, strpos($url, '#'));
             $url_temp .= $anchor;
         }
@@ -213,7 +213,7 @@ function parse_mime_type($url)
     }
 
     $ext = strtolower(pathinfo($url, PATHINFO_EXTENSION));
-    if (!empty($mime[$ext])) {
+    if (! empty($mime[$ext])) {
         return $mime[$ext];
     }
 

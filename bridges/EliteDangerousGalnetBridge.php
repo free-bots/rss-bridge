@@ -3,10 +3,14 @@
 class EliteDangerousGalnetBridge extends BridgeAbstract
 {
     const MAINTAINER = 'corenting';
+
     const NAME = 'Elite: Dangerous Galnet';
+
     const URI = 'https://community.elitedangerous.com/galnet/';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'Returns the latest page of news from Galnet';
+
     const PARAMETERS = [
         [
             'language' => [
@@ -19,9 +23,9 @@ class EliteDangerousGalnetBridge extends BridgeAbstract
                     'Russian' => 'ru-RU',
                     'Spanish' => 'es-ES',
                 ],
-                'defaultValue' => 'en-US'
-            ]
-        ]
+                'defaultValue' => 'en-US',
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -55,7 +59,7 @@ class EliteDangerousGalnetBridge extends BridgeAbstract
             $this->items[] = $item;
         }
 
-        //Remove duplicates that sometimes show up on the website
+        // Remove duplicates that sometimes show up on the website
         $this->items = array_unique($this->items, SORT_REGULAR);
     }
 }

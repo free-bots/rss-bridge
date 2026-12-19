@@ -3,9 +3,13 @@
 class MallTvBridge extends BridgeAbstract
 {
     const NAME = 'MALL.TV';
+
     const URI = 'https://www.mall.tv';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'Return newest videos';
+
     const MAINTAINER = 'kolarcz';
 
     const PARAMETERS = [
@@ -13,12 +17,13 @@ class MallTvBridge extends BridgeAbstract
             'url' => [
                 'name' => 'url to the show',
                 'required' => true,
-                'exampleValue' => 'https://www.mall.tv/zivot-je-hra'
-            ]
-        ]
+                'exampleValue' => 'https://www.mall.tv/zivot-je-hra',
+            ],
+        ],
     ];
 
     private ?string $feedUri = null;
+
     private ?string $feedName = null;
 
     private function fixChars($text): string
@@ -26,12 +31,12 @@ class MallTvBridge extends BridgeAbstract
         return html_entity_decode($text, ENT_QUOTES, 'UTF-8');
     }
 
-    private function getUploadTimeFromUrl(string $url)
+    private function getUploadTimeFromUrl(string $url): int|false
     {
         $html = getSimpleHTMLDOM($url);
 
         $scriptLdJson = $html->find('script[type="application/ld+json"]', 0)->innertext;
-        if (!preg_match('/[\'"]uploadDate[\'"]\s*:\s*[\'"](\d{4}-\d{2}-\d{2})[\'"]/', $scriptLdJson, $match)) {
+        if (! preg_match('/[\'"]uploadDate[\'"]\s*:\s*[\'"](\d{4}-\d{2}-\d{2})[\'"]/', $scriptLdJson, $match)) {
             throwServerException('Could not get date from MALL.TV detail page');
         }
 
@@ -42,7 +47,7 @@ class MallTvBridge extends BridgeAbstract
     {
         $url = $this->getInput('url');
 
-        if (!preg_match('/^https:\/\/www\.mall\.tv\/[a-z0-9-]+(\/[a-z0-9-]+)?\/?$/', $url)) {
+        if (! preg_match('/^https:\/\/www\.mall\.tv\/[a-z0-9-]+(\/[a-z0-9-]+)?\/?$/', $url)) {
             throwServerException('Invalid url');
         }
 
@@ -60,7 +65,7 @@ class MallTvBridge extends BridgeAbstract
                 'title' => $this->fixChars($itemTitle->plaintext),
                 'uri' => $itemUri,
                 'content' => '<img src="' . $itemThumbnail->getAttribute('data-src') . '" />',
-                'timestamp' => $this->getUploadTimeFromUrl($itemUri)
+                'timestamp' => $this->getUploadTimeFromUrl($itemUri),
             ];
 
             $this->items[] = $item;

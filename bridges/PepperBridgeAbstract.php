@@ -52,7 +52,7 @@ class PepperBridgeAbstract extends BridgeAbstract
         $selectorDescription = implode(
             ' ', /* Notice this is a space! */
             [
-                'overflow--wrap-break'
+                'overflow--wrap-break',
             ]
         );
 
@@ -162,12 +162,12 @@ HEREDOC;
             'X-Pepper-Txn: threads.show',
             'X-Request-Type: application/vnd.pepper.v1+json',
             'X-Requested-With: XMLHttpRequest',
-            "Cookie: $cookiesHeaderValue",
+            "Cookie: {$cookiesHeaderValue}",
         ];
         // CURL Options
         $opts = [
             CURLOPT_POST => 1,
-            CURLOPT_POSTFIELDS => $queryJSON
+            CURLOPT_POSTFIELDS => $queryJSON,
         ];
         $json = getContents($url, $header, $opts);
         $objects = json_decode($json);
@@ -201,7 +201,7 @@ HEREDOC;
     {
         $response = getContents($url, [], [], true);
         $setCookieHeaders = $response->getHeader('set-cookie', true);
-        $cookies = array_map(fn($c): string => explode(';', $c)[0], $setCookieHeaders);
+        $cookies = array_map(fn ($c): string => explode(';', $c)[0], $setCookieHeaders);
 
         return implode('; ', $cookies);
     }
@@ -215,15 +215,15 @@ HEREDOC;
     {
         if ($jsonDealData['props']['thread']['discountType'] == null) {
             $price = $jsonDealData['props']['thread']['price'];
-                return '<div>' . $this->i8n('price') . ' : '
-                . $price . ' ' . $this->i8n('currency') . '</div>';
+            return '<div>' . $this->i8n('price') . ' : '
+            . $price . ' ' . $this->i8n('currency') . '</div>';
         }
         return '';
     }
 
     /**
      * Get the Publish Date from a Deal if it exists
-     * @return integer Timestamp of the published date of the deal
+     * @return int Timestamp of the published date of the deal
      * @param array<string, mixed> $jsonDealData
      */
     private function getPublishedDate(array $jsonDealData)
@@ -233,7 +233,7 @@ HEREDOC;
 
     /**
      * Get the Deal Author from a Deal if it exists
-     * @return String Author of the deal
+     * @return string Author of the deal
      * @param array<string, mixed> $jsonDealData
      */
     private function getDealAuthor(array $jsonDealData)
@@ -323,9 +323,9 @@ HEREDOC;
         $isFree = $jsonDealData['props']['thread']['shipping']['isFree'];
         $price = $jsonDealData['props']['thread']['shipping']['price'];
         if ($isFree !== null) {
-                return '<div>' . $this->i8n('shipping') . ' : '
-                    . $price . ' ' . $this->i8n('currency')
-                    . '</div>';
+            return '<div>' . $this->i8n('shipping') . ' : '
+                . $price . ' ' . $this->i8n('currency')
+                . '</div>';
         }
         return '';
     }
@@ -340,12 +340,11 @@ HEREDOC;
         return $data['props']['thread']['temperature'] . '°';
     }
 
-
     /**
      * Get the Deal data from the "data-vue2" JSON attribute
      * @return array Array containg the deal properties contained in the "data-vue2" attribute
      */
-    private function getDealJsonData($deal)
+    private function getDealJsonData($deal): mixed
     {
         return Json::decode($deal->find('div[class=js-vue3]', 0)->getAttribute('data-vue3'));
     }
@@ -411,7 +410,7 @@ HEREDOC;
     {
         // Get thread Image JSON content
         $content = Json::decode($deal->find('div[class=js-vue3]', 0)->getAttribute('data-vue3'));
-        //return '<img src="' . $content['props']['threadImageUrl'] . '"/>';
+        // return '<img src="' . $content['props']['threadImageUrl'] . '"/>';
         return '<img src="' . $this->i8n('image-host') . $content['props']['thread']['mainImage']['path'] . '/'
             . $content['props']['thread']['mainImage']['name'] . '/re/202x202/qt/70/'
             . $content['props']['thread']['mainImage']['uid'] . '"/>';
@@ -423,16 +422,13 @@ HEREDOC;
      */
     public function getName()
     {
-        switch ($this->queriedContext) {
-            case $this->i8n('context-keyword'):
-                return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-keyword') . ' : ' . $this->getInput('q');
-            case $this->i8n('context-group'):
-                return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-group') . ' : ' . $this->getGroupTitle();
-            case $this->i8n('context-talk'):
-                return $this->i8n('bridge-name') . ' - ' . $this->i8n('title-talk') . ' : ' . $this->getTalkTitle();
-            default: // Return default value
-                return static::NAME;
-        }
+        return match ($this->queriedContext) {
+            $this->i8n('context-keyword') => $this->i8n('bridge-name') . ' - ' . $this->i8n('title-keyword') . ' : ' . $this->getInput('q'),
+            $this->i8n('context-group') => $this->i8n('bridge-name') . ' - ' . $this->i8n('title-group') . ' : ' . $this->getGroupTitle(),
+            $this->i8n('context-talk') => $this->i8n('bridge-name') . ' - ' . $this->i8n('title-talk') . ' : ' . $this->getTalkTitle(),
+            // Return default value
+            default => static::NAME,
+        };
     }
 
     /**
@@ -441,16 +437,13 @@ HEREDOC;
      */
     public function getURI()
     {
-        switch ($this->queriedContext) {
-            case $this->i8n('context-keyword'):
-                return $this->getSearchURI();
-            case $this->i8n('context-group'):
-                return $this->getGroupURI();
-            case $this->i8n('context-talk'):
-                return $this->getTalkURI();
-            default: // Return default value
-                return static::URI;
-        }
+        return match ($this->queriedContext) {
+            $this->i8n('context-keyword') => $this->getSearchURI(),
+            $this->i8n('context-group') => $this->getGroupURI(),
+            $this->i8n('context-talk') => $this->getTalkURI(),
+            // Return default value
+            default => static::URI,
+        };
     }
 
     /**

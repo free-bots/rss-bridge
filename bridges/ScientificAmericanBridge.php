@@ -3,7 +3,9 @@
 class ScientificAmericanBridge extends FeedExpander
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'Scientific American';
+
     const URI = 'https://www.scientificamerican.com/';
 
     const CACHE_TIMEOUT = 60 * 60; // 1 hour
@@ -19,12 +21,13 @@ class ScientificAmericanBridge extends FeedExpander
             'addContents' => [
                 'name' => 'Also fetch contents for articles',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
-            ]
-        ]
+                'defaultValue' => 'checked',
+            ],
+        ],
     ];
 
     const FEED = 'http://rss.sciam.com/ScientificAmerican-Global';
+
     const ISSUES = 'https://www.scientificamerican.com/archive/issues/';
 
     public function collectData(): void
@@ -32,13 +35,13 @@ class ScientificAmericanBridge extends FeedExpander
         $this->collectIssues();
         $items = [
             ...$this->collectFeed(),
-            ...$this->collectIssues()
+            ...$this->collectIssues(),
         ];
 
         $saved = [];
 
         foreach ($items as $item) {
-            if (!array_key_exists($item['uri'], $saved)) {
+            if (! array_key_exists($item['uri'], $saved)) {
                 $saved[$item['uri']] = 1;
                 if ($this->getInput('addContents') == 1) {
                     $this->items[] = $this->updateItem($item);
@@ -49,7 +52,7 @@ class ScientificAmericanBridge extends FeedExpander
         }
 
         if ($this->getInput('addContents') == 1) {
-            usort($this->items, fn(array $item1, array $item2) => $item2['timestamp'] - $item1['timestamp']);
+            usort($this->items, fn (array $item1, array $item2): int|float => $item2['timestamp'] - $item1['timestamp']);
         }
     }
 
@@ -77,7 +80,7 @@ class ScientificAmericanBridge extends FeedExpander
         }
         $issues = $issues_list->find('div[class^="list__item"]');
         $issues_count = min(
-            (int)$this->getInput('parseIssues'),
+            (int) $this->getInput('parseIssues'),
             count($issues)
         );
 
@@ -106,7 +109,7 @@ class ScientificAmericanBridge extends FeedExpander
                     'uri' => $link,
                     'title' => $title->plaintext,
                     'uid' => $link,
-                    'content' => ''
+                    'content' => '',
                 ];
             }
         }
@@ -131,7 +134,7 @@ class ScientificAmericanBridge extends FeedExpander
 
         $authors = $article->find('a[class^="article_authors__link"]');
         if ($authors) {
-            $author = implode('; ', array_map(fn($a) => $a->plaintext, $authors));
+            $author = implode('; ', array_map(fn ($a) => $a->plaintext, $authors));
             $item['author'] = $author;
         }
 
@@ -162,11 +165,11 @@ class ScientificAmericanBridge extends FeedExpander
                     } else {
                         $res .= $block->outertext;
                     }
-                } else if ($block->tag == 'h2') {
+                } elseif ($block->tag == 'h2') {
                     $res .= '<h3>' . $block->innertext . '</h3>';
-                } else if ($block->tag == 'blockquote') {
+                } elseif ($block->tag == 'blockquote') {
                     $res .= $block->outertext;
-                } else if ($block->tag == 'hr' && $block->getAttribute('data-block') == 'sciam/raw_html') {
+                } elseif ($block->tag == 'hr' && $block->getAttribute('data-block') == 'sciam/raw_html') {
                     $res .= '<hr />';
                 }
             }
@@ -175,7 +178,7 @@ class ScientificAmericanBridge extends FeedExpander
         $footer = $article->find('footer[class*="footer"]', 0);
         if ($footer) {
             $bios = $footer->find('div[class^=bio]');
-            $bio = implode('', array_map(fn($b) => $b->innertext, $bios));
+            $bio = implode('', array_map(fn ($b) => $b->innertext, $bios));
             $res .= $bio;
         }
 

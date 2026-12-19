@@ -3,8 +3,11 @@
 class Mailman2Bridge extends BridgeAbstract
 {
     const NAME = 'Mailman2Bridge';
+
     const URI = 'https://list.org';
+
     const MAINTAINER = 'imagoiq';
+
     const CACHE_TIMEOUT = 60 * 30; // 30m
     const DESCRIPTION = 'Fetch latest messages from Mailman 2 archive (Pipermail)';
 
@@ -15,9 +18,10 @@ class Mailman2Bridge extends BridgeAbstract
                 'title' => <<<"EOL"
                             Specify the URL from the archive page where all the archive are listed by month.
                             EOL
-                , 'type' => 'text',
+                ,
+                'type' => 'text',
                 'exampleValue' => 'https://mailman.nginx.org/pipermail/nginx-announce/',
-                'required' => true
+                'required' => true,
             ],
             'limit' => [
                 'name' => 'Limit',
@@ -43,19 +47,19 @@ class Mailman2Bridge extends BridgeAbstract
             $downloadUrl = $tr->find('a[href$=".txt"], a[href$=".txt.gz"]', 0);
             $archives[$key] = [
                 'bydate' => $archiveUrl ? $archiveUrl->getAttribute('href') : null,
-                'download' => $downloadUrl ? $downloadUrl->getAttribute('href') : null
+                'download' => $downloadUrl ? $downloadUrl->getAttribute('href') : null,
             ];
         }
 
         foreach ($archives as $archive) {
-            if (!$archive['bydate']) {
+            if (! $archive['bydate']) {
                 continue;
             }
 
             // Fetch urls to mails
             $parent = pathinfo($archive['bydate'], PATHINFO_DIRNAME) . '/';
             $html = defaultLinkTo(getSimpleHTMLDOMCached($archive['bydate'], 1800), $parent);
-            $links = array_map(fn($val) => $val->getAttribute('href'), $html->find('ul', 1)->find('li a[href$=".html"]'));
+            $links = array_map(fn ($val) => $val->getAttribute('href'), $html->find('ul', 1)->find('li a[href$=".html"]'));
             $mailUrls = array_reverse($links);
 
             // Parse mbox
@@ -75,7 +79,7 @@ class Mailman2Bridge extends BridgeAbstract
                 // Urls cannot be reconstructed from the txt content.
                 $mails[] = [
                     'url' => $mailUrls[$index],
-                    'content' => $content
+                    'content' => $content,
                 ];
             }
             if (count($mails) > $limit) {
@@ -118,7 +122,7 @@ class Mailman2Bridge extends BridgeAbstract
             '/(\w+) <(.*) at (.*)>/' => '<a href="mailto:$2@$3">$1</a>', // emails
             '/(\*|\*\*|__)(.*?)\1/' => '<strong>\2</strong>', // bold
             // blockquotes
-            '/(.*)\s+((?:^>.*+\n)+)/m' => fn($regs): string => sprintf(
+            '/(.*)\s+((?:^>.*+\n)+)/m' => fn ($regs): string => sprintf(
                 '<details><summary>%s</summary><blockquote style="font-style:italic;">%s</blockquote></details>',
                 $regs[1],
                 preg_replace('/^>/m', '', $regs[2])

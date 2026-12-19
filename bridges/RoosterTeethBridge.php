@@ -3,9 +3,13 @@
 class RoosterTeethBridge extends BridgeAbstract
 {
     const MAINTAINER = 'tgkenney';
+
     const NAME = 'Rooster Teeth';
+
     const URI = 'https://roosterteeth.com';
+
     const DESCRIPTION = 'Gets the latest channel videos from the Rooster Teeth website';
+
     const API = 'https://svod-be.roosterteeth.com/';
 
     const PARAMETERS = [
@@ -31,7 +35,7 @@ class RoosterTeethBridge extends BridgeAbstract
                     'Squad Team Force' => 'squad-team-force',
                     'Sugar Pine 7' => 'sugar-pine-7',
                     'The Yogscast' => 'the-yogscast',
-                ]
+                ],
             ],
             'sort' => [
                 'type' => 'list',
@@ -39,9 +43,9 @@ class RoosterTeethBridge extends BridgeAbstract
                 'title' => 'Select a sort order',
                 'values' => [
                     'Newest -> Oldest' => 'desc',
-                    'Oldest -> Newest' => 'asc'
+                    'Oldest -> Newest' => 'asc',
                 ],
-                'defaultValue' => 'desc'
+                'defaultValue' => 'desc',
             ],
             'first' => [
                 'type' => 'list',
@@ -49,8 +53,8 @@ class RoosterTeethBridge extends BridgeAbstract
                 'title' => 'Select whether to include "First" videos before they are public',
                 'values' => [
                     'True' => true,
-                    'False' => false
-                ]
+                    'False' => false,
+                ],
             ],
             'episodeImage' => [
                 'name' => 'Episode Image',
@@ -63,9 +67,9 @@ class RoosterTeethBridge extends BridgeAbstract
                 'type' => 'number',
                 'required' => false,
                 'title' => 'Maximum number of items to return',
-                'defaultValue' => 10
-            ]
-        ]
+                'defaultValue' => 10,
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -96,14 +100,14 @@ class RoosterTeethBridge extends BridgeAbstract
         foreach ($htmlArray['data'] as $value) {
             $item = [];
 
-            if (!$this->getInput('first') && $value['attributes']['is_sponsors_only']) {
+            if (! $this->getInput('first') && $value['attributes']['is_sponsors_only']) {
                 continue;
             }
 
             $publicDate = date_create($value['attributes']['member_golive_at']);
             $dateDiff = date_diff($publicDate, date_create(), false);
 
-            if (!$this->getInput('first') && $dateDiff->invert == 1) {
+            if (! $this->getInput('first') && $dateDiff->invert == 1) {
                 continue;
             }
 

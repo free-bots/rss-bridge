@@ -2,12 +2,17 @@
 
 class TapasBridge extends FeedExpander
 {
-    const NAME            = 'Tapas.io';
-    const URI            = 'https://tapas.io/';
-    const DESCRIPTION    = 'Return new chapters from standart Tapas RSS';
-    const MAINTAINER    = 'Ololbu';
-    const CACHE_TIMEOUT    = 3600;
-    const PARAMETERS    = [
+    const NAME = 'Tapas.io';
+
+    const URI = 'https://tapas.io/';
+
+    const DESCRIPTION = 'Return new chapters from standart Tapas RSS';
+
+    const MAINTAINER = 'Ololbu';
+
+    const CACHE_TIMEOUT = 3600;
+
+    const PARAMETERS = [
         [
             'title' => [
                 'name' => "URL's title / ID",
@@ -20,12 +25,12 @@ class TapasBridge extends FeedExpander
                 'type' => 'checkbox',
                 'title' => 'Activate to include images or chapter text',
             ],
-//            'force_title' => [
-//                'name' => 'Force title use',
-//                'type' => 'checkbox',
-//                'title' => 'If you have trouble with feed getting, try this option.',
-//            ],
-        ]
+            //            'force_title' => [
+            //                'name' => 'Force title use',
+            //                'type' => 'checkbox',
+            //                'title' => 'If you have trouble with feed getting, try this option.',
+            //            ],
+        ],
     ];
 
     protected $id;
@@ -35,7 +40,7 @@ class TapasBridge extends FeedExpander
         if (preg_match('/^[\d]+$/', $this->getInput('title'))) {
             $this->id = $this->getInput('title');
         }
-        if ($this->getInput('force_title') || !$this->id) {
+        if ($this->getInput('force_title') || ! $this->id) {
             $html = getSimpleHTMLDOM($this->getURI());
             $this->id = $html->find('meta[property$=":url"]', 0)->content;
             $this->id = str_ireplace(['tapastic://series/', '/info'], '', $this->id);
@@ -45,13 +50,13 @@ class TapasBridge extends FeedExpander
 
     protected function parseItem(array $item): array
     {
-//        $namespaces = $feedItem->getNamespaces(true);
-//        if (isset($namespaces['content'])) {
-//            $description = $feedItem->children($namespaces['content']);
-//            if (isset($description->encoded)) {
-//                $item['content'] = (string)$description->encoded;
-//            }
-//        }
+        //        $namespaces = $feedItem->getNamespaces(true);
+        //        if (isset($namespaces['content'])) {
+        //            $description = $feedItem->children($namespaces['content']);
+        //            if (isset($description->encoded)) {
+        //                $item['content'] = (string)$description->encoded;
+        //            }
+        //        }
 
         $item['content'] ??= '';
         if ($this->getInput('extend_content')) {

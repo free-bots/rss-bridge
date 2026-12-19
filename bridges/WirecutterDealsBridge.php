@@ -3,9 +3,13 @@
 class WirecutterDealsBridge extends BridgeAbstract
 {
     const NAME = 'Wirecutter Deals';
+
     const URI = 'https://www.nytimes.com/wirecutter/deals/';
+
     const DESCRIPTION = 'Deals from The Wirecutter';
+
     const MAINTAINER = 'Vynce';
+
     const CACHE_TIMEOUT = 900; // 15 minutes
 
     public function collectData(): void
@@ -95,7 +99,7 @@ class WirecutterDealsBridge extends BridgeAbstract
         $content .= "<p><strong>\${$deal->price}</strong> <del>\${$deal->streetPrice}</del></p>";
 
         foreach ($deal->buyButtons as $buy) {
-            $content .= "<p>Buy from <a href=\"{$buy->url}\">$buy->merchant</a>";
+            $content .= "<p>Buy from <a href=\"{$buy->url}\">{$buy->merchant}</a>";
             if ($buy->promo->effect) {
                 $content .= " {$buy->promo->effect}";
             }

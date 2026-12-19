@@ -3,8 +3,11 @@
 class KilledbyMicrosoftBridge extends BridgeAbstract
 {
     const NAME = 'Killed by Microsoft';
+
     const URI = 'https://killedbymicrosoft.info';
+
     const DESCRIPTION = 'Lists recently discontinued Microsoft products';
+
     const MAINTAINER = 'tillcash';
 
     public function collectData(): void
@@ -16,7 +19,7 @@ class KilledbyMicrosoftBridge extends BridgeAbstract
         $discontinuedServices = json_decode($json, true);
 
         // Sort the array based on dateClose in descending order
-        usort($discontinuedServices, fn(array $a, array $b): int => strtotime($b['dateClose']) - strtotime($a['dateClose']));
+        usort($discontinuedServices, fn (array $a, array $b): int => strtotime($b['dateClose']) - strtotime($a['dateClose']));
 
         // Slice the array to limit the number of items processed
         $discontinuedServices = array_slice($discontinuedServices, 0, 15);
@@ -42,7 +45,7 @@ class KilledbyMicrosoftBridge extends BridgeAbstract
                 'title' => $title,
                 'uid' => $service['slug'],
                 'uri' => $service['link'],
-                'content' => $content
+                'content' => $content,
             ];
         }
     }

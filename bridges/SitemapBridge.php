@@ -3,9 +3,13 @@
 class SitemapBridge extends CssSelectorBridge
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'Sitemap';
+
     const URI = 'https://github.com/RSS-Bridge/rss-bridge/';
+
     const DESCRIPTION = 'Convert any site to RSS feed using SEO Sitemap and CSS selectors (Advanced Users)';
+
     const PARAMETERS = [
         [
             'home_page' => [
@@ -15,13 +19,13 @@ class SitemapBridge extends CssSelectorBridge
                     The URL specified here determines the feed title and URL.
                     EOT,
                 'exampleValue' => 'https://example.com/blog/',
-                'required' => true
+                'required' => true,
             ],
             'url_pattern' => [
                 'name' => 'Pattern for site URLs to take in feed',
                 'title' => 'Select items by applying a regular expression on their URL',
                 'exampleValue' => 'https://example.com/article/.*',
-                'required' => true
+                'required' => true,
             ],
             'content_selector' => [
                 'name' => 'Selector for each article content',
@@ -30,7 +34,7 @@ class SitemapBridge extends CssSelectorBridge
                     Everything inside that element becomes feed item content.
                     EOT,
                 'exampleValue' => 'article.content',
-                'required' => true
+                'required' => true,
             ],
             'content_cleanup' => [
                 'name' => '[Optional] Content cleanup: List of items to remove',
@@ -63,8 +67,8 @@ class SitemapBridge extends CssSelectorBridge
                 'title' => 'Insert article main image on top of article contents.',
                 'type' => 'checkbox',
             ],
-            'limit' => self::LIMIT
-        ]
+            'limit' => self::LIMIT,
+        ],
     ];
 
     public function collectData(): void
@@ -81,7 +85,7 @@ class SitemapBridge extends CssSelectorBridge
 
         $this->feedName = $this->titleCleanup($this->getPageTitle($this->homepageUrl), $title_cleanup);
         $sitemap_url = empty($site_map) ? $this->homepageUrl : $site_map;
-        $sitemap_xml = $this->getSitemapXml($sitemap_url, !empty($site_map));
+        $sitemap_xml = $this->getSitemapXml($sitemap_url, ! empty($site_map));
         $links = $this->sitemapXmlToList($sitemap_xml, $url_pattern, empty($limit) ? 10 : $limit);
 
         if ($links === [] && empty($this->sitemapXmlToList($sitemap_xml))) {
@@ -108,12 +112,12 @@ class SitemapBridge extends CssSelectorBridge
      */
     protected function getSitemapXml(&$url, $is_site_map = false)
     {
-        if (!$is_site_map) {
+        if (! $is_site_map) {
             $robots_txt = getSimpleHTMLDOM(urljoin($url, '/robots.txt'))->outertext;
             preg_match('/Sitemap: ([^ ]+)/', $robots_txt, $matches);
             if (empty($matches)) {
                 $sitemap = getSimpleHTMLDOM(urljoin($url, '/sitemap.xml'));
-                if (!empty($sitemap->find('urlset, sitemap'))) {
+                if (! empty($sitemap->find('urlset, sitemap'))) {
                     $url = urljoin($url, '/sitemap.xml');
                     return $sitemap;
                 }
@@ -138,7 +142,7 @@ class SitemapBridge extends CssSelectorBridge
 
         foreach ($sitemap->find('sitemap') as $nested_sitemap) {
             $url = $nested_sitemap->find('loc');
-            if (!empty($url)) {
+            if (! empty($url)) {
                 $url = trim($url[0]->plaintext);
                 if (str_ends_with(strtolower($url), '.xml')) {
                     $nested_sitemap_xml = $this->getSitemapXml($url, true);
@@ -148,14 +152,14 @@ class SitemapBridge extends CssSelectorBridge
             }
         }
 
-        if (!empty($url_pattern)) {
+        if (! empty($url_pattern)) {
             $url_pattern = str_replace('/', '\/', $url_pattern);
         }
 
         foreach ($sitemap->find('url') as $item) {
             $url = $item->find('loc');
             $lastmod = $item->find('lastmod');
-            if (!empty($url) && !empty($lastmod)) {
+            if (! empty($url) && ! empty($lastmod)) {
                 $url = trim($url[0]->plaintext);
                 $lastmod = trim($lastmod[0]->plaintext);
                 $timestamp = strtotime($lastmod);

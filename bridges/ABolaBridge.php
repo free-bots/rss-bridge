@@ -3,10 +3,15 @@
 class ABolaBridge extends BridgeAbstract
 {
     const NAME = 'A Bola';
+
     const URI = 'https://abola.pt/';
+
     const DESCRIPTION = 'Returns news from the Portuguese sports newspaper A BOLA.PT';
+
     const MAINTAINER = 'rmscoelho';
+
     const CACHE_TIMEOUT = 3600;
+
     const PARAMETERS = [
         [
             'feed' => [
@@ -39,9 +44,9 @@ class ABolaBridge extends BridgeAbstract
                     'Mercado' => 'Mercado',
                     'Modalidades' => 'Modalidades/Noticias',
                     'Motores' => 'Motores/Noticias',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     public function getIcon(): string
@@ -51,7 +56,7 @@ class ABolaBridge extends BridgeAbstract
 
     public function getName(): string
     {
-        return !is_null($this->getKey('feed')) ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
+        return $this->getKey('feed') !== null ? self::NAME . ' | ' . $this->getKey('feed') : self::NAME;
     }
 
     public function getURI(): string
@@ -68,12 +73,12 @@ class ABolaBridge extends BridgeAbstract
         } else {
             $dom = $dom->find('div#body_NoticiasMercado_upNoticiasTodas', 0);
         }
-        if (!$dom) {
+        if (! $dom) {
             throw new \Exception(sprintf('Unable to find css selector on `%s`', $url));
         }
         $dom = defaultLinkTo($dom, $this->getURI());
         foreach ($dom->find('div.media') as $key => $article) {
-            //Get thumbnail
+            // Get thumbnail
             $image = $article->find('.media-img', 0)->style;
             $image = preg_replace('/background-image: url\(/i', '', $image);
             $image = substr_replace($image, '', -4);
@@ -85,13 +90,13 @@ class ABolaBridge extends BridgeAbstract
             $image = 'https://' . $image;
             $image = preg_replace('/ptimg/', 'pt/img', $image);
             $image = preg_replace('/\/\/bola/', 'www.abola', $image);
-            //Timestamp
+            // Timestamp
             $date = date('Y/m/d');
-            if (!is_null($article->find("span#body_Todas1_rptNoticiasTodas_lblData_$key", 0))) {
-                $date = $article->find("span#body_Todas1_rptNoticiasTodas_lblData_$key", 0)->plaintext;
+            if ($article->find("span#body_Todas1_rptNoticiasTodas_lblData_{$key}", 0) !== null) {
+                $date = $article->find("span#body_Todas1_rptNoticiasTodas_lblData_{$key}", 0)->plaintext;
                 $date = preg_replace('/\./', '/', $date);
             }
-            $time = $article->find("span#body_Todas1_rptNoticiasTodas_lblHora_$key", 0)->plaintext;
+            $time = $article->find("span#body_Todas1_rptNoticiasTodas_lblHora_{$key}", 0)->plaintext;
             $date = explode('/', $date);
             $time = explode(':', $time);
             $year = $date[0];
@@ -100,7 +105,7 @@ class ABolaBridge extends BridgeAbstract
             $hour = $time[0];
             $minute = $time[1];
             $timestamp = mktime((int) $hour, (int) $minute, 0, (int) $month, (int) $day, (int) $year);
-            //Content
+            // Content
             $image = '<img src="' . $image . '" alt="' . $article->find('h4 span', 0)->plaintext . '" />';
             $description = '<p>' . $article->find('.media-texto > span', 0)->plaintext . '</p>';
             $content = $image . '</br>' . $description;

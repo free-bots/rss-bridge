@@ -3,9 +3,13 @@
 class KemonoBridge extends BridgeAbstract
 {
     const NAME = 'Kemono';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://kemono.cr/';
+
     const DESCRIPTION = 'Returns posts from Kemono and Coomer.';
+
     const PARAMETERS = [[
         'service' => [
             'name' => 'Content service',
@@ -23,7 +27,7 @@ class KemonoBridge extends BridgeAbstract
                 'OnlyFans' => 'onlyfans',
                 'Fansly' => 'fansly',
                 'CandFans' => 'candfans',
-            ]
+            ],
         ],
         'user' => [
             'name' => 'User ID/Name',
@@ -54,22 +58,22 @@ class KemonoBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    private function getJson(string $endpoint)
+    private function getJson(string $endpoint): mixed
     {
         $api = $this->baseURI() . 'api/v1/' . $this->getInput('service');
-        $header = [ 'Accept: text/css' ]; // Required by API
+        $header = ['Accept: text/css']; // Required by API
 
-        $api_response = getContents("$api$endpoint", $header);
+        $api_response = getContents("{$api}{$endpoint}", $header);
         return Json::decode($api_response);
     }
 
     public function collectData(): void
     {
         $user = '/user/' . $this->getInput('user');
-        $profile = $this->getJson("$user/profile");
+        $profile = $this->getJson("{$user}/profile");
         $this->author = ucfirst($profile['name']);
 
-        $json = $this->getJson("$user/posts?q=" . urlencode($this->getInput('q')));
+        $json = $this->getJson("{$user}/posts?q=" . urlencode($this->getInput('q')));
         $elements = array_slice($json, 0, $this->getInput('limit'));
 
         foreach ($elements as $element) {

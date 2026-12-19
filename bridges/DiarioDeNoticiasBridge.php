@@ -3,17 +3,21 @@
 class DiarioDeNoticiasBridge extends BridgeAbstract
 {
     const NAME = 'Diário de Notícias (PT)';
+
     const URI = 'https://dn.pt';
+
     const DESCRIPTION = 'Diário de Notícias (DN.PT)';
+
     const MAINTAINER = 'somini';
+
     const PARAMETERS = [
         'Tag' => [
             'n' => [
                 'name' => 'Tag Name',
                 'required' => true,
                 'exampleValue' => 'rogerio-casanova',
-            ]
-        ]
+            ],
+        ],
     ];
 
     const MONPT = [

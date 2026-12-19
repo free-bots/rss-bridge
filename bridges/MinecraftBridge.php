@@ -5,9 +5,13 @@ declare(strict_types=1);
 class MinecraftBridge extends BridgeAbstract
 {
     const NAME = 'Minecraft';
+
     const URI = 'https://www.minecraft.net';
+
     const DESCRIPTION = 'Catch up on the latest Minecraft articles';
+
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'category' => [
@@ -21,8 +25,8 @@ class MinecraftBridge extends BridgeAbstract
                 ],
                 'title' => 'Choose article category',
                 'defaultValue' => 'all',
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function getIcon(): string
@@ -50,8 +54,8 @@ class MinecraftBridge extends BridgeAbstract
             $imageUrl = $article->image;
 
             /* All posts have this article-page tag. Removing it. */
-            $tags = array_filter($article->tags, fn($value): bool => $value !== 'article-page');
-            $tags = array_map([$this, 'normalizeTags'], $tags);
+            $tags = array_filter($article->tags, fn ($value): bool => $value !== 'article-page');
+            $tags = array_map($this->normalizeTags(...), $tags);
 
             $this->items[] = [
                 'title' => trim($article->title),
@@ -65,6 +69,7 @@ class MinecraftBridge extends BridgeAbstract
             ];
         }
     }
+
     /**
      * For compatibility for tags from before 2026-02-12
      */

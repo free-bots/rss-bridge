@@ -20,7 +20,7 @@ class HttpException extends \Exception
         $this->response = $response ?? new Response('', 0);
     }
 
-    public static function fromResponse(Response $response, string $url): HttpException
+    public static function fromResponse(Response $response, string $url): self
     {
         $message = sprintf(
             '%s resulted in %s %s',
@@ -31,7 +31,7 @@ class HttpException extends \Exception
         if (CloudFlareException::isCloudFlareResponse($response)) {
             return new CloudFlareException($message, $response->getCode(), $response);
         }
-        return new HttpException(trim($message), $response->getCode(), $response);
+        return new self(trim($message), $response->getCode(), $response);
     }
 }
 
@@ -199,12 +199,7 @@ final class CurlHttpClient implements HttpClient
         }
 
         $statusCode = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        if (PHP_VERSION_ID >= 80000) {
-            unset($ch);
-        } else {
-            // TODO: remove after PHP minimum version >= 8
-            curl_close($ch);
-        }
+        unset($ch);
         return new Response($body, $statusCode, $responseHeaders);
     }
 }
@@ -212,7 +207,9 @@ final class CurlHttpClient implements HttpClient
 final class Request
 {
     private array $get;
+
     private array $server;
+
     private array $attributes;
 
     private function __construct()
@@ -305,10 +302,13 @@ final class Response
         '502' => 'Bad Gateway',
         '503' => 'Service Unavailable',
         '504' => 'Gateway Timeout',
-        '505' => 'HTTP Version Not Supported'
+        '505' => 'HTTP Version Not Supported',
     ];
+
     private string $body;
-    private int $code;
+
+    private readonly int $code;
+
     private array $headers = [];
 
     public function __construct(
@@ -367,7 +367,7 @@ final class Response
     {
         $name = mb_strtolower($name);
         $header = $this->headers[$name] ?? null;
-        if (!$header) {
+        if (! $header) {
             return null;
         }
         if ($all) {

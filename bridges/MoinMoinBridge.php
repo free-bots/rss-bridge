@@ -3,9 +3,13 @@
 class MoinMoinBridge extends BridgeAbstract
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'MoinMoin';
+
     const URI = 'https://moinmo.in';
+
     const DESCRIPTION = 'Generates feeds for pages of a MoinMoin (compatible) wiki';
+
     const PARAMETERS = [
         [
             'source' => [
@@ -13,7 +17,7 @@ class MoinMoinBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert wiki page URI (e.g.: https://moinmo.in/MoinMoin)',
-                'exampleValue' => 'https://moinmo.in/MoinMoin'
+                'exampleValue' => 'https://moinmo.in/MoinMoin',
             ],
             'separator' => [
                 'name' => 'Separator',
@@ -26,15 +30,15 @@ class MoinMoinBridge extends BridgeAbstract
                     'Header (h2)' => 'h2',
                     'Header (h3)' => 'h3',
                     'List element (li)' => 'li',
-                    'Anchor (a)' => 'a'
-                ]
+                    'Anchor (a)' => 'a',
+                ],
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => false,
                 'title' => 'Number of items to return (from top)',
-                'defaultValue' => -1
+                'defaultValue' => -1,
             ],
             'content' => [
                 'name' => 'Content',
@@ -45,10 +49,10 @@ class MoinMoinBridge extends BridgeAbstract
                 'values' => [
                     'By separator' => 'separator',
                     'Follow link (only for anchor)' => 'follow',
-                    'None' => 'none'
-                ]
-            ]
-        ]
+                    'None' => 'none',
+                ],
+            ],
+        ],
     ];
 
     private string $title = '';
@@ -121,10 +125,10 @@ class MoinMoinBridge extends BridgeAbstract
                     $item['content'] = $this->cleanArticle($section[2]);
             }
 
-            if (!is_null($author)) {
+            if ($author !== null) {
                 $item['author'] = $author;
             }
-            if (!is_null($timestamp)) {
+            if ($timestamp !== null) {
                 $item['timestamp'] = $timestamp;
             }
             $item['title'] = strip_tags($section[1]);
@@ -176,7 +180,7 @@ class MoinMoinBridge extends BridgeAbstract
                 "\<{$this->getInput('separator')}.+?(?=\>)\>",
                 "(.+?)(?=\<\/{$this->getInput('separator')}\>)",
                 "\<\/{$this->getInput('separator')}\>",
-                "(.+?)((?=\<{$this->getInput('separator')})|(?=\<div\sid=\"pagebottom\")){1}"
+                "(.+?)((?=\<{$this->getInput('separator')})|(?=\<div\sid=\"pagebottom\")){1}",
             ]
         );
 
@@ -193,8 +197,8 @@ class MoinMoinBridge extends BridgeAbstract
                 [
                     $content,
                     $html->find('title', 0)->innertext,
-                    $content
-                ]
+                    $content,
+                ],
             ];
         }
 
@@ -210,13 +214,13 @@ class MoinMoinBridge extends BridgeAbstract
 
         // For IDs
         $anchor = $html->find($this->getInput('separator') . '[id=]', 0);
-        if (!is_null($anchor)) {
+        if ($anchor !== null) {
             return $this->getInput('source') . '#' . $anchor->id;
         }
 
         // For actual anchors
         $anchor = $html->find($this->getInput('separator') . '[href=]', 0);
-        if (!is_null($anchor)) {
+        if ($anchor !== null) {
             return $anchor->href;
         }
 
@@ -238,11 +242,11 @@ class MoinMoinBridge extends BridgeAbstract
         */
         $pageinfo = $html->find('[id="pageinfo"]', 0);
 
-        if (is_null($pageinfo)) {
+        if ($pageinfo === null) {
             return null;
         }
         $author = $pageinfo->find('[title=]', 0);
-        if (is_null($author)) {
+        if ($author === null) {
             return null;
         }
         return trim(explode('@', $author->title)[0]);
@@ -253,12 +257,12 @@ class MoinMoinBridge extends BridgeAbstract
      *
      * Notice: Some pages don't provide this information
      */
-    private function findTimestamp(?\simple_html_dom $html)
+    private function findTimestamp(?\simple_html_dom $html): int|false|null
     {
         // See example of findAuthor()
         $pageinfo = $html->find('[id="pageinfo"]', 0);
 
-        if (is_null($pageinfo)) {
+        if ($pageinfo === null) {
             return null;
         }
         $matches = [];
@@ -283,7 +287,7 @@ class MoinMoinBridge extends BridgeAbstract
                     break;
                 case '#': // it's an ID
                 default: // probably something like ? or &, skip empty ones
-                    if (!isset($anchor->href)) {
+                    if (! isset($anchor->href)) {
                         break;
                     }
                     $anchor->href = $source . $anchor->href;
@@ -299,7 +303,7 @@ class MoinMoinBridge extends BridgeAbstract
      */
     private function followAnchor($anchor): ?\simple_html_dom
     {
-        if (strpos($anchor, $this->findDomain($this->getInput('source'))) === false) {
+        if (! str_contains($anchor, $this->findDomain($this->getInput('source')))) {
             return null;
         }
 
@@ -321,7 +325,7 @@ class MoinMoinBridge extends BridgeAbstract
     /* This function is a copy from CNETBridge */
     private function stripWithDelimiters($string, string $start, string $end)
     {
-        while (strpos($string, $start) !== false) {
+        while (str_contains($string, $start)) {
             $section_to_remove = substr($string, strpos($string, $start));
             $section_to_remove = substr($section_to_remove, 0, strpos($section_to_remove, $end) + strlen($end));
             $string = str_replace($section_to_remove, '', $string);

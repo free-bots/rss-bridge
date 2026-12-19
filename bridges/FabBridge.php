@@ -3,9 +3,13 @@
 class FabBridge extends BridgeAbstract
 {
     const NAME = 'Epic Games Fab.com';
+
     const URI = 'https://www.fab.com';
+
     const DESCRIPTION = 'Limited-Time Free Game Engine Assets';
+
     const MAINTAINER = 'thefranke';
+
     const CACHE_TIMEOUT = 86400;
 
     public function collectData(): void
@@ -17,7 +21,7 @@ class FabBridge extends BridgeAbstract
             'Accept: application/json, text/plain, */*',
             'Accept-Language: en',
             'Accept-Encoding: gzip, deflate, br, zstd',
-            'Referer: ' . static::URI
+            'Referer: ' . static::URI,
         ];
 
         $json = getContents($url, $header);

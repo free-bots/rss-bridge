@@ -3,8 +3,11 @@
 class Releases3DSBridge extends BridgeAbstract
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = '3DS Scene Releases';
+
     const URI = 'http://3dsdb.com/';
+
     const CACHE_TIMEOUT = 10800; // 3h
     const DESCRIPTION = 'Returns the newest scene releases for Nintendo 3DS.';
 
@@ -23,7 +26,7 @@ class Releases3DSBridge extends BridgeAbstract
                 break;
             }
 
-            if (strpos($element, '</release>') === false) {
+            if (! str_contains($element, '</release>')) {
                 continue;
             }
 
@@ -47,7 +50,7 @@ class Releases3DSBridge extends BridgeAbstract
             $type = extractFromDelimiters($element, '<type>', '</type>');
             $card = extractFromDelimiters($element, '<card>', '</card>');
 
-            //Main section : Release description from 3DS database
+            // Main section : Release description from 3DS database
             $releaseDescription = '<h3>Release Details</h3><b>Release ID: </b>' . $id
             . '<br /><b>Game Name: </b>' . $name
             . '<br /><b>Publisher: </b>' . $publisher
@@ -65,7 +68,7 @@ class Releases3DSBridge extends BridgeAbstract
             . '<br /><b>Card: </b>' . $this->cardToString($card)
             . '<br />';
 
-            //Build search links section to facilitate release search using search engines
+            // Build search links section to facilitate release search using search engines
             $releaseNameEncoded = urlencode(str_replace(' ', '+', $releasename));
             $searchLinkGoogle = 'https://google.com/?q=' . $releaseNameEncoded;
             $searchLinkDuckDuckGo = 'https://duckduckgo.com/?q=' . $releaseNameEncoded;
@@ -78,12 +81,12 @@ class Releases3DSBridge extends BridgeAbstract
             . $searchLinkQwant
             . '">Search using Qwant</a></li></ul>';
 
-            //Build and add final item with the above three sections
+            // Build and add final item with the above three sections
             $item = [];
             $item['title'] = $name;
             $item['author'] = $publisher;
-            //$item['timestamp'] = $ignDate;
-            //$item['enclosures'] = [$ignCoverArt];
+            // $item['timestamp'] = $ignDate;
+            // $item['enclosures'] = [$ignCoverArt];
             $item['uri'] = $searchLinkDuckDuckGo;
             $item['content'] = $releaseDescription . $releaseSearchLinks;
             $this->items[] = $item;
@@ -91,7 +94,7 @@ class Releases3DSBridge extends BridgeAbstract
         }
     }
 
-    private function typeToString($type): string
+    private function typeToString(string|false $type): string
     {
         switch ($type) {
             case 1:
@@ -103,7 +106,7 @@ class Releases3DSBridge extends BridgeAbstract
         }
     }
 
-    private function cardToString($card): string
+    private function cardToString(string|false $card): string
     {
         switch ($card) {
             case 1:

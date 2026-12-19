@@ -3,9 +3,13 @@
 class MixCloudBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Alexis CHEMEL';
+
     const NAME = 'MixCloud';
+
     const URI = 'https://www.mixcloud.com';
+
     const API_URI = 'https://api.mixcloud.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns latest musics on user stream';
 
@@ -14,12 +18,12 @@ class MixCloudBridge extends BridgeAbstract
             'name' => 'username',
             'required' => true,
             'exampleValue' => 'DJJazzyJeff',
-        ]
+        ],
     ]];
 
     public function getName()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return 'MixCloud - ' . $this->getInput('u');
         }
 
@@ -32,7 +36,7 @@ class MixCloudBridge extends BridgeAbstract
      */
     private static function compareDate(array $stream1, array $stream2): int
     {
-        return (strtotime($stream1['timestamp']) < strtotime($stream2['timestamp']) ? 1 : -1);
+        return strtotime($stream1['timestamp']) < strtotime($stream2['timestamp']) ? 1 : -1;
     }
 
     public function collectData(): void

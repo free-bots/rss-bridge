@@ -3,13 +3,16 @@
 class XPathBridge extends XPathAbstract
 {
     const NAME = 'XPathBridge';
+
     const URI = 'https://github.com/rss-bridge/rss-bridge';
+
     const DESCRIPTION
         = 'Parse any webpage using <a href="https://devhints.io/xpath" target="_blank">XPath expressions</a>';
+
     const MAINTAINER = 'Niehztog';
+
     const PARAMETERS = [
         '' => [
-
             'url' => [
                 'name' => 'Enter web page URL',
                 'title' => <<<'EOL'
@@ -19,7 +22,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => 'https://hackaday.com/blog/',
                 'defaultValue' => 'https://hackaday.com/blog/',
-                'required' => true
+                'required' => true,
             ],
 
             'item' => [
@@ -33,7 +36,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => '//article[contains(@class, "type-post")]',
                 'defaultValue' => '//article[contains(@class, "type-post")]',
-                'required' => true
+                'required' => true,
             ],
 
             'title' => [
@@ -46,7 +49,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => './/h1[@class="entry-title"]',
                 'defaultValue' => './/h1[@class="entry-title"]',
-                'required' => true
+                'required' => true,
             ],
 
             'content' => [
@@ -60,7 +63,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => './/div[@class="entry-content"]',
                 'defaultValue' => './/div[@class="entry-content"]',
-                'required' => false
+                'required' => false,
             ],
 
             'raw_content' => [
@@ -71,7 +74,7 @@ EOL,
                 EOL,
                 'type' => 'checkbox',
                 'defaultValue' => false,
-                'required' => false
+                'required' => false,
             ],
 
             'uri' => [
@@ -86,7 +89,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => './/a[@rel="bookmark"]/@href',
                 'defaultValue' => './/a[@rel="bookmark"]/@href',
-                'required' => false
+                'required' => false,
             ],
 
             'author' => [
@@ -98,7 +101,7 @@ followed by two forward slashes, referring to any descendant nodes of
 the article item node.
 EOL,
                 'type' => 'text',
-                'required' => false
+                'required' => false,
             ],
 
             'timestamp' => [
@@ -113,7 +116,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => './/span[@class="entry-date"]',
                 'defaultValue' => './/span[@class="entry-date"]',
-                'required' => false
+                'required' => false,
             ],
 
             'enclosures' => [
@@ -128,7 +131,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => './/img/@src',
                 'defaultValue' => './/img/@src',
-                'required' => false
+                'required' => false,
             ],
 
             'categories' => [
@@ -145,7 +148,7 @@ EOL,
                 'type' => 'text',
                 'exampleValue' => './/a[@rel="category tag"]',
                 'defaultValue' => './/a[@rel="category tag"]',
-                'required' => false
+                'required' => false,
             ],
 
             'fix_encoding' => [
@@ -157,10 +160,9 @@ function on all extracted texts. Try this in case you see "broken" or
 or any other non-ascii characters.
 EOL,
                 'type' => 'checkbox',
-                'required' => false
+                'required' => false,
             ],
-
-        ]
+        ],
     ];
 
     /**
@@ -254,14 +256,13 @@ EOL,
 
     /**
      * Fixes URL encoding issues in input URL's
-     * @return string|string[]
      */
-    private function encodeUri($uri)
+    private function encodeUri($uri): string
     {
         $uri ??= '';
         if (
-            strpos($uri, 'https%3A%2F%2F') === 0
-            || strpos($uri, 'http%3A%2F%2F') === 0
+            str_starts_with($uri, 'https%3A%2F%2F')
+            || str_starts_with($uri, 'http%3A%2F%2F')
         ) {
             $uri = urldecode($uri);
         }

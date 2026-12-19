@@ -3,10 +3,14 @@
 class CentreFranceBridge extends BridgeAbstract
 {
     const NAME = 'Centre France Newspapers';
+
     const URI = 'https://www.centrefrance.com/';
+
     const DESCRIPTION = 'Common bridge for all Centre France group newspapers.';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const MAINTAINER = 'quent1';
+
     const PARAMETERS = [
         'global' => [
             'newspaper' => [
@@ -21,21 +25,21 @@ class CentreFranceBridge extends BridgeAbstract
                     "L'Écho Républicain" => 'lechorepublicain.fr',
                     'Le Journal du Centre' => 'lejdc.fr',
                     "L'Éveil de la Haute-Loire" => 'leveil.fr',
-                    'Le Pays' => 'le-pays.fr'
-                ]
+                    'Le Pays' => 'le-pays.fr',
+                ],
             ],
             'remove-reserved-for-subscribers-articles' => [
                 'name' => 'Remove reserved for subscribers articles',
                 'type' => 'checkbox',
-                'title' => 'Filter out articles that are only available to subscribers'
+                'title' => 'Filter out articles that are only available to subscribers',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'title' => 'How many articles to fetch. 0 to disable.',
                 'required' => true,
-                'defaultValue' => 15
-            ]
+                'defaultValue' => 15,
+            ],
         ],
         'Local news' => [
             'locality-slug' => [
@@ -43,23 +47,33 @@ class CentreFranceBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => false,
                 'title' => 'Fetch articles for a specific locality. If not set, headlines from the front page will be used instead.',
-                'exampleValue' => 'moulins-03000'
+                'exampleValue' => 'moulins-03000',
             ],
-        ]
+        ],
     ];
 
     /**
      * @var array<string, int>
      */
     private static array $monthNumberByFrenchName = [
-        'janvier' => 1, 'février' => 2, 'mars' => 3, 'avril' => 4, 'mai' => 5, 'juin' => 6, 'juillet' => 7,
-        'août' => 8, 'septembre' => 9, 'octobre' => 10, 'novembre' => 11, 'décembre' => 12
+        'janvier' => 1,
+        'février' => 2,
+        'mars' => 3,
+        'avril' => 4,
+        'mai' => 5,
+        'juin' => 6,
+        'juillet' => 7,
+        'août' => 8,
+        'septembre' => 9,
+        'octobre' => 10,
+        'novembre' => 11,
+        'décembre' => 12,
     ];
 
     public function collectData(): void
     {
         $value = $this->getInput('limit');
-        if (is_numeric($value) && (int)$value >= 0) {
+        if (is_numeric($value) && (int) $value >= 0) {
             $limit = $value;
         } else {
             $limit = static::PARAMETERS['global']['limit']['defaultValue'];
@@ -86,7 +100,7 @@ class CentreFranceBridge extends BridgeAbstract
             }
 
             // If news are filtered for a specific locality, filter out article for other localities
-            if ($localitySlug !== '' && !str_contains($articleURI, $localitySlug)) {
+            if ($localitySlug !== '' && ! str_contains($articleURI, $localitySlug)) {
                 continue;
             }
 
@@ -121,7 +135,7 @@ class CentreFranceBridge extends BridgeAbstract
             $item = [
                 'title' => $articleTitle,
                 'uri' => $articleFullURI,
-                ...$this->collectArticleData($articleFullURI)
+                ...$this->collectArticleData($articleFullURI),
             ];
             $this->items[] = $item;
 
@@ -174,7 +188,7 @@ class CentreFranceBridge extends BridgeAbstract
             $item['content'] = $articleContent->innertext;
         }
 
-        $articleIllustration  = $html->find('#content>div.flex+div.grid section>figure>img');
+        $articleIllustration = $html->find('#content>div.flex+div.grid section>figure>img');
         if (is_array($articleIllustration) && count($articleIllustration) === 1) {
             $item['enclosures'][] = $articleIllustration[0]->getAttribute('src');
         }
@@ -225,13 +239,13 @@ class CentreFranceBridge extends BridgeAbstract
         }
 
         $newspaperNameByDomain = array_flip(self::PARAMETERS['global']['newspaper']['values']);
-        if (!isset($newspaperNameByDomain[$this->getInput('newspaper')])) {
+        if (! isset($newspaperNameByDomain[$this->getInput('newspaper')])) {
             return static::NAME;
         }
 
         $completeTitle = $newspaperNameByDomain[$this->getInput('newspaper')];
 
-        if (!empty($this->getInput('locality-slug'))) {
+        if (! empty($this->getInput('locality-slug'))) {
             $localityName = explode('-', $this->getInput('locality-slug'));
             array_pop($localityName);
             $completeTitle .= ' ' . ucfirst(implode('-', $localityName));
@@ -258,13 +272,13 @@ class CentreFranceBridge extends BridgeAbstract
             return null;
         }
 
-        if (!in_array($urlMatches[3], self::PARAMETERS['global']['newspaper']['values'], true)) {
+        if (! in_array($urlMatches[3], self::PARAMETERS['global']['newspaper']['values'], true)) {
             return null;
         }
 
         return [
             'newspaper' => $urlMatches[3],
-            'locality-slug' => empty($urlMatches[5]) ? null : $urlMatches[5]
+            'locality-slug' => empty($urlMatches[5]) ? null : $urlMatches[5],
         ];
     }
 }

@@ -3,12 +3,17 @@
 class DesoutterBridge extends BridgeAbstract
 {
     const CATEGORY_NEWS = 'News & Events';
+
     const CATEGORY_INDUSTRY = 'Industry 4.0 News';
 
     const NAME = 'Desoutter';
+
     const URI = 'https://www.desouttertools.com';
+
     const DESCRIPTION = 'Returns feeds for news from Desoutter';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 86400; // 24 hours
 
     const PARAMETERS = [
@@ -19,47 +24,27 @@ class DesoutterBridge extends BridgeAbstract
                 'title' => 'Select your language',
                 'defaultValue' => 'https://www.desouttertools.com/about-desoutter/news-events',
                 'values' => [
-                    'Corporate'
-                    => 'https://www.desouttertools.com/about-desoutter/news-events',
-                    'Česko'
-                    => 'https://www.desouttertools.cz/o-desoutter/aktuality-udalsoti',
-                    'Deutschland'
-                    => 'https://www.desoutter.de/ueber-desoutter/news-events',
-                    'España'
-                    => 'https://www.desouttertools.es/sobre-desoutter/noticias-eventos',
-                    'México'
-                    => 'https://www.desouttertools.mx/acerca-desoutter/noticias-eventos',
-                    'France'
-                    => 'https://www.desouttertools.fr/a-propos-de-desoutter/actualites-evenements',
-                    'Magyarország'
-                    => 'https://www.desouttertools.hu/a-desoutter-vallalatrol/hirek-esemenyek',
-                    'Italia'
-                    => 'https://www.desouttertools.it/su-desoutter/news-eventi',
-                    '日本'
-                    => 'https://www.desouttertools.jp/desotanituite/niyusu-ibento',
-                    '대한민국'
-                    => 'https://www.desouttertools.co.kr/desoteoe-daehaeseo/nyuseu-mic-ibenteu',
-                    'Polska'
-                    => 'https://www.desouttertools.pl/o-desoutter/aktualnosci-wydarzenia',
-                    'Brasil'
-                    => 'https://www.desouttertools.com.br/sobre-desoutter/noti%C2%ADcias-eventos',
-                    'Portugal'
-                    => 'https://www.desouttertools.pt/sobre-desoutter/notIcias-eventos',
-                    'România'
-                    => 'https://www.desouttertools.ro/despre-desoutter/noutati-evenimente',
-                    'Российская Федерация'
-                    => 'https://www.desouttertools.com.ru/o-desoutter/novosti-mieropriiatiia',
-                    'Slovensko'
-                    => 'https://www.desouttertools.sk/o-spolocnosti-desoutter/novinky-udalosti',
-                    'Slovenija'
-                    => 'https://www.desouttertools.si/o-druzbi-desoutter/novice-dogodki',
-                    'Sverige'
-                    => 'https://www.desouttertools.se/om-desoutter/nyheter-evenemang',
-                    'Türkiye'
-                    => 'https://www.desoutter.com.tr/desoutter-hakkinda/haberler-etkinlikler',
-                    '中国'
-                    => 'https://www.desouttertools.com.cn/guan-yu-ma-tou/xin-wen-he-huo-dong',
-                ]
+                    'Corporate' => 'https://www.desouttertools.com/about-desoutter/news-events',
+                    'Česko' => 'https://www.desouttertools.cz/o-desoutter/aktuality-udalsoti',
+                    'Deutschland' => 'https://www.desoutter.de/ueber-desoutter/news-events',
+                    'España' => 'https://www.desouttertools.es/sobre-desoutter/noticias-eventos',
+                    'México' => 'https://www.desouttertools.mx/acerca-desoutter/noticias-eventos',
+                    'France' => 'https://www.desouttertools.fr/a-propos-de-desoutter/actualites-evenements',
+                    'Magyarország' => 'https://www.desouttertools.hu/a-desoutter-vallalatrol/hirek-esemenyek',
+                    'Italia' => 'https://www.desouttertools.it/su-desoutter/news-eventi',
+                    '日本' => 'https://www.desouttertools.jp/desotanituite/niyusu-ibento',
+                    '대한민국' => 'https://www.desouttertools.co.kr/desoteoe-daehaeseo/nyuseu-mic-ibenteu',
+                    'Polska' => 'https://www.desouttertools.pl/o-desoutter/aktualnosci-wydarzenia',
+                    'Brasil' => 'https://www.desouttertools.com.br/sobre-desoutter/noti%C2%ADcias-eventos',
+                    'Portugal' => 'https://www.desouttertools.pt/sobre-desoutter/notIcias-eventos',
+                    'România' => 'https://www.desouttertools.ro/despre-desoutter/noutati-evenimente',
+                    'Российская Федерация' => 'https://www.desouttertools.com.ru/o-desoutter/novosti-mieropriiatiia',
+                    'Slovensko' => 'https://www.desouttertools.sk/o-spolocnosti-desoutter/novinky-udalosti',
+                    'Slovenija' => 'https://www.desouttertools.si/o-druzbi-desoutter/novice-dogodki',
+                    'Sverige' => 'https://www.desouttertools.se/om-desoutter/nyheter-evenemang',
+                    'Türkiye' => 'https://www.desoutter.com.tr/desoutter-hakkinda/haberler-etkinlikler',
+                    '中国' => 'https://www.desouttertools.com.cn/guan-yu-ma-tou/xin-wen-he-huo-dong',
+                ],
             ],
         ],
         self::CATEGORY_INDUSTRY => [
@@ -69,63 +54,43 @@ class DesoutterBridge extends BridgeAbstract
                 'title' => 'Select your language',
                 'defaultValue' => 'Corporate',
                 'values' => [
-                    'Corporate'
-                    => 'https://www.desouttertools.com/industry-4-0/news',
-                    'Česko'
-                    => 'https://www.desouttertools.cz/prumysl-4-0/novinky',
-                    'Deutschland'
-                    => 'https://www.desoutter.de/industrie-4-0/news',
-                    'España'
-                    => 'https://www.desouttertools.es/industria-4-0/noticias',
-                    'México'
-                    => 'https://www.desouttertools.mx/industria-4-0/noticias',
-                    'France'
-                    => 'https://www.desouttertools.fr/industrie-4-0/actualites',
-                    'Magyarország'
-                    => 'https://www.desouttertools.hu/industry-4-0/hirek',
-                    'Italia'
-                    => 'https://www.desouttertools.it/industry-4-0/news',
-                    '日本'
-                    => 'https://www.desouttertools.jp/industry-4-0/news',
-                    '대한민국'
-                    => 'https://www.desouttertools.co.kr/industry-4-0/news',
-                    'Polska'
-                    => 'https://www.desouttertools.pl/przemysl-4-0/wiadomosci',
-                    'Brasil'
-                    => 'https://www.desouttertools.com.br/industria-4-0/noticias',
-                    'Portugal'
-                    => 'https://www.desouttertools.pt/industria-4-0/noticias',
-                    'România'
-                    => 'https://www.desouttertools.ro/industry-4-0/noutati',
-                    'Российская Федерация'
-                    => 'https://www.desouttertools.com.ru/industry-4-0/news',
-                    'Slovensko'
-                    => 'https://www.desouttertools.sk/priemysel-4-0/novinky',
-                    'Slovenija'
-                    => 'https://www.desouttertools.si/industrija-4-0/novice',
-                    'Sverige'
-                    => 'https://www.desouttertools.se/industri-4-0/nyheter',
-                    'Türkiye'
-                    => 'https://www.desoutter.com.tr/endustri-4-0/haberler',
-                    '中国'
-                    => 'https://www.desouttertools.com.cn/industry-4-0/news',
-                ]
+                    'Corporate' => 'https://www.desouttertools.com/industry-4-0/news',
+                    'Česko' => 'https://www.desouttertools.cz/prumysl-4-0/novinky',
+                    'Deutschland' => 'https://www.desoutter.de/industrie-4-0/news',
+                    'España' => 'https://www.desouttertools.es/industria-4-0/noticias',
+                    'México' => 'https://www.desouttertools.mx/industria-4-0/noticias',
+                    'France' => 'https://www.desouttertools.fr/industrie-4-0/actualites',
+                    'Magyarország' => 'https://www.desouttertools.hu/industry-4-0/hirek',
+                    'Italia' => 'https://www.desouttertools.it/industry-4-0/news',
+                    '日本' => 'https://www.desouttertools.jp/industry-4-0/news',
+                    '대한민국' => 'https://www.desouttertools.co.kr/industry-4-0/news',
+                    'Polska' => 'https://www.desouttertools.pl/przemysl-4-0/wiadomosci',
+                    'Brasil' => 'https://www.desouttertools.com.br/industria-4-0/noticias',
+                    'Portugal' => 'https://www.desouttertools.pt/industria-4-0/noticias',
+                    'România' => 'https://www.desouttertools.ro/industry-4-0/noutati',
+                    'Российская Федерация' => 'https://www.desouttertools.com.ru/industry-4-0/news',
+                    'Slovensko' => 'https://www.desouttertools.sk/priemysel-4-0/novinky',
+                    'Slovenija' => 'https://www.desouttertools.si/industrija-4-0/novice',
+                    'Sverige' => 'https://www.desouttertools.se/industri-4-0/nyheter',
+                    'Türkiye' => 'https://www.desoutter.com.tr/endustri-4-0/haberler',
+                    '中国' => 'https://www.desouttertools.com.cn/industry-4-0/news',
+                ],
             ],
         ],
         'global' => [
             'full' => [
                 'name' => 'Load full articles',
                 'type' => 'checkbox',
-                'title' => 'Enable to load the full article for each item'
+                'title' => 'Enable to load the full article for each item',
             ],
             'limit' => [
                 'name' => 'Limit',
                 'type' => 'number',
                 'required' => true,
                 'defaultValue' => 3,
-                'title' => "Maximum number of items to return in the feed.\n0 = unlimited"
-            ]
-        ]
+                'title' => "Maximum number of items to return in the feed.\n0 = unlimited",
+            ],
+        ],
     ];
 
     private ?string $title = null;

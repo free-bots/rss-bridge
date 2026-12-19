@@ -11,12 +11,16 @@ final class UrlException extends \Exception
  *
  * Only absolute http/https urls.
  */
-final class Url
+final class Url implements \Stringable
 {
     private string $scheme;
+
     private string $host;
+
     private int $port;
+
     private string $path;
+
     private ?string $queryString = null;
 
     private function __construct()
@@ -33,7 +37,7 @@ final class Url
 
     public static function fromString(string $url): self
     {
-        if (!self::validate($url)) {
+        if (! self::validate($url)) {
             throw new UrlException(sprintf('Illegal url: "%s"', $url));
         }
 
@@ -48,7 +52,7 @@ final class Url
             ->withPort($parts['port'] ?? ($parts['scheme'] === 'http' ? 80 : 443))
             ->withPath($parts['path'] ?? '/')
             ->withQueryString($parts['query'] ?? null);
-            // Intentionally ignoring fragment
+        // Intentionally ignoring fragment
     }
 
     public static function validate(string $url): bool
@@ -92,7 +96,7 @@ final class Url
 
     public function withScheme(string $scheme): self
     {
-        if (!in_array($scheme, ['http', 'https'], true)) {
+        if (! in_array($scheme, ['http', 'https'], true)) {
             throw new UrlException(sprintf('Invalid scheme %s', $scheme));
         }
         $clone = clone $this;
@@ -116,7 +120,7 @@ final class Url
 
     public function withPath(string $path): self
     {
-        if (!str_starts_with($path, '/')) {
+        if (! str_starts_with($path, '/')) {
             throw new UrlException(sprintf('Path must start with forward slash: %s', $path));
         }
         if (str_starts_with($path, '//')) {

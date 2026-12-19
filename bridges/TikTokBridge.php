@@ -3,9 +3,13 @@
 class TikTokBridge extends BridgeAbstract
 {
     const NAME = 'TikTok';
+
     const URI = 'https://www.tiktok.com';
+
     const DESCRIPTION = 'Returns posts';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [
         'By user' => [
             'username' => [
@@ -13,14 +17,15 @@ class TikTokBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'exampleValue' => '@tiktok',
-            ]
-        ]];
+            ],
+        ]
+    ];
 
     const TEST_DETECT_PARAMETERS = [
         'https://www.tiktok.com/@tiktok' => [
             'context' => 'By user',
             'username' => '@tiktok',
-        ]
+        ],
     ];
 
     const CACHE_TIMEOUT = 60 * 60; // 1h
@@ -69,7 +74,7 @@ class TikTokBridge extends BridgeAbstract
                 do {
                     try {
                         $json = getContents('https://www.tiktok.com/oembed?url=' . $url);
-                    } catch (HttpException $e) {
+                    } catch (HttpException) {
                         $attempts++;
                         continue;
                     }
@@ -79,7 +84,7 @@ class TikTokBridge extends BridgeAbstract
                 $videoEmbedData = $json ? json_decode($json) : null;
             }
 
-            if (!is_object($videoEmbedData) || !isset($videoEmbedData->title)) {
+            if (! is_object($videoEmbedData) || ! isset($videoEmbedData->title)) {
                 $videoEmbedData = new \stdClass();
                 $videoEmbedData->title = $url;
                 $videoEmbedData->thumbnail_url = '';
@@ -121,7 +126,7 @@ EOD;
     {
         switch ($this->queriedContext) {
             case 'By user':
-                return  $this->processUsername() . ' - TikTok';
+                return $this->processUsername() . ' - TikTok';
             default:
                 return parent::getName();
         }
@@ -133,7 +138,7 @@ EOD;
         if (preg_match('#^https?://www\.tiktok\.com/@(.*)$#', $username, $m)) {
             return '@' . $m[1];
         }
-        if (substr($username, 0, 1) !== '@') {
+        if (! str_starts_with($username, '@')) {
             return '@' . $username;
         }
         return $username;
@@ -144,7 +149,7 @@ EOD;
         if (preg_match('/tiktok\.com\/(@[\w]+)/', $url, $matches) > 0) {
             return [
                 'context' => 'By user',
-                'username' => $matches[1]
+                'username' => $matches[1],
             ];
         }
 

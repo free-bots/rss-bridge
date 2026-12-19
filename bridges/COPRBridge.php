@@ -5,8 +5,11 @@ declare(strict_types=1);
 class COPRBridge extends BridgeAbstract
 {
     const NAME = 'COPR';
+
     const URI = 'https://copr.fedorainfracloud.org/';
+
     const DESCRIPTION = 'Returns the status of the latest builds for a COPR project.';
+
     const MAINTAINER = 'AMA147000';
 
     const PARAMETERS = [
@@ -60,7 +63,7 @@ class COPRBridge extends BridgeAbstract
                 'canceled',
             ];
             // Side note: `needle` and `haystack` are just perfect input names lmao
-            if (!in_array($status, $valid_statuses, true)) {
+            if (! in_array($status, $valid_statuses, true)) {
                 continue;
             }
 
@@ -69,7 +72,7 @@ class COPRBridge extends BridgeAbstract
             foreach ($content_dom->find('a') as $link) {
                 $href = $link->href;
 
-                if (strpos($href, '/') === 0 && strpos($href, '//') !== 0) {
+                if (str_starts_with($href, '/') && ! str_starts_with($href, '//')) {
                     $link->href = 'https://copr.fedorainfracloud.org' . $href;
                 }
             }
@@ -87,7 +90,7 @@ class COPRBridge extends BridgeAbstract
             $this->items[] = $item;
         }
 
-        usort($this->items, fn(array $a, array $b): int => strtotime($b['timestamp']) <=> strtotime($a['timestamp']));
+        usort($this->items, fn (array $a, array $b): int => strtotime($b['timestamp']) <=> strtotime($a['timestamp']));
     }
 
     public function getName(): string

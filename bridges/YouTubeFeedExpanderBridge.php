@@ -5,9 +5,13 @@ declare(strict_types=1);
 class YouTubeFeedExpanderBridge extends FeedExpander
 {
     const NAME = 'YouTube Feed Expander';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://www.youtube.com/';
+
     const DESCRIPTION = 'Returns the latest videos from a YouTube channel';
+
     const PARAMETERS = [[
         'channel' => [
             'name' => 'Channel ID',
@@ -29,13 +33,13 @@ class YouTubeFeedExpanderBridge extends FeedExpander
         'nocookie' => [
             'name' => 'Use nocookie embed page',
             'type' => 'checkbox',
-            'title' => 'Use nocookie embed page'
+            'title' => 'Use nocookie embed page',
         ],
         'hideshorts' => [
             'name' => 'Hide shorts',
             'type' => 'checkbox',
-            'title' => 'Hide shorts'
-        ]
+            'title' => 'Hide shorts',
+        ],
     ]];
 
     public function collectData(): void
@@ -77,4 +81,3 @@ class YouTubeFeedExpanderBridge extends FeedExpander
         return $item;
     }
 }
-

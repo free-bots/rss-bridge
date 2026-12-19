@@ -3,22 +3,26 @@
 class Vk2Bridge extends BridgeAbstract
 {
     const MAINTAINER = 'em92';
+
     const NAME = 'ВКонтакте';
+
     const URI = 'https://vk.com';
+
     const DESCRIPTION = 'Выводит записи на стене';
+
     const CACHE_TIMEOUT = 300; // 5 minutes
     const PARAMETERS = [
         [
             'u' => [
                 'name' => 'Короткое имя группы или профиля (из ссылки)',
                 'exampleValue' => 'goblin_oper_ru',
-                'required' => true
+                'required' => true,
             ],
             'hide_reposts' => [
                 'name' => 'Скрыть репосты',
                 'type' => 'checkbox',
-            ]
-        ]
+            ],
+        ],
     ];
 
     const CONFIGURATION = [
@@ -28,23 +32,40 @@ class Vk2Bridge extends BridgeAbstract
     ];
 
     const TEST_DETECT_PARAMETERS = [
-        'https://vk.com/id1' => ['u' => 'id1'],
-        'https://vk.com/groupname' => ['u' => 'groupname'],
-        'https://m.vk.com/groupname' => ['u' => 'groupname'],
-        'https://vk.com/groupname/anythingelse' => ['u' => 'groupname'],
-        'https://vk.com/groupname?w=somethingelse' => ['u' => 'groupname'],
-        'https://vk.com/with_underscore' => ['u' => 'with_underscore'],
-        'https://vk.com/vk.cats' => ['u' => 'vk.cats'],
+        'https://vk.com/id1' => [
+            'u' => 'id1',
+        ],
+        'https://vk.com/groupname' => [
+            'u' => 'groupname',
+        ],
+        'https://m.vk.com/groupname' => [
+            'u' => 'groupname',
+        ],
+        'https://vk.com/groupname/anythingelse' => [
+            'u' => 'groupname',
+        ],
+        'https://vk.com/groupname?w=somethingelse' => [
+            'u' => 'groupname',
+        ],
+        'https://vk.com/with_underscore' => [
+            'u' => 'with_underscore',
+        ],
+        'https://vk.com/vk.cats' => [
+            'u' => 'vk.cats',
+        ],
     ];
 
     protected $ownerNames = [];
+
     protected $pageName;
+
     private string $urlRegex = '/vk\.com\/([\w.]+)/';
+
     private string $rateLimitCacheKey = 'vk2_rate_limit';
 
     public function getURI()
     {
-        if (!is_null($this->getInput('u'))) {
+        if ($this->getInput('u') !== null) {
             return urljoin(static::URI, urlencode($this->getInput('u')));
         }
 
@@ -63,7 +84,9 @@ class Vk2Bridge extends BridgeAbstract
     public function detectParameters($url): ?array
     {
         if (preg_match($this->urlRegex, $url, $matches)) {
-            return ['u' => $matches[1]];
+            return [
+                'u' => $matches[1],
+            ];
         }
 
         return null;
@@ -98,7 +121,7 @@ class Vk2Bridge extends BridgeAbstract
         // change all linebreak to HTML compatible <br />
         $ret = nl2br($ret);
 
-        $ret = "<p>$ret</p>";
+        $ret = "<p>{$ret}</p>";
 
         // find URLs
         $ret = preg_replace(
@@ -109,7 +132,6 @@ class Vk2Bridge extends BridgeAbstract
 
         // find [id1|Pawel Durow] form links
         $ret = preg_replace('/\[(\w+)\|([^\]]+)\]/', "<a href='https://vk.com/$1'>$2</a>", $ret);
-
 
         // attachments
         if (isset($post['attachments'])) {
@@ -180,7 +202,7 @@ class Vk2Bridge extends BridgeAbstract
                     $title = 'Альбом: ' . $album['title'];
                     $photo = $this->getImageURLWithLargestWidth($album['thumb']['sizes']);
                     $ret .= "<p><a href='{$url}'><img src='{$photo}' alt='{$title}'><br>{$title}</a></p>";
-                } elseif (!in_array($attachment['type'], ['video', 'audio', 'doc'])) {
+                } elseif (! in_array($attachment['type'], ['video', 'audio', 'doc'])) {
                     $ret .= "<p>Unknown attachment type: {$attachment['type']}</p>";
                 }
             }
@@ -194,7 +216,7 @@ class Vk2Bridge extends BridgeAbstract
      */
     protected function getImageURLWithLargestWidth(array $items)
     {
-        usort($items, fn(array $a, array $b) => $b['width'] - $a['width']);
+        usort($items, fn (array $a, array $b): int|float => $b['width'] - $a['width']);
         return $items[0]['url'];
     }
 
@@ -219,7 +241,7 @@ class Vk2Bridge extends BridgeAbstract
         }
 
         // getting owner id from API
-        if (is_null($ownerId)) {
+        if ($ownerId === null) {
             $r = $this->api('groups.getById', [
                 'group_ids' => $u,
             ], [100]);
@@ -235,7 +257,7 @@ class Vk2Bridge extends BridgeAbstract
             }
         }
 
-        if (is_null($ownerId)) {
+        if ($ownerId === null) {
             throwServerException('Could not detect owner id');
         }
 
@@ -262,7 +284,7 @@ class Vk2Bridge extends BridgeAbstract
         $ownerId = 0;
 
         foreach ($r['response']['items'] as $post) {
-            if (!$ownerId) {
+            if (! $ownerId) {
                 $ownerId = $post['owner_id'];
             }
             $item = [];
@@ -279,7 +301,7 @@ class Vk2Bridge extends BridgeAbstract
                 }
                 $originalPostAuthorURI = 'https://vk.com/' . $originalPostAuthorScreenName;
                 $originalPostAuthorName = $this->ownerNames[$originalPost['from_id']];
-                $originalPostAuthor = "<a href='$originalPostAuthorURI'>$originalPostAuthorName</a>";
+                $originalPostAuthor = "<a href='{$originalPostAuthorURI}'>{$originalPostAuthorName}</a>";
                 $content .= '<p>Репост (<a href="';
                 $content .= $this->getPostURI($originalPost);
                 $content .= '">Пост</a> от ';
@@ -316,7 +338,7 @@ class Vk2Bridge extends BridgeAbstract
     protected function api($method, array $params, $expected_error_codes = [])
     {
         $access_token = $this->getOption('access_token');
-        if (!$access_token) {
+        if (! $access_token) {
             throwServerException('You cannot run VK API methods without access_token');
         }
         $params['v'] = '5.131';
@@ -327,10 +349,10 @@ class Vk2Bridge extends BridgeAbstract
             ),
             true
         );
-        if (isset($r['error']) && !in_array($r['error']['error_code'], $expected_error_codes)) {
+        if (isset($r['error']) && ! in_array($r['error']['error_code'], $expected_error_codes)) {
             if ($r['error']['error_code'] == 6) {
                 $this->cache->set($this->rateLimitCacheKey, true, 5);
-            } else if ($r['error']['error_code'] == 29) {
+            } elseif ($r['error']['error_code'] == 29) {
                 // wall.get has limit of 5000 requests per day
                 // if that limit is hit, VK returns error 29
                 $this->cache->set($this->rateLimitCacheKey, true, 60 * 30);

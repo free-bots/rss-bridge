@@ -3,9 +3,13 @@
 class PresidenciaPTBridge extends BridgeAbstract
 {
     const NAME = 'Presidência da República Portuguesa';
+
     const URI = 'https://www.presidencia.pt';
+
     const DESCRIPTION = 'Presidência da República Portuguesa';
+
     const MAINTAINER = 'somini';
+
     const PARAMETERS = [
         'Section' => [
             '/atualidade/noticias' => [
@@ -27,8 +31,8 @@ class PresidenciaPTBridge extends BridgeAbstract
                 'name' => 'Notas Informativas',
                 'type' => 'checkbox',
                 'defaultValue' => 'checked',
-            ]
-        ]
+            ],
+        ],
     ];
 
     const PT_MONTH_NAMES = [
@@ -70,8 +74,8 @@ class PresidenciaPTBridge extends BridgeAbstract
                     $item['uri'] = self::URI . $link->href;
                     $item['description'] = $element;
                     $item['timestamp'] = str_ireplace(
-                        array_map(fn(string $name): string => ' de ' . $name . ' de ', self::PT_MONTH_NAMES),
-                        array_map(fn(int $num): string => sprintf('-%02d-', $num), range(1, count(self::PT_MONTH_NAMES))),
+                        array_map(fn (string $name): string => ' de ' . $name . ' de ', self::PT_MONTH_NAMES),
+                        array_map(fn (int $num): string => sprintf('-%02d-', $num), range(1, count(self::PT_MONTH_NAMES))),
                         $edt
                     );
 

@@ -5,8 +5,11 @@ declare(strict_types=1);
 class DAVPanoramaBridge extends BridgeAbstract
 {
     const NAME = 'DAV Panorama';
+
     const URI = 'https://www.alpenverein.de/panorama/';
+
     const DESCRIPTION = 'Magazine of the German Alpine Club (Deutscher Alpenverein, DAV) called Panorama.';
+
     const MAINTAINER = 'ServiusHack';
 
     public function collectData(): void
@@ -21,8 +24,8 @@ class DAVPanoramaBridge extends BridgeAbstract
                 'title' => $h2->plaintext,
                 'uri' => 'https://www.alpenverein.de' . $a->href,
                 'enclosures' => [
-                    'https://www.alpenverein.de' . $a->find('img', 0)->src
-                ]
+                    'https://www.alpenverein.de' . $a->find('img', 0)->src,
+                ],
             ];
         }
     }

@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace RssBridge\Tests\Formats;
 
-use PHPUnit\Framework\TestCase;
 use FormatFactory;
+use PHPUnit\Framework\TestCase;
 
-abstract class BaseFormatTest extends TestCase
+abstract class BaseFormatTestCase extends TestCase
 {
     protected const PATH_SAMPLES = __DIR__ . '/samples/';
 
     /**
      * @return array<string, array{string, string}>
      */
-    public function sampleProvider(): array
+    public static function sampleProvider(): array
     {
         $samples = [];
         foreach (glob(self::PATH_SAMPLES . '*.json') as $path) {
@@ -35,7 +35,7 @@ abstract class BaseFormatTest extends TestCase
     {
         $data = json_decode(file_get_contents($path), true);
         if (isset($data['meta']) && isset($data['items'])) {
-            if (!empty($data['server'])) {
+            if (! empty($data['server'])) {
                 $this->setServerVars($data['server']);
             }
 
@@ -44,7 +44,7 @@ abstract class BaseFormatTest extends TestCase
                 $items[] = ($item);
             }
 
-            return (object)[
+            return (object) [
                 'meta' => $data['meta'],
                 'items' => $items,
             ];

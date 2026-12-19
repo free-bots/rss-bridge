@@ -3,9 +3,13 @@
 class HuntShowdownNewsBridge extends BridgeAbstract
 {
     const NAME = 'Hunt Showdown News';
+
     const MAINTAINER = 'deffy92';
+
     const URI = 'https://www.huntshowdown.com';
+
     const DESCRIPTION = 'Returns the latest news from HuntShowdown.com/news';
+
     const BASE_URI = 'https://www.huntshowdown.com/';
 
     public function collectData(): void
@@ -23,7 +27,7 @@ class HuntShowdownNewsBridge extends BridgeAbstract
             $article_cover = $article->find('img', 0)->src;
 
             // If there is a cover, add it to the content
-            if (!empty($article_cover)) {
+            if (! empty($article_cover)) {
                 $article_cover = '<img src="' . $article_cover . '" alt="' . $article_title . '"> <br/> <br/>';
                 $article_content = $article_cover . $article_content;
             }

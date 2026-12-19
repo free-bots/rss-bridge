@@ -3,9 +3,13 @@
 class CeskaTelevizeBridge extends BridgeAbstract
 {
     const NAME = 'Česká televize';
+
     const URI = 'https://www.ceskatelevize.cz';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'Return newest videos';
+
     const MAINTAINER = 'kolarcz';
 
     const PARAMETERS = [
@@ -13,12 +17,13 @@ class CeskaTelevizeBridge extends BridgeAbstract
             'url' => [
                 'name' => 'url to the show',
                 'required' => true,
-                'exampleValue' => 'https://www.ceskatelevize.cz/porady/1097181328-udalosti/'
-            ]
-        ]
+                'exampleValue' => 'https://www.ceskatelevize.cz/porady/1097181328-udalosti/',
+            ],
+        ],
     ];
 
     private ?string $feedUri = null;
+
     private ?string $feedName = null;
 
     public function collectData(): void
@@ -26,7 +31,7 @@ class CeskaTelevizeBridge extends BridgeAbstract
         $url = $this->getInput('url');
 
         $validUrl = '/^https:\/\/www\.ceskatelevize\.cz\/porady\/\d+-[a-z0-9-]+\/$/';
-        if (!preg_match($validUrl, $url)) {
+        if (! preg_match($validUrl, $url)) {
             throwServerException('Invalid url');
         }
 
@@ -104,15 +109,15 @@ class CeskaTelevizeBridge extends BridgeAbstract
         return $urls[0] ?? null;
     }
 
-    private function getUploadTimeFromString(string $string)
+    private function getUploadTimeFromString(string $string): int|false
     {
-        if (strpos($string, 'dnes') !== false) {
+        if (str_contains($string, 'dnes')) {
             return strtotime('today');
         }
-        if (strpos($string, 'včera') !== false) {
+        if (str_contains($string, 'včera')) {
             return strtotime('yesterday');
         }
-        if (!preg_match('/(\d+).(\d+).((\d+))?/', $string, $match)) {
+        if (! preg_match('/(\d+).(\d+).((\d+))?/', $string, $match)) {
             throwServerException('Could not get date from Česká televize string');
         }
 

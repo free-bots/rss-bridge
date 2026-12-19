@@ -3,9 +3,13 @@
 class GitHubGistBridge extends BridgeAbstract
 {
     const NAME = 'GitHubGist comment';
+
     const URI = 'https://gist.github.com';
+
     const DESCRIPTION = 'Generates feeds for Gist comments';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 3600;
 
     const PARAMETERS = [[
@@ -14,8 +18,8 @@ class GitHubGistBridge extends BridgeAbstract
             'type' => 'text',
             'required' => true,
             'title' => 'Insert Gist ID or URI',
-            'exampleValue' => '2646763'
-        ]
+            'exampleValue' => '2646763',
+        ],
     ]];
 
     private $filename;
@@ -62,7 +66,7 @@ class GitHubGistBridge extends BridgeAbstract
 
         $comments = $html->find('div[class~="TimelineItem"]');
 
-        if (is_null($comments)) { // no comments yet
+        if ($comments === null) { // no comments yet
             return;
         }
 
@@ -95,7 +99,9 @@ class GitHubGistBridge extends BridgeAbstract
         }
     }
 
-    /** Removes all unnecessary tags and adds formatting */
+    /**
+     * Removes all unnecessary tags and adds formatting
+     */
     private function fixContent($content): string
     {
         // Restore code (inside <pre />) highlighting

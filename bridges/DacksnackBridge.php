@@ -1,10 +1,13 @@
-<?PHP
+<?php
 
 class DacksnackBridge extends BridgeAbstract
 {
     const NAME = 'Däcksnack';
+
     const URI = 'https://www.tidningendacksnack.se';
+
     const DESCRIPTION = 'Latest news by the magazine Däcksnack';
+
     const MAINTAINER = 'ajain-93';
 
     public function getIcon(): string
@@ -27,7 +30,7 @@ class DacksnackBridge extends BridgeAbstract
             'september' => '09',
             'oktober' => '10',
             'november' => '11',
-            'december' => '12'
+            'december' => '12',
         ];
 
         // Split the date string into parts
@@ -68,7 +71,7 @@ class DacksnackBridge extends BridgeAbstract
 
             $article_text = '';
             foreach ($article_content->find('div') as $div) {
-                if (!$div->hasAttribute('class')) {
+                if (! $div->hasAttribute('class')) {
                     $article_text = $div;
                 }
             }

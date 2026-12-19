@@ -3,9 +3,13 @@
 class HumbleBundleBridge extends BridgeAbstract
 {
     const NAME = 'Humble Bundle';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://www.humblebundle.com/';
+
     const DESCRIPTION = 'Returns bundles from Humble Bundle.';
+
     const PARAMETERS = [[
         'type' => [
             'name' => 'Bundle type',
@@ -16,8 +20,8 @@ class HumbleBundleBridge extends BridgeAbstract
                 'Books' => 'books',
                 'Games' => 'games',
                 'Software' => 'software',
-                ]
-            ]
+            ],
+        ],
     ]];
 
     public function collectData(): void
@@ -26,16 +30,16 @@ class HumbleBundleBridge extends BridgeAbstract
         $recognized = false;
         $seen = [];
         foreach ($this->objectsWith($rows, 'feedItems') as $section) {
-            if (($section['surface'] ?? null) !== 'bundles-listing' || !is_array($section['feedItems'])) {
+            if (($section['surface'] ?? null) !== 'bundles-listing' || ! is_array($section['feedItems'])) {
                 continue;
             }
-            if (!$section['feedItems']) {
+            if (! $section['feedItems']) {
                 $recognized = true;
             }
             foreach ($section['feedItems'] as $entry) {
                 $product = $entry['value'] ?? [];
                 $path = $product['url'] ?? '';
-                if (!preg_match('~^/(books|games|software)/[a-zA-Z0-9_-]+$~D', $path, $matches)) {
+                if (! preg_match('~^/(books|games|software)/[a-zA-Z0-9_-]+$~D', $path, $matches)) {
                     continue;
                 }
                 if (empty($product['title'])) {
@@ -64,7 +68,7 @@ class HumbleBundleBridge extends BridgeAbstract
                     }
                 }
                 $content = $this->image($product['thumbnail'] ?? null) . ($detail['content'] ?? '');
-                if (empty($detail['hasItems']) && !empty($product['includedItemTitles'])) {
+                if (empty($detail['hasItems']) && ! empty($product['includedItemTitles'])) {
                     $content .= '<ul>';
                     foreach ($product['includedItemTitles'] as $title) {
                         $content .= '<li>' . htmlspecialchars($title) . '</li>';
@@ -81,14 +85,14 @@ class HumbleBundleBridge extends BridgeAbstract
                 ];
             }
         }
-        if (!$recognized) {
+        if (! $recognized) {
             throw new \Exception('Unable to find the Humble Bundle listing');
         }
     }
 
     private function image($url): string
     {
-        if (!is_string($url) || strpos($url, 'https://') !== 0) {
+        if (! is_string($url) || ! str_starts_with($url, 'https://')) {
             return '';
         }
         return '<img src="' . htmlspecialchars($url, ENT_QUOTES) . '" alt="">';
@@ -164,7 +168,7 @@ class HumbleBundleBridge extends BridgeAbstract
         if (is_string($text) && preg_match('/^\$([a-f0-9]+)$/D', $text, $m)) {
             $text = $rows[$m[1]] ?? '';
         }
-        if (!is_string($text) || $text === '' || $text === '$undefined') {
+        if (! is_string($text) || $text === '' || $text === '$undefined') {
             return '';
         }
         return '<p>' . htmlspecialchars(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8')) . '</p>';
@@ -174,7 +178,7 @@ class HumbleBundleBridge extends BridgeAbstract
     {
         foreach ($this->objectsWith($rows, 'bundlePage') as $props) {
             $bundle = $props['bundlePage'];
-            if (!is_array($bundle)) {
+            if (! is_array($bundle)) {
                 continue;
             }
             $content = $this->description($bundle['description'] ?? $bundle['headline'] ?? null, $rows);
@@ -199,11 +203,11 @@ class HumbleBundleBridge extends BridgeAbstract
                     if (is_string($item) && preg_match('/(?:^|:)tiers:(\d+):bundleItems:(\d+)$/D', $item, $match)) {
                         $item = $tiers[$match[1]]['bundleItems'][$match[2]] ?? null;
                     }
-                    if (!is_array($item) || empty($item['title'])) {
+                    if (! is_array($item) || empty($item['title'])) {
                         continue;
                     }
                     $id = $item['key'] ?? $item['title'];
-                    if (!isset($seen[$id])) {
+                    if (! isset($seen[$id])) {
                         $seen[$id] = true;
                         $content .= '<h3>' . htmlspecialchars($item['title']) . '</h3>';
                         $content .= $this->image($item['thumbnailImageUrl'] ?? null);
@@ -211,7 +215,11 @@ class HumbleBundleBridge extends BridgeAbstract
                     }
                 }
             }
-            return ['content' => $content, 'hasItems' => (bool)$seen, 'timestamp' => $bundle['startDate'] ?? null];
+            return [
+                'content' => $content,
+                'hasItems' => (bool) $seen,
+                'timestamp' => $bundle['startDate'] ?? null,
+            ];
         }
         return [];
     }

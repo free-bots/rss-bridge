@@ -3,9 +3,13 @@
 class LfcPlBridge extends BridgeAbstract
 {
     const NAME = 'LFC (lfc.pl)';
+
     const DESCRIPTION = 'LFC.pl - największa polska strona o Liverpool FC';
+
     const URI = 'https://lfc.pl';
+
     const MAINTAINER = 'brtsos';
+
     const PARAMETERS = [
         [
             'comments' => [
@@ -16,8 +20,8 @@ class LfcPlBridge extends BridgeAbstract
                     'No' => 'no',
                     'Yes' => 'yes',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -35,7 +39,7 @@ class LfcPlBridge extends BridgeAbstract
             $articleDom = getSimpleHTMLDOM($url);
 
             $description = $this->getContent($articleDom);
-            if (mb_strpos($description, 'Artykuł sponsorowany') !== false) {
+            if (str_contains($description, 'Artykuł sponsorowany')) {
                 continue;
             }
 

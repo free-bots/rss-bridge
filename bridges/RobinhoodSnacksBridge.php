@@ -3,8 +3,11 @@
 class RobinhoodSnacksBridge extends BridgeAbstract
 {
     const MAINTAINER = 'johnpc';
+
     const NAME = 'Robinhood Snacks Newsletter';
+
     const URI = 'https://snacks.robinhood.com/newsletters/';
+
     const CACHE_TIMEOUT = 86400; // 24h
     const DESCRIPTION = 'Returns newsletters from Robinhood Snacks';
 
@@ -22,7 +25,7 @@ class RobinhoodSnacksBridge extends BridgeAbstract
         'Sec-Fetch-User: ?1',
         'Pragma: no-cache',
         'Cache-Control: no-cache',
-        'TE: trailers'
+        'TE: trailers',
     ];
 
     public function collectData(): void
@@ -53,12 +56,12 @@ class RobinhoodSnacksBridge extends BridgeAbstract
                 'uri' => $uri,
                 'title' => $title,
                 'timestamp' => $timestamp,
-                'content' => $this->getArticleContent($uri)
+                'content' => $this->getArticleContent($uri),
             ];
         }
     }
 
-    private function getArticleContent($uri)
+    private function getArticleContent($uri): string
     {
         $article_html = getSimpleHTMLDOMCached($uri, self::CACHE_TIMEOUT, self::FAKE_HEADERS);
 

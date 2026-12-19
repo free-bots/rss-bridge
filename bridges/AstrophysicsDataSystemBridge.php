@@ -3,17 +3,21 @@
 class AstrophysicsDataSystemBridge extends BridgeAbstract
 {
     const NAME = 'SAO/NASA Astrophysics Data System';
+
     const DESCRIPTION = 'Returns the latest publications from a query';
+
     const URI = 'https://ui.adsabs.harvard.edu';
+
     const PARAMETERS = [
         'Publications' => [
             'query' => [
                 'name' => 'query',
                 'title' => 'Same format as the search bar on the website',
                 'exampleValue' => 'author:"huchra, john"',
-                'required' => true
-            ]
-        ]];
+                'required' => true,
+            ],
+        ]
+    ];
 
     private ?string $feedTitle = null;
 
@@ -36,7 +40,7 @@ class AstrophysicsDataSystemBridge extends BridgeAbstract
     public function collectData(): void
     {
         $headers = [
-            'Cookie: core=always;'
+            'Cookie: core=always;',
         ];
         $html = str_get_html(defaultLinkTo(getContents($this->getURI(), $headers), self::URI));
         $this->feedTitle = html_entity_decode($html->find('title', 0)->plaintext);

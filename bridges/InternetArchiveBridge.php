@@ -3,9 +3,13 @@
 class InternetArchiveBridge extends BridgeAbstract
 {
     const NAME = 'Internet Archive';
+
     const URI = 'https://archive.org';
+
     const DESCRIPTION = 'Returns newest uploads, posts and more from an account';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [
         'Account' => [
             'username' => [
@@ -27,17 +31,21 @@ class InternetArchiveBridge extends BridgeAbstract
                 'defaultValue' => 'uploads',
             ],
             'limit' => self::LIMIT,
-        ]
+        ],
     ];
 
     const CACHE_TIMEOUT = 900; // 15 mins
 
     const TEST_DETECT_PARAMETERS = [
         'https://archive.org/details/@verifiedjoseph' => [
-            'context' => 'Account', 'username' => 'verifiedjoseph', 'content' => 'uploads'
+            'context' => 'Account',
+            'username' => 'verifiedjoseph',
+            'content' => 'uploads',
         ],
         'https://archive.org/details/@verifiedjoseph?tab=collections' => [
-            'context' => 'Account', 'username' => 'verifiedjoseph', 'content' => 'collections'
+            'context' => 'Account',
+            'username' => 'verifiedjoseph',
+            'content' => 'collections',
         ],
     ];
 
@@ -46,7 +54,7 @@ class InternetArchiveBridge extends BridgeAbstract
      */
     private array $skipClasses = [
         'item-ia mobile-header hidden-tiles',
-        'item-ia account-ia'
+        'item-ia account-ia',
     ];
 
     private string $detectParamsRegex = '/https?:\/\/archive\.org\/details\/@([\w]+)(?:\?tab=([a-z-]+))?/';
@@ -131,7 +139,7 @@ class InternetArchiveBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('username')) && !is_null($this->getInput('content'))) {
+        if ($this->getInput('username') !== null && $this->getInput('content') !== null) {
             return self::URI . '/details/' . $this->processUsername() . '&tab=' . $this->getInput('content');
         }
 
@@ -140,7 +148,7 @@ class InternetArchiveBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('username')) && !is_null($this->getInput('content'))) {
+        if ($this->getInput('username') !== null && $this->getInput('content') !== null) {
             return $this->getKey('content') . ' - '
                 . $this->processUsername() . ' - Internet Archive';
         }
@@ -150,7 +158,7 @@ class InternetArchiveBridge extends BridgeAbstract
 
     private function processUsername()
     {
-        if (substr($this->getInput('username'), 0, 1) !== '@') {
+        if (! str_starts_with($this->getInput('username'), '@')) {
             return '@' . $this->getInput('username');
         }
 
@@ -260,7 +268,7 @@ EOD;
 
             $topics = trim($detailsDiv->find('div.C234', 0)->plaintext);
 
-            if (!empty($topics)) {
+            if (! empty($topics)) {
                 $topics = trim($detailsDiv->find('div.C234', 0)->plaintext);
                 $topics = trim(substr($topics, 7));
 

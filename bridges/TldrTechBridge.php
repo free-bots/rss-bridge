@@ -5,8 +5,11 @@ declare(strict_types=1);
 class TldrTechBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'TLDR Tech Newsletter';
+
     const URI = 'https://tldr.tech/';
+
     const DESCRIPTION = 'Return newsletter articles from TLDR Tech';
 
     const PARAMETERS = [
@@ -16,7 +19,7 @@ class TldrTechBridge extends BridgeAbstract
                 'type' => 'number',
                 'required' => true,
                 'exampleValue' => 10,
-                'defaultValue' => 10
+                'defaultValue' => 10,
             ],
             'topic' => [
                 'name' => 'Topic',
@@ -37,9 +40,9 @@ class TldrTechBridge extends BridgeAbstract
                     'IT' => 'it',
                     'Hardware' => 'hardware',
                 ],
-                'defaultValue' => 'tech'
-            ]
-        ]
+                'defaultValue' => 'tech',
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -52,12 +55,12 @@ class TldrTechBridge extends BridgeAbstract
             $response = getContents($url, [], [], true);
         } catch (HttpException $e) {
             $response = $e->response;
-            if (!$response instanceof \Response || $response->getCode() !== 307) {
+            if (! $response instanceof \Response || $response->getCode() !== 307) {
                 throw $e;
             }
         }
         $location = $response->getHeader('Location');
-        if (!str_starts_with($location, self::URI)) {
+        if (! str_starts_with($location, self::URI)) {
             throw new \Exception(
                 'tldr.tech has tried redirecting away from the site: ' . $location
             );
@@ -100,7 +103,7 @@ class TldrTechBridge extends BridgeAbstract
                 'timestamp' => $date,
                 'content'   => $content,
             ];
-        } catch (HttpException $e) {
+        } catch (HttpException) {
             // archive occasionally returns broken URLs
             return;
         }
@@ -113,7 +116,7 @@ class TldrTechBridge extends BridgeAbstract
     {
         $html = getSimpleHTMLDOMCached((string) $url);
         $content = $html->find('div.content-center.mt-5', 0);
-        if (!$content) {
+        if (! $content) {
             throw new \Exception('Could not find content');
         }
         $subscribe_form = $content->find('div.mt-5 form', 0);

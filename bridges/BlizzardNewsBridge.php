@@ -3,9 +3,13 @@
 class BlizzardNewsBridge extends BridgeAbstract
 {
     const NAME = 'Blizzard News';
+
     const URI = 'https://news.blizzard.com';
+
     const DESCRIPTION = 'Blizzard (game company) newsfeed';
+
     const MAINTAINER = 'Niehztog';
+
     const PARAMETERS = [
         '' => [
             'locale' => [
@@ -25,13 +29,14 @@ class BlizzardNewsBridge extends BridgeAbstract
                     'Português (AL)' => 'pt-br',
                     'Русский' => 'ru-ru',
                     'ภาษาไทย' => 'th-th',
-                    '繁體中文' => 'zh-tw'
+                    '繁體中文' => 'zh-tw',
                 ],
                 'defaultValue' => 'en-us',
-                'title' => 'Select your language'
-            ]
-        ]
+                'title' => 'Select your language',
+            ],
+        ],
     ];
+
     const CACHE_TIMEOUT = 3600;
 
     private const PRODUCT_IDS = [
@@ -49,7 +54,7 @@ class BlizzardNewsBridge extends BridgeAbstract
         'blt2caca37e42f19839',
         'blt90855744d00cd378',
         'bltec70ad0ea4fd6d1d',
-        'blt500c1f8b5470bfdb'
+        'blt500c1f8b5470bfdb',
     ];
 
     private const API_PATH = '/api/news/blizzard?';
@@ -61,7 +66,7 @@ class BlizzardNewsBridge extends BridgeAbstract
     {
         $locale = $this->getInput('locale');
         $baseUrl = 'https://news.blizzard.com/' . $locale . self::API_PATH;
-        return $baseUrl .= implode('&', array_map(fn(string $id): string => 'feedCxpProductIds[]=' . $id, self::PRODUCT_IDS));
+        return $baseUrl .= implode('&', array_map(fn (string $id): string => 'feedCxpProductIds[]=' . $id, self::PRODUCT_IDS));
     }
 
     public function collectData(): void

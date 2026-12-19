@@ -1,21 +1,21 @@
 <?php
 
 /**
- *
  * The website i4wifi.cz is a wholesale distributor specializing in wireless, networking, and photovoltaic equipment, offering products from brands like MikroTik, Ubiquiti, and Hikvision. It provides a wide range of network solutions, technical support, and training services for businesses and professional installers in the Czech Republic and beyond.
  */
-
 class I4wifiBridge extends BridgeAbstract
 {
     const NAME = 'i4wifi';
+
     const URI = 'https://www.i4wifi.cz';
+
     const DESCRIPTION = 'Product news not only from the wireless, network and security technology sector from i4wifi.cz - Czech Republic';
+
     const MAINTAINER = 'pprenghyorg';
 
     // Only Articles are supported
     const PARAMETERS = [
-        'Product news' => [
-        ],
+        'Product news' => [],
     ];
 
     /**
@@ -25,7 +25,6 @@ class I4wifiBridge extends BridgeAbstract
      * resolves relative links within the content, and then delegates the data
      * extraction to the appropriate method (currently only `collectNews`).
      */
-
     public function collectData(): void
     {
         $html = getSimpleHTMLDOMCached($this->getURI(), 86400);
@@ -106,7 +105,7 @@ class I4wifiBridge extends BridgeAbstract
         return $images;
     }
 
-    #region Articles
+    # region Articles
 
     /**
      * Collects uri, timestamp, title, content and images in the news articles from the HTML and transforms to rss.
@@ -254,8 +253,8 @@ class I4wifiBridge extends BridgeAbstract
             // e.g. 'j. F Y' (10. abren 2025) - requires Czech locale
         ];
 
-            // Set locale for parsing month/day names (if using F, M, l, D)
-            // E.g. setlocale(LC_TIME, 'cs_CZ.UTF-8'); or 'en_US.UTF-8');
+        // Set locale for parsing month/day names (if using F, M, l, D)
+        // E.g. setlocale(LC_TIME, 'cs_CZ.UTF-8'); or 'en_US.UTF-8');
 
         foreach ($possibleFormats as $format) {
             // We will try to create a DateTime object from the given format
@@ -266,7 +265,7 @@ class I4wifiBridge extends BridgeAbstract
             // This is important to ensure that the format matches the ENTIRE string.
             if ($dateTime !== false) {
                 $errors = DateTime::getLastErrors();
-                if (!($errors)) {
+                if (! ($errors)) {
                     // Success! We found a valid format for the entire string.
                     return $dateTime;
                 }
@@ -277,5 +276,5 @@ class I4wifiBridge extends BridgeAbstract
         return null;
     }
 
-    #endregion
+    # endregion
 }

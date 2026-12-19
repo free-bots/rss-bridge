@@ -3,8 +3,11 @@
 class NautiljonBridge extends BridgeAbstract
 {
     const NAME = 'Nautiljon';
+
     const URI = 'https://www.nautiljon.com';
+
     const DESCRIPTION = 'Actualités et Brèves de Nautiljon.';
+
     const MAINTAINER = 'papjul';
 
     const PARAMETERS = [
@@ -17,11 +20,11 @@ class NautiljonBridge extends BridgeAbstract
                     'Actualités' => 'actualite',
                     'Brèves' => 'breves',
                 ],
-            ]
-        ]
+            ],
+        ],
     ];
 
-    private function formatDate($fright)
+    private function formatDate($fright): int|false|null
     {
         preg_match('#^(.*)</a>(.*)<a(.*)$#', $fright, $matches);
         if ($matches) {

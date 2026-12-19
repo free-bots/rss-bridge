@@ -3,9 +3,13 @@
 class ShanaprojectBridge extends BridgeAbstract
 {
     const MAINTAINER = 'logmanoriginal';
+
     const NAME = 'Shanaproject';
+
     const URI = 'https://www.shanaproject.com';
+
     const DESCRIPTION = 'Returns a list of anime from the current Season Anime List';
+
     const PARAMETERS = [
         [
             'min_episodes' => [
@@ -66,7 +70,7 @@ class ShanaprojectBridge extends BridgeAbstract
             // Skip if https://static.shanaproject.com/no-art.jpg
             if (
                 $this->getInput('require_banner')
-                && strpos($this->extractAnimeBackgroundImage($anime), 'no-art') !== false
+                && str_contains($this->extractAnimeBackgroundImage($anime), 'no-art')
             ) {
                 continue;
             }
@@ -115,11 +119,11 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Extracts the anime release date (timestamp)
-    private function extractAnimeTimestamp($anime)
+    private function extractAnimeTimestamp($anime): int|false|null
     {
         $timestamp = $anime->find('span.header_info_block', 1);
 
-        if (!$timestamp) {
+        if (! $timestamp) {
             return null;
         }
 
@@ -131,7 +135,7 @@ class ShanaprojectBridge extends BridgeAbstract
     {
         $author = $anime->find('span.header_info_block', 2);
 
-        if (!$author) {
+        if (! $author) {
             return null; // Sometimes the studio is unknown, so leave empty
         }
 
@@ -139,7 +143,7 @@ class ShanaprojectBridge extends BridgeAbstract
     }
 
     // Extracts the episode information (x of y released)
-    private function extractAnimeEpisodeInformation($anime)
+    private function extractAnimeEpisodeInformation($anime): ?string
     {
         $episode = $anime->find('div.header_info_episode', 0)
             or throwServerException('Could not find anime episode information!');

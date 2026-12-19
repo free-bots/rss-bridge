@@ -3,8 +3,11 @@
 class RutubeBridge extends BridgeAbstract
 {
     const NAME = 'Rutube';
+
     const URI = 'https://rutube.ru';
+
     const MAINTAINER = 'em92';
+
     const DESCRIPTION = 'Выводит ленту видео';
 
     const PARAMETERS = [
@@ -13,7 +16,7 @@ class RutubeBridge extends BridgeAbstract
                 'name' => 'ИД канала',
                 'exampleValue' => 1342940,  // Мятежник Джек
                 'type' => 'number',
-                'required' => true
+                'required' => true,
             ],
         ],
         'По плейлисту' => [
@@ -21,7 +24,7 @@ class RutubeBridge extends BridgeAbstract
                 'name' => 'ИД плейлиста',
                 'exampleValue' => 83641,  // QRUSH
                 'type' => 'number',
-                'required' => true
+                'required' => true,
             ],
         ],
         'По результатам поиска' => [
@@ -29,8 +32,8 @@ class RutubeBridge extends BridgeAbstract
                 'name' => 'Запрос',
                 'exampleValue' => 'SUREN',
                 'required' => true,
-            ]
-        ]
+            ],
+        ],
     ];
 
     protected $title;
@@ -56,13 +59,13 @@ class RutubeBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (is_null($this->title)) {
+        if ($this->title === null) {
             return parent::getName();
         }
         return $this->title . ' - ' . parent::getName();
     }
 
-    private function getJSONData($html)
+    private function getJSONData($html): mixed
     {
         $jsonDataRegex = '/window.reduxState = (.*);/';
         preg_match($jsonDataRegex, $html, $matches) || throwServerException('Could not find reduxState');
@@ -87,21 +90,21 @@ class RutubeBridge extends BridgeAbstract
         if ($this->getInput('c')) {
             $videosMethod1 = 'allVideos(' . $this->getInput('c') . ',)';
             $videosMethod2 = 'videos(' . $this->getInput('c') . ',)';
-            if (isset($reduxState->api->queries->$videosMethod1)) {
-                $videos = $reduxState->api->queries->$videosMethod1->data->results;
+            if (isset($reduxState->api->queries->{$videosMethod1})) {
+                $videos = $reduxState->api->queries->{$videosMethod1}->data->results;
             } else {
                 // Fallback to other method
                 // No idea what is difference between "allVideos" and "videos"
                 // Introduced while resolving https://github.com/RSS-Bridge/rss-bridge/issues/4716
-                $videos = $reduxState->api->queries->$videosMethod2->data->results;
+                $videos = $reduxState->api->queries->{$videosMethod2}->data->results;
             }
             $channelInfoMethod = 'channelInfo({"userChannelId":' . $this->getInput('c') . '})';
-            $this->title = $reduxState->api->queries->$channelInfoMethod->data->name;
+            $this->title = $reduxState->api->queries->{$channelInfoMethod}->data->name;
         } elseif ($this->getInput('p')) {
             $playListVideosMethod = 'getPlaylistVideos(' . $this->getInput('p') . ')';
-            $videos = $reduxState->api->queries->$playListVideosMethod->data->results;
+            $videos = $reduxState->api->queries->{$playListVideosMethod}->data->results;
             $playListMethod = 'getPlaylist(' . $this->getInput('p') . ')';
-            $this->title = $reduxState->api->queries->$playListMethod->data->title;
+            $this->title = $reduxState->api->queries->{$playListMethod}->data->title;
         } elseif ($this->getInput('s')) {
             $this->title = 'Поиск ' . $this->getInput('s');
         }

@@ -3,9 +3,13 @@
 class NPRBridge extends FeedExpander
 {
     const MAINTAINER = 'phantop';
+
     const NAME = 'NPR';
+
     const URI = 'https://www.npr.org/';
+
     const DESCRIPTION = 'Returns the latest articles from NPR';
+
     const PARAMETERS = [[
         'section' => [
             'name' => 'Site section',
@@ -157,8 +161,8 @@ class NPRBridge extends FeedExpander
                 'Books We Love' => '1251857292',
                 "NPR's Embedded: Supermajority " => '1254807812',
                 'Throughline: The Middle East Conflict' => '1255058395',
-            ]
-        ]
+            ],
+        ],
     ]];
 
     public function getIcon(): string
@@ -184,7 +188,7 @@ class NPRBridge extends FeedExpander
         // clean up related articles, duplicate image credit and enlarged versions
         $ads = 'aside.ad-wrap, span.credit, .bucket.img';
         $enlarge = '.enlarge-options, .enlarge_measure, .enlarge_html';
-        foreach ($text->find("$ads, $enlarge") as $ad) {
+        foreach ($text->find("{$ads}, {$enlarge}") as $ad) {
             $ad->remove();
         }
 

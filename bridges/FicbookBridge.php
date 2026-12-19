@@ -3,8 +3,11 @@
 class FicbookBridge extends BridgeAbstract
 {
     const NAME = 'Ficbook';
+
     const URI = 'https://ficbook.net/';
+
     const DESCRIPTION = 'No description provided';
+
     const MAINTAINER = 'logmanoriginal';
 
     const PARAMETERS = [
@@ -145,11 +148,11 @@ class FicbookBridge extends BridgeAbstract
             $this->items[] = $item;
 
             // Sort by time, descending
-            usort($this->items, fn(array $a, array $b) => $b['timestamp'] - $a['timestamp']);
+            usort($this->items, fn (array $a, array $b): int|float => $b['timestamp'] - $a['timestamp']);
         }
     }
 
-    private function fixDate($date)
+    private function fixDate($date): ?string
     {
         // FIXME: This list was generated using Google tranlator. Someone who
         // actually knows russian should check this list! Please keep in mind

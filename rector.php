@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Rector\CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector;
 use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
 use Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector;
 use Rector\CodingStyle\Rector\ClassLike\NewlineBetweenClassLikeStmtsRector;
@@ -10,10 +9,10 @@ use Rector\CodingStyle\Rector\ClassMethod\NewlineBeforeNewAssignSetRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Assign\RemoveDoubleAssignRector;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
-use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
 use Rector\DeadCode\Rector\If_\RemoveOverriddenAssignBeforeIfElseRector;
 use Rector\DeadCode\Rector\Stmt\RemoveUnreachableStatementRector;
 use Rector\Php73\Rector\String_\SensitiveHereNowDocRector;
+use Rector\Php80\Rector\Switch_\ChangeSwitchToMatchRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\StrictArrayParamDimFetchRector;
 
@@ -50,8 +49,6 @@ return RectorConfig::configure()
         ],
         // keep assigns that carry a comment
         RemoveUnusedVariableAssignRector::class => [
-            __DIR__ . '/bridges/AuctionetBridge.php',
-            __DIR__ . '/bridges/TwitterV2Bridge.php',
             __DIR__ . '/lib/TwitterClient.php',
         ],
         // temporarily disabled code
@@ -59,15 +56,12 @@ return RectorConfig::configure()
             __DIR__ . '/bridges/ReutersBridge.php',
             __DIR__ . '/bridges/VkBridge.php',
         ],
-        RemoveUnusedPrivateMethodParameterRector::class => [
-            __DIR__ . '/bridges/ReutersBridge.php',
-        ],
         RemoveOverriddenAssignBeforeIfElseRector::class => [
             __DIR__ . '/bridges/ReutersBridge.php',
         ],
-        // appends with [] and reads the array in a heredoc
-        InlineArrayReturnAssignRector::class => [
-            __DIR__ . '/bridges/InternetArchiveBridge.php',
+        // compares numeric strings to integers, match is strict
+        ChangeSwitchToMatchRector::class => [
+            __DIR__ . '/bridges/Releases3DSBridge.php',
         ],
         LocallyCalledStaticMethodToNonStaticRector::class,
         // keep heredoc labels as they are
@@ -77,11 +71,18 @@ return RectorConfig::configure()
         NewlineBeforeNewAssignSetRector::class,
         CatchExceptionNameMatchingTypeRector::class,
     ])
-    ->withPreparedSets(deadCode: true, codeQuality: true, codingStyle: true, typeDeclarations: true, typeDeclarationDocblocks: true, privatization: true, phpunitCodeQuality: true)
+    ->withPreparedSets(
+        deadCode: true,
+        codeQuality: true,
+        codingStyle: true,
+        typeDeclarations: true,
+        typeDeclarationDocblocks: true,
+        privatization: true,
+        phpunitCodeQuality: true,
+        phpunitNarrowAsserts: true,
+        phpunitMockToStub: true,
+    )
     ->withComposerBased()
     ->withImportNames(importShortClasses: false)
     ->withBootstrapFiles([__DIR__ . '/lib/bootstrap.php'])
-    ->withRules([
-        \Rector\PHPUnit\PHPUnit100\Rector\Class_\StaticDataProviderClassMethodRector::class,
-    ])
     ->withPhpSets();

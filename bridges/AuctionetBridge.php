@@ -3,9 +3,13 @@
 class AuctionetBridge extends BridgeAbstract
 {
     const NAME = 'Auctionet';
+
     const URI = 'https://www.auctionet.com';
+
     const DESCRIPTION = 'Fetches info about auction objects from Auctionet (an auction platform for many European auction houses)';
+
     const MAINTAINER = 'Qluxzz';
+
     const PARAMETERS = [[
         'category' => [
             'name' => 'Category',
@@ -180,7 +184,7 @@ class AuctionetBridge extends BridgeAbstract
                 'Wine, Port & Spirits' => [
                     'All' => '170-wine-port-spirits',
                 ],
-            ]
+            ],
         ],
         'sort_order' => [
             'name' => 'Sort order',
@@ -193,7 +197,7 @@ class AuctionetBridge extends BridgeAbstract
                 'Ending soonest' => 'end_asc_active',
                 'Lowest estimate' => 'estimate_asc',
                 'Highest estimate' => 'estimate_desc',
-                'Recently added' => 'recent'
+                'Recently added' => 'recent',
             ],
         ],
         'country' => [
@@ -206,8 +210,8 @@ class AuctionetBridge extends BridgeAbstract
                 'Germany' => 'DE',
                 'Spain' => 'ES',
                 'Sweden' => 'SE',
-                'United Kingdom' => 'GB'
-            ]
+                'United Kingdom' => 'GB',
+            ],
         ],
         'language' => [
             'name' => 'Language',
@@ -255,7 +259,6 @@ class AuctionetBridge extends BridgeAbstract
     {
         return $this->title ?: parent::getName();
     }
-
 
     /* HELPERS */
 
@@ -326,7 +329,7 @@ class AuctionetBridge extends BridgeAbstract
                 'title' => $title,
                 'uri' => self::URI . $relative_url,
                 'uid' => $id,
-                'content' => count($images) > 0 ? "<img src='$images[0]'/><br/>$title" : $title,
+                'content' => count($images) > 0 ? "<img src='{$images[0]}'/><br/>{$title}" : $title,
                 'enclosures' => array_slice($images, 1),
             ];
         }

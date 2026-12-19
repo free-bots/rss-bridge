@@ -3,9 +3,13 @@
 class OneFortuneADayBridge extends BridgeAbstract
 {
     const NAME = 'One Fortune a Day';
+
     const URI = 'https://github.com/fulmeek';
+
     const DESCRIPTION = 'Get a fortune quote every single day.';
+
     const MAINTAINER = 'fulmeek';
+
     const PARAMETERS = [[
         'time' => [
             'name'      => 'Time in UTC',
@@ -36,15 +40,16 @@ class OneFortuneADayBridge extends BridgeAbstract
                 '22:00' => 22,
                 '23:00' => 23,
             ],
-            'defaultValue' => 5
+            'defaultValue' => 5,
         ],
         'lucky' => [
             'name' => 'Lucky number (optional)',
-            'type' => 'text'
-        ]
+            'type' => 'text',
+        ],
     ]];
 
     const LIMIT_ITEMS = 7;
+
     const DAY_SECS = 86400;
 
     public function getDescription(): string
@@ -54,7 +59,7 @@ class OneFortuneADayBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        $time = gmmktime((int)$this->getInput('time'), 0, 0);
+        $time = gmmktime((int) $this->getInput('time'), 0, 0);
         if ($time > time()) {
             $time -= self::DAY_SECS;
         }
@@ -63,10 +68,10 @@ class OneFortuneADayBridge extends BridgeAbstract
             $seed = gmdate('Ymd', $time) . $this->getInput('lucky');
             $quote = $this->getQuote($seed);
 
-            $item['title']      = strftime('%A, %x', $time);
-            $item['content']    = htmlentities($quote, ENT_QUOTES, 'UTF-8');
-            $item['timestamp']  = $time;
-            $item['uid']        = hash('sha1', $seed);
+            $item['title'] = strftime('%A, %x', $time);
+            $item['content'] = htmlentities($quote, ENT_QUOTES, 'UTF-8');
+            $item['timestamp'] = $time;
+            $item['uid'] = hash('sha1', $seed);
 
             $this->items[] = $item;
 

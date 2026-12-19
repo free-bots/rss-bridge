@@ -5,16 +5,20 @@ declare(strict_types=1);
 class DealabsBridge extends PepperBridgeAbstract
 {
     const NAME = 'Dealabs';
+
     const URI = 'https://www.dealabs.com/';
+
     const DESCRIPTION = 'Affiche les Deals de Dealabs';
+
     const MAINTAINER = 'sysadminstory';
+
     const PARAMETERS = [
         'Recherche par Mot(s) clé(s)' => [
             'q' => [
                 'name' => 'Mot(s) clé(s)',
                 'type' => 'text',
                 'exampleValue' => 'lampe',
-                'required' => true
+                'required' => true,
             ],
             'hide_expired' => [
                 'name' => 'Masquer les éléments expirés',
@@ -29,13 +33,13 @@ class DealabsBridge extends PepperBridgeAbstract
                 'name' => 'Prix minimum',
                 'type' => 'text',
                 'title' => 'Prix mnimum en euros',
-                'required' => false
+                'required' => false,
             ],
             'priceTo' => [
                 'name' => 'Prix maximum',
                 'type' => 'text',
                 'title' => 'Prix maximum en euros',
-                'required' => false
+                'required' => false,
             ],
         ],
 
@@ -49,7 +53,7 @@ Exemple : Si l\'URL du groupe affichées dans le navigateur est :
 https://www.dealabs.com/groupe/abonnements-internet?sortBy=lowest_price
 Il faut alors saisir :
 abonnements-internet',
-                ],
+            ],
             'subgroups' => [
                 'name' => 'Catégorie',
                 'type' => 'text',
@@ -59,7 +63,7 @@ Exemple : Si l\'URL du groupe affichées dans le navigateur est :
 https://www.dealabs.com/groupe/telecommunications?groups=1071%2C1070&sortBy=new
 Il faut alors saisir :
 1071%2C1070',
-                ],
+            ],
             'order' => [
                 'name' => 'Trier par',
                 'type' => 'list',
@@ -67,8 +71,8 @@ Il faut alors saisir :
                 'values' => [
                     'Du deal le plus Hot au moins Hot' => '-hot',
                     'Du deal le plus récent au plus ancien' => '-nouveaux',
-                ]
-            ]
+                ],
+            ],
         ],
         'Surveillance Discussion' => [
             'url' => [
@@ -77,18 +81,15 @@ Il faut alors saisir :
                 'required' => true,
                 'title' => 'URL discussion à surveiller: https://www.dealabs.com/discussions/titre-1234',
                 'exampleValue' => 'https://www.dealabs.com/discussions/jeux-steam-gratuits-gleam-woobox-etc-1071415',
-                ],
+            ],
 
             'only_with_url' => [
                 'name' => 'Exclure les commentaires sans URL',
                 'type' => 'checkbox',
                 'title' => "Exclure les commentaires ne contenant pas d'URL dans le flux",
                 'defaultValue' => false,
-                ]
-
-
-            ]
-
+            ],
+        ],
     ];
 
     public $lang = [

@@ -3,17 +3,21 @@
 class SIMARBridge extends BridgeAbstract
 {
     const NAME = 'SIMAR';
+
     const URI = 'http://www.simar-louresodivelas.pt/';
+
     const DESCRIPTION = 'Verificar estado da rede SIMAR';
+
     const MAINTAINER = 'somini';
+
     const PARAMETERS = [
         'Público' => [
             'interventions' => [
                 'type' => 'checkbox',
                 'name' => 'Incluir Intervenções?',
                 'defaultValue' => 'checked',
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function collectData(): void

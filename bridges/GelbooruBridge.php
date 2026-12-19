@@ -3,8 +3,11 @@
 class GelbooruBridge extends BridgeAbstract
 {
     const MAINTAINER = 'mitsukarenai';
+
     const NAME = 'Gelbooru';
+
     const URI = 'https://gelbooru.com/';
+
     const DESCRIPTION = 'Returns images from given page';
 
     const PARAMETERS = [
@@ -14,32 +17,32 @@ class GelbooruBridge extends BridgeAbstract
                 'exampleValue' => 0,
                 'type' => 'text',
                 'required' => true,
-                'title' => 'Your Gelbooru API key'
+                'title' => 'Your Gelbooru API key',
             ],
             'user_id' => [
                 'name' => 'User ID',
                 'exampleValue' => 0,
                 'type' => 'number',
                 'required' => true,
-                'title' => 'Your Gelbooru user ID'
+                'title' => 'Your Gelbooru user ID',
             ],
             'p' => [
                 'name' => 'page',
                 'defaultValue' => 0,
-                'type' => 'number'
+                'type' => 'number',
             ],
             't' => [
                 'name' => 'tags',
                 'exampleValue' => 'solo',
-                'title' => 'Tags to search for'
+                'title' => 'Tags to search for',
             ],
             'l' => [
                 'name' => 'limit',
                 'exampleValue' => 100,
-                'title' => 'How many posts to retrieve (hard limit of 1000)'
-            ]
+                'title' => 'How many posts to retrieve (hard limit of 1000)',
+            ],
         ],
-        0 => []
+        0 => [],
     ];
 
     protected function getFullURI(): string

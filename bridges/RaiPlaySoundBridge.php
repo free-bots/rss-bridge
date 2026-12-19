@@ -5,19 +5,23 @@ declare(strict_types=1);
 class RaiPlaySoundBridge extends BridgeAbstract
 {
     const NAME = 'RaiPlay Sound';
+
     const URI = 'https://www.raiplaysound.it';
+
     const DESCRIPTION = 'Get feeds for shows in the Podcast and Audiolibri sections from RaiPlay Sound.';
+
     const MAINTAINER = 'giodi';
+
     const PARAMETERS = [
-    [
-      'path' => [
-        'name' => 'URL',
-        'required' => true,
-        'title' => 'Insert the URL to the page of a show.',
-        'exampleValue' => 'https://www.raiplaysound.it/programmi/ilfalso'
-      ],
-      'limit' => self::LIMIT,
-    ]
+        [
+            'path' => [
+                'name' => 'URL',
+                'required' => true,
+                'title' => 'Insert the URL to the page of a show.',
+                'exampleValue' => 'https://www.raiplaysound.it/programmi/ilfalso',
+            ],
+            'limit' => self::LIMIT,
+        ],
     ];
 
     /**
@@ -34,7 +38,6 @@ class RaiPlaySoundBridge extends BridgeAbstract
 
     /**
      * Holds the icon of the feed
-     *
      */
     private ?string $icon = null;
 
@@ -81,28 +84,25 @@ class RaiPlaySoundBridge extends BridgeAbstract
         }
     }
 
-    /** {@inheritdoc} */
     public function getName()
     {
-        if (!empty($this->title)) {
+        if (! empty($this->title)) {
             return $this->title;
         }
         return parent::getName();
     }
 
-    /** {@inheritdoc} */
     public function getURI()
     {
-        if (!empty($this->uri)) {
+        if (! empty($this->uri)) {
             return $this->uri;
         }
         return parent::getURI();
     }
 
-    /** {@inheritdoc} */
     public function getIcon()
     {
-        if (!empty($this->icon)) {
+        if (! empty($this->icon)) {
             return $this->icon;
         }
         return parent::getIcon();

@@ -3,22 +3,27 @@
 class StockFilingsBridge extends FeedExpander
 {
     const MAINTAINER = 'captn3m0';
+
     const NAME = 'SEC Stock filings';
+
     const URI = 'https://www.sec.gov/edgar/searchedgar/companysearch.html';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Tracks SEC Filings for a single company';
+
     const SEARCH_URL = 'https://www.sec.gov/cgi-bin/browse-edgar?owner=exclude&action=getcompany&CIK=';
+
     const WEBSITE_ROOT = 'https://www.sec.gov';
 
     const PARAMETERS = [
         [
-        'ticker' => [
-            'name'          => 'cik',
-            'required'      => true,
-            'exampleValue'  => 'AMD',
-            // https://stackoverflow.com/a/12827734
-            'pattern'       => '[A-Za-z0-9]+',
-        ],
+            'ticker' => [
+                'name'          => 'cik',
+                'required'      => true,
+                'exampleValue'  => 'AMD',
+                // https://stackoverflow.com/a/12827734
+                'pattern'       => '[A-Za-z0-9]+',
+            ],
         ]];
 
     public function getIcon(): string
@@ -44,7 +49,7 @@ class StockFilingsBridge extends FeedExpander
         foreach ($links as $link) {
             $href = $link->href;
 
-            if (substr($href, 0, 4) !== 'http') {
+            if (! str_starts_with($href, 'http')) {
                 $href = self::WEBSITE_ROOT . $href;
             }
             parse_str(html_entity_decode(parse_url($href, PHP_URL_QUERY)), $query);

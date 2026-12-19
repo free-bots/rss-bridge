@@ -3,9 +3,13 @@
 class FanaticalBridge extends BridgeAbstract
 {
     const NAME = 'Fanatical';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://www.fanatical.com/en/';
+
     const DESCRIPTION = 'Returns bundles from Fanatical.';
+
     const PARAMETERS = [[
         'type' => [
             'name' => 'Bundle type',
@@ -17,12 +21,12 @@ class FanaticalBridge extends BridgeAbstract
                 'ELearning' => 'elearning-',
                 'Games' => 'game',
                 'Software' => 'software-',
-            ]
-        ]
+            ],
+        ],
     ]];
 
-
     const IMGURL = 'https://fanatical.imgix.net/product/original/';
+
     public function collectData(): void
     {
         $api = 'https://www.fanatical.com/api/all/en';
@@ -63,7 +67,7 @@ class FanaticalBridge extends BridgeAbstract
                 $count = $tier['quantity'];
                 $price = round($tier['price']['USD'] / 100, 2);
                 $per = round($price / $count, 2);
-                $item['categories'][] = "$count at $per for $price total";
+                $item['categories'][] = "{$count} at {$per} for {$price} total";
             }
 
             $item['content'] .= '</ul>';

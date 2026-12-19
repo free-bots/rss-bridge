@@ -5,8 +5,11 @@ declare(strict_types=1);
 class FoxNewsTaxonomyBridge extends FeedExpander
 {
     const MAINTAINER = 'Scott';
+
     const NAME = 'Fox News Taxonomy Filter';
+
     const URI = 'https://www.foxnews.com/';
+
     const DESCRIPTION = 'Filters the Fox News latest feed by specific taxonomies using include/exclude lists.';
 
     const PARAMETERS = [
@@ -16,16 +19,16 @@ class FoxNewsTaxonomyBridge extends FeedExpander
                 'type' => 'text',
                 'required' => false,
                 'title' => 'Comma-separated taxonomies to KEEP',
-                'defaultValue' => 'politics, world, us' // Auto-populates the field
+                'defaultValue' => 'politics, world, us', // Auto-populates the field
             ],
             'exclude' => [
                 'name' => 'Exclude Taxonomies',
                 'type' => 'text',
                 'required' => false,
                 'title' => 'Comma-separated taxonomies to REMOVE',
-                'defaultValue' => 'deals, entertainment, sports' // Auto-populates the field
-            ]
-        ]
+                'defaultValue' => 'deals, entertainment, sports', // Auto-populates the field
+            ],
+        ],
     ];
 
     public function collectData(): void

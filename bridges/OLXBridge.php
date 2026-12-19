@@ -3,13 +3,16 @@
 class OLXBridge extends BridgeAbstract
 {
     const NAME = 'OLX';
+
     const DESCRIPTION = <<<'EOF'
 Returns the search results from the OLX auctioning platforms
 (Bulgaria, Kazakhstan, Poland, Portugal, Romania, Ukraine and Uzbekistan only)
 EOF;
 
     const URI = 'https://www.olx.com';
+
     const MAINTAINER = 'wrobelda';
+
     const PARAMETERS = [[
         'url' => [
             'name' => 'Search URL',
@@ -20,16 +23,16 @@ EOF;
         ],
         'includePostsWithoutPricetag' => [
             'type' => 'checkbox',
-            'name' => 'Include posts without price tag'
+            'name' => 'Include posts without price tag',
         ],
         'includeFeaturedPosts' => [
             'type' => 'checkbox',
-            'name' => 'Include featured posts'
+            'name' => 'Include featured posts',
         ],
         'shippingOfferedOnly' => [
             'type' => 'checkbox',
-            'name' => 'Only posts with shipping offered'
-        ]
+            'name' => 'Only posts with shipping offered',
+        ],
     ]];
 
     private function getHostname()
@@ -56,7 +59,7 @@ EOF;
     public function getName()
     {
         $url = $this->getInput('url');
-        if (!$url) {
+        if (! $url) {
             return parent::getName();
         }
 
@@ -85,7 +88,7 @@ EOF;
 
         $listingAds = [];
         // Possessive repeats avoid exhausting PCRE on large JSON-encoded state strings.
-        if (preg_match('/window\.__PRERENDERED_STATE__\s*=\s*("[^"\\\\]*+(?:\\\\.[^"\\\\]*+)*+")/', (string)$html, $matches)) {
+        if (preg_match('/window\.__PRERENDERED_STATE__\s*=\s*("[^"\\\\]*+(?:\\\\.[^"\\\\]*+)*+")/', (string) $html, $matches)) {
             $state = Json::decode(Json::decode($matches[1]));
             $listingAds = array_column($state['listing']['listing']['ads'] ?? [], null, 'id');
         }
@@ -100,12 +103,12 @@ EOF;
         foreach ($results as $post) {
             $item = [];
 
-            if (!$this->getInput('includeFeaturedPosts') && $post->find('div[data-testid="adCard-featured"]', 0)) {
+            if (! $this->getInput('includeFeaturedPosts') && $post->find('div[data-testid="adCard-featured"]', 0)) {
                 continue;
             }
 
             $price = $post->find('p[data-testid="ad-price"]', 0)->plaintext ?? '';
-            if (!$this->getInput('includePostsWithoutPricetag') && !$price) {
+            if (! $this->getInput('includePostsWithoutPricetag') && ! $price) {
                 continue;
             }
 
@@ -132,7 +135,7 @@ EOF;
             $articleHTMLContent = defaultLinkTo($articleHTMLContent, $this->getHostname());
 
             $shippingOffered = $articleHTMLContent->find('img[alt="Safety Badge"]', 0)->src ?? false;
-            if ($this->getInput('shippingOfferedOnly') && !$shippingOffered) {
+            if ($this->getInput('shippingOfferedOnly') && ! $shippingOffered) {
                 continue;
             }
 
@@ -168,7 +171,7 @@ EOF;
             }
 
             $descriptionHtml = $articleHTMLContent->find('div[data-cy="ad_description"] div', 0)->innertext ?? false;
-            if (!$descriptionHtml) {
+            if (! $descriptionHtml) {
                 $descriptionHtml = $articleHTMLContent->find('div[id="description"] div[data-read-more]', 0)->innertext ?? false;
             }
 
@@ -202,12 +205,12 @@ EOF;
     <tbody>
       <tr>
         <td>
-          <p>$location</p>
-          <p><span style="font-weight:bold">$price</span> $negotiable <span><img src="$shippingOffered"</img></span></p>
+          <p>{$location}</p>
+          <p><span style="font-weight:bold">{$price}</span> {$negotiable} <span><img src="{$shippingOffered}"</img></span></p>
         </td>
       </tr>
       <tr>
-        <td>$descriptionHtml</td>
+        <td>{$descriptionHtml}</td>
       </tr>
     </tbody>
 </table>

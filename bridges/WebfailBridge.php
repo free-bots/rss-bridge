@@ -3,9 +3,13 @@
 class WebfailBridge extends BridgeAbstract
 {
     const MAINTAINER = 'logmanoriginal';
+
     const URI = 'https://webfail.com';
+
     const NAME = 'Webfail';
+
     const DESCRIPTION = 'Returns the latest fails';
+
     const PARAMETERS = [
         'By content type' => [
             'language' => [
@@ -14,9 +18,9 @@ class WebfailBridge extends BridgeAbstract
                 'title' => 'Select your language',
                 'values' => [
                     'English' => 'en',
-                    'German' => 'de'
+                    'German' => 'de',
                 ],
-                'defaultValue' => 'English'
+                'defaultValue' => 'English',
             ],
             'type' => [
                 'name' => 'Type',
@@ -27,16 +31,16 @@ class WebfailBridge extends BridgeAbstract
                     'Facebook' => '/ffdts',
                     'Images' => '/images',
                     'Videos' => '/videos',
-                    'Gifs' => '/gifs'
+                    'Gifs' => '/gifs',
                 ],
-                'defaultValue' => 'None'
-            ]
-        ]
+                'defaultValue' => 'None',
+            ],
+        ],
     ];
 
     public function getURI()
     {
-        if (is_null($this->getInput('language'))) {
+        if ($this->getInput('language') === null) {
             return parent::getURI();
         }
 
@@ -50,19 +54,11 @@ class WebfailBridge extends BridgeAbstract
 
         $type = $this->getKey('type');
 
-        switch (strtolower($type)) {
-            case 'facebook':
-            case 'videos':
-                $this->extractNews($html, $type);
-                break;
-            case 'none':
-            case 'images':
-            case 'gifs':
-                $this->extractArticle($html);
-                break;
-            default:
-                throwClientException('Unknown type: ' . $type);
-        }
+        match (strtolower($type)) {
+            'facebook', 'videos' => $this->extractNews($html, $type),
+            'none', 'images', 'gifs' => $this->extractArticle($html),
+            default => throwClientException('Unknown type: ' . $type),
+        };
     }
 
     private function extractNews(\simple_html_dom $html, $type): void
@@ -83,12 +79,12 @@ class WebfailBridge extends BridgeAbstract
             }
 
             $description = '';
-            if (!is_null($element->find('div.wf-news-description', 0))) {
+            if ($element->find('div.wf-news-description', 0) !== null) {
                 $description = $element->find('div.wf-news-description', 0)->innertext;
             }
 
             $infoElement = $element->find('div.wf-small', 0);
-            if (!is_null($infoElement)) {
+            if ($infoElement !== null) {
                 if (preg_match('/(\d{2}\.\d{2}\.\d{4})/m', $infoElement->innertext, $matches) === 1) {
                     $dt = DateTime::createFromFormat('!d.m.Y', $matches[1]);
                     if ($dt !== false) {
@@ -117,18 +113,18 @@ class WebfailBridge extends BridgeAbstract
             $item['title'] = $this->fixTitle($article->find('a', 1)->innertext);
 
             // Images, videos and gifs are provided in their own unique way
-            if (!is_null($article->find('img.wf-image', 0))) { // Image type
+            if ($article->find('img.wf-image', 0) !== null) { // Image type
                 $item['uri'] = $this->getURI() . $article->find('a', 2)->href;
                 $item['content'] = '<a href="'
                 . $item['uri']
                 . '"><img src="'
                 . $article->find('img.wf-image', 0)->src
                 . '"></a>';
-            } elseif (!is_null($article->find('div.wf-video', 0))) { // Video type
+            } elseif ($article->find('div.wf-video', 0) !== null) { // Video type
                 $videoId = $this->getVideoId($article->find('div.wf-play', 0)->onclick);
                 $item['uri'] = 'https://www.youtube.com/watch?v=' . $videoId;
                 $item['content'] = handleYoutube($videoId);
-            } elseif (!is_null($article->find('video[id*=gif-]', 0))) { // Gif type
+            } elseif ($article->find('video[id*=gif-]', 0) !== null) { // Gif type
                 $item['uri'] = $this->getURI() . $article->find('a', 2)->href;
                 $item['content'] = '<video controls src="'
                 . $article->find('video[id*=gif-]', 0)->src

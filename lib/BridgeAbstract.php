@@ -3,8 +3,11 @@
 abstract class BridgeAbstract
 {
     const NAME = null;
+
     const URI = null;
+
     const DONATION_URI = '';
+
     const DESCRIPTION = 'No description provided';
 
     /**
@@ -18,7 +21,9 @@ abstract class BridgeAbstract
     const CACHE_TIMEOUT = 3600;
 
     const CONFIGURATION = [];
+
     const PARAMETERS = [];
+
     const TEST_DETECT_PARAMETERS = [];
 
     /**
@@ -32,19 +37,17 @@ abstract class BridgeAbstract
     ];
 
     protected array $items = [];
+
     protected array $inputs = [];
+
     protected ?string $queriedContext = '';
+
     private array $configuration = [];
 
-    protected CacheInterface $cache;
-    protected Logger $logger;
-
     public function __construct(
-        CacheInterface $cache,
-        Logger $logger
+        protected CacheInterface $cache,
+        protected Logger $logger
     ) {
-        $this->cache = $cache;
-        $this->logger = $logger;
     }
 
     abstract public function collectData();
@@ -179,7 +182,7 @@ abstract class BridgeAbstract
             $this->queriedContext = $queriedContext;
         }
 
-        if (is_null($this->queriedContext)) {
+        if ($this->queriedContext === null) {
             throwClientException('Required parameter(s) missing');
         }
 
@@ -209,7 +212,7 @@ abstract class BridgeAbstract
         }
 
         foreach ($contextNames as $context) {
-            if (!isset($parameters[$context])) {
+            if (! isset($parameters[$context])) {
                 // unknown context provided by client, throw exception here? or continue?
             }
 
@@ -225,7 +228,7 @@ abstract class BridgeAbstract
                         $this->inputs[$context][$name]['value'] = $input[$context][$name]['value'] ?? false;
                         break;
                     case 'list':
-                        if (!isset($parameter['defaultValue'])) {
+                        if (! isset($parameter['defaultValue'])) {
                             $firstItem = reset($parameter['values']);
                             if (is_array($firstItem)) {
                                 $firstItem = reset($firstItem);
@@ -287,7 +290,7 @@ abstract class BridgeAbstract
      */
     public function getKey($input)
     {
-        if (!isset($this->inputs[$this->queriedContext][$input]['value'])) {
+        if (! isset($this->inputs[$this->queriedContext][$input]['value'])) {
             return null;
         }
 
@@ -302,12 +305,12 @@ abstract class BridgeAbstract
 
         $needle = $this->inputs[$this->queriedContext][$input]['value'];
         foreach ($contexts[$contextName][$input]['values'] as $first_level_key => $first_level_value) {
-            if (!is_array($first_level_value) && $needle === (string)$first_level_value) {
+            if (! is_array($first_level_value) && $needle === (string) $first_level_value) {
                 return $first_level_key;
             }
             if (is_array($first_level_value)) {
                 foreach ($first_level_value as $second_level_key => $second_level_value) {
-                    if ($needle === (string)$second_level_value) {
+                    if ($needle === (string) $second_level_value) {
                         return $second_level_key;
                     }
                 }

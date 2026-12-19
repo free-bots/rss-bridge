@@ -14,7 +14,7 @@
  *
  * This class extends {@see BridgeAbstract}, which means it incorporates and
  * extends all of its functionality.
- **/
+ */
 abstract class XPathAbstract extends BridgeAbstract
 {
     /**
@@ -315,35 +315,22 @@ abstract class XPathAbstract extends BridgeAbstract
      */
     private function getParam(string $name)
     {
-        switch ($name) {
-            case 'url':
-                return $this->getSourceUrl();
-            case 'feed_title':
-                return $this->getExpressionTitle();
-            case 'feed_icon':
-                return $this->getExpressionIcon();
-            case 'item':
-                return $this->getExpressionItem();
-            case 'title':
-                return $this->getExpressionItemTitle();
-            case 'content':
-                return $this->getExpressionItemContent();
-            case 'uri':
-                return $this->getExpressionItemUri();
-            case 'author':
-                return $this->getExpressionItemAuthor();
-            case 'timestamp':
-                return $this->getExpressionItemTimestamp();
-            case 'enclosures':
-                return $this->getExpressionItemEnclosures();
-            case 'categories':
-                return $this->getExpressionItemCategories();
-            case 'fix_encoding':
-                return $this->getSettingFixEncoding();
-            case 'raw_content':
-                return $this->getSettingUseRawItemContent();
-        }
-        return null;
+        return match ($name) {
+            'url' => $this->getSourceUrl(),
+            'feed_title' => $this->getExpressionTitle(),
+            'feed_icon' => $this->getExpressionIcon(),
+            'item' => $this->getExpressionItem(),
+            'title' => $this->getExpressionItemTitle(),
+            'content' => $this->getExpressionItemContent(),
+            'uri' => $this->getExpressionItemUri(),
+            'author' => $this->getExpressionItemAuthor(),
+            'timestamp' => $this->getExpressionItemTimestamp(),
+            'enclosures' => $this->getExpressionItemEnclosures(),
+            'categories' => $this->getExpressionItemCategories(),
+            'fix_encoding' => $this->getSettingFixEncoding(),
+            'raw_content' => $this->getSettingUseRawItemContent(),
+            default => null,
+        };
     }
 
     /**
@@ -431,11 +418,11 @@ abstract class XPathAbstract extends BridgeAbstract
             ];
             foreach ($parameters as $parameter) {
                 $expression = $this->getParam($parameter);
-                if ('' === $expression) {
+                if ($expression === '') {
                     continue;
                 }
 
-                //can be a string or DOMNodeList, depending on the expression result
+                // can be a string or DOMNodeList, depending on the expression result
                 $typedResult = @$xpath->evaluate($expression, $entry);
                 if (
                     $typedResult === false || ($typedResult instanceof \DOMNodeList && count($typedResult) === 0)
@@ -444,20 +431,20 @@ abstract class XPathAbstract extends BridgeAbstract
                     continue;
                 }
 
-                if ('categories' === $parameter && $typedResult instanceof \DOMNodeList) {
+                if ($parameter === 'categories' && $typedResult instanceof \DOMNodeList) {
                     $value = [];
                     foreach ($typedResult as $domNode) {
                         $value[] = $this->getItemValueOrNodeValue($domNode, false);
                     }
                 } else {
-                    $value = $this->getItemValueOrNodeValue($typedResult, 'content' === $parameter);
+                    $value = $this->getItemValueOrNodeValue($typedResult, $parameter === 'content');
                 }
 
                 $item[$parameter] = $this->formatParamValue($parameter, $value);
             }
 
             $itemId = $this->generateItemId($item);
-            if (null !== $itemId) {
+            if ($itemId !== null) {
                 $item['uid'] = $itemId;
             }
 
@@ -470,8 +457,8 @@ abstract class XPathAbstract extends BridgeAbstract
      */
     protected function formatParamValue($param, $value)
     {
-        $value = is_array($value) ? array_map('trim', $value) : trim($value);
-        $value = is_array($value) ? array_map([$this, 'fixEncoding'], $value) : $this->fixEncoding($value);
+        $value = is_array($value) ? array_map(trim(...), $value) : trim($value);
+        $value = is_array($value) ? array_map($this->fixEncoding(...), $value) : $this->fixEncoding($value);
         switch ($param) {
             case 'title':
                 return $this->formatItemTitle($value);
@@ -531,8 +518,8 @@ abstract class XPathAbstract extends BridgeAbstract
             return '';
         }
         if (
-            strpos($value, 'http://') === 0
-            || strpos($value, 'https://') === 0
+            str_starts_with($value, 'http://')
+            || str_starts_with($value, 'https://')
         ) {
             return $value;
         }
@@ -599,7 +586,7 @@ abstract class XPathAbstract extends BridgeAbstract
     {
         $pattern = '~(?:http(?:s)?:)?[\/a-zA-Z0-9\-=_,\.\%]+\.(?:jpg|gif|png|jpeg|ico|mp3|webp){1}~i';
         $result = preg_match($pattern, $mediaUrl, $matches);
-        if (1 !== $result) {
+        if ($result !== 1) {
             return null;
         }
         return urljoin($this->feedUri, $matches[0]);
@@ -628,7 +615,7 @@ abstract class XPathAbstract extends BridgeAbstract
         if (is_string($typedResult)) {
             return $typedResult;
         }
-        if (null === $typedResult) {
+        if ($typedResult === null) {
             return '';
         }
 
@@ -644,7 +631,7 @@ abstract class XPathAbstract extends BridgeAbstract
      */
     protected function fixEncoding($input)
     {
-        return $this->getParam('fix_encoding') ? utf8_decode($input) : $input;
+        return $this->getParam('fix_encoding') ? mb_convert_encoding($input, 'ISO-8859-1', 'UTF-8') : $input;
     }
 
     /**

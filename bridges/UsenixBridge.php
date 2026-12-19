@@ -5,12 +5,15 @@ declare(strict_types=1);
 final class UsenixBridge extends BridgeAbstract
 {
     const NAME = 'USENIX';
+
     const URI = 'https://www.usenix.org/publications';
+
     const DESCRIPTION = 'Digital publications from USENIX (usenix.org)';
+
     const MAINTAINER = 'dvikan';
+
     const PARAMETERS = [
-        'USENIX ;login:' => [
-        ],
+        'USENIX ;login:' => [],
     ];
 
     public function collectData(): void
@@ -55,7 +58,7 @@ final class UsenixBridge extends BridgeAbstract
         $html = getSimpleHTMLDOMCached($uri);
         $content = $html->find('.paragraphs-items-full', 0)->innertext;
         $extra = $html->find('fieldset', 0);
-        if (!empty($extra)) {
+        if (! empty($extra)) {
             $content .= $extra->innertext;
         }
 
@@ -66,7 +69,7 @@ final class UsenixBridge extends BridgeAbstract
 
         return [
             'content' => $content,
-            'categories' => $tags
+            'categories' => $tags,
         ];
     }
 }

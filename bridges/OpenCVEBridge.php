@@ -3,7 +3,9 @@
 class OpenCVEBridge extends BridgeAbstract
 {
     const MAINTAINER = 'sqrtminusone';
+
     const NAME = 'OpenCVE';
+
     const URI = 'https://opencve.io';
 
     const CACHE_TIMEOUT = 3600; // 1 hour
@@ -15,47 +17,47 @@ class OpenCVEBridge extends BridgeAbstract
                 'name' => 'OpenCVE Instance',
                 'required' => true,
                 'defaultValue' => 'https://app.opencve.io',
-                'exampleValue' => 'https://app.opencve.io'
+                'exampleValue' => 'https://app.opencve.io',
             ],
             'login' => [
                 'name' => 'Login',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'password' => [
                 'name' => 'Password',
                 'type' => 'text',
-                'required' => true
+                'required' => true,
             ],
             'pages' => [
                 'name' => 'Number of pages',
                 'type' => 'number',
                 'required' => false,
                 'exampleValue' => 1,
-                'defaultValue' => 1
+                'defaultValue' => 1,
             ],
             'filter' => [
                 'name' => 'Filter',
                 'type' => 'text',
                 'required' => false,
                 'exampleValue' => 'search:jenkins;product:gitlab,cvss:critical',
-                'title' => 'Syntax: param1:value1,param2:value2;param1query2:param2query2. See https://docs.opencve.io/api/cve/ for parameters'
+                'title' => 'Syntax: param1:value1,param2:value2;param1query2:param2query2. See https://docs.opencve.io/api/cve/ for parameters',
             ],
             'upd_timestamp' => [
                 'name' => 'Use updated_at instead of created_at as timestamp',
-                'type' => 'checkbox'
+                'type' => 'checkbox',
             ],
             'trunc_summary' => [
                 'name' => 'Truncate summary for header',
                 'type' => 'number',
-                'defaultValue' => 100
+                'defaultValue' => 100,
             ],
             'fetch_contents' => [
                 'name' => 'Fetch detailed contents for CVEs',
                 'defaultValue' => 'checked',
-                'type' => 'checkbox'
-            ]
-        ]
+                'type' => 'checkbox',
+            ],
+        ],
     ];
 
     const CSS = '
@@ -145,7 +147,9 @@ class OpenCVEBridge extends BridgeAbstract
 
         foreach ($queries as $queryName => $query) {
             for ($i = 1; $i <= $this->getInput('pages'); $i++) {
-                $queryPaginated = array_merge($query, ['page' => $i]);
+                $queryPaginated = array_merge($query, [
+                    'page' => $i,
+                ]);
                 $url = $instance . '/api/cve?' . http_build_query($queryPaginated);
 
                 $response = getContents($url, [$authHeader]);
@@ -186,7 +190,7 @@ class OpenCVEBridge extends BridgeAbstract
                 }
             }
         }
-        usort($this->items, fn(array $a, array $b) => $b['timestamp'] - $a['timestamp']);
+        usort($this->items, fn (array $a, array $b): int|float => $b['timestamp'] - $a['timestamp']);
     }
 
     private function getTitle(string $titlePrefix, $cveItem): string
@@ -303,10 +307,10 @@ class OpenCVEBridge extends BridgeAbstract
             if ($score >= $critical_thr) {
                 $importance = 'CRITICAL';
                 $class = 'cvss-crit-color';
-            } else if ($score >= $high_thr) {
+            } elseif ($score >= $high_thr) {
                 $importance = 'HIGH';
                 $class = 'cvss-high-color';
-            } else if ($score >= $medium_thr) {
+            } elseif ($score >= $medium_thr) {
                 $importance = 'MEDIUM';
                 $class = 'cvss-medium-color';
             } else {
@@ -337,7 +341,7 @@ class OpenCVEBridge extends BridgeAbstract
         $vectorComponents = [];
         $parts = explode('/', $cvssVector);
 
-        if (!preg_match('/^CVSS:3\.[01]/', $parts[0])) {
+        if (! preg_match('/^CVSS:3\.[01]/', $parts[0])) {
             return 'Error: Not a valid CVSS v3.0 or v3.1 vector';
         }
 
@@ -349,14 +353,44 @@ class OpenCVEBridge extends BridgeAbstract
         }
 
         $readableNames = [
-            'AV' => ['N' => 'Network', 'A' => 'Adjacent', 'L' => 'Local', 'P' => 'Physical'],
-            'AC' => ['L' => 'Low', 'H' => 'High'],
-            'PR' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'UI' => ['N' => 'None', 'R' => 'Required'],
-            'S'  => ['U' => 'Unchanged', 'C' => 'Changed'],
-            'C'  => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'I'  => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'A'  => ['N' => 'None', 'L' => 'Low', 'H' => 'High']
+            'AV' => [
+                'N' => 'Network',
+                'A' => 'Adjacent',
+                'L' => 'Local',
+                'P' => 'Physical',
+            ],
+            'AC' => [
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'PR' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'UI' => [
+                'N' => 'None',
+                'R' => 'Required',
+            ],
+            'S'  => [
+                'U' => 'Unchanged',
+                'C' => 'Changed',
+            ],
+            'C'  => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'I'  => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'A'  => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
         ];
 
         $data = new stdClass();
@@ -405,21 +439,69 @@ class OpenCVEBridge extends BridgeAbstract
         }
 
         $readableNames = [
-            'AV' => ['L' => 'Local', 'A' => 'Adjacent Network', 'N' => 'Network'],
-            'AC' => ['H' => 'High', 'M' => 'Medium', 'L' => 'Low'],
-            'Au' => ['M' => 'Multiple', 'S' => 'Single', 'N' => 'None'],
-            'C'  => ['N' => 'None', 'P' => 'Partial', 'C' => 'Complete'],
-            'I'  => ['N' => 'None', 'P' => 'Partial', 'C' => 'Complete'],
-            'A'  => ['N' => 'None', 'P' => 'Partial', 'C' => 'Complete']
+            'AV' => [
+                'L' => 'Local',
+                'A' => 'Adjacent Network',
+                'N' => 'Network',
+            ],
+            'AC' => [
+                'H' => 'High',
+                'M' => 'Medium',
+                'L' => 'Low',
+            ],
+            'Au' => [
+                'M' => 'Multiple',
+                'S' => 'Single',
+                'N' => 'None',
+            ],
+            'C'  => [
+                'N' => 'None',
+                'P' => 'Partial',
+                'C' => 'Complete',
+            ],
+            'I'  => [
+                'N' => 'None',
+                'P' => 'Partial',
+                'C' => 'Complete',
+            ],
+            'A'  => [
+                'N' => 'None',
+                'P' => 'Partial',
+                'C' => 'Complete',
+            ],
         ];
 
         $metricValues = [
-            'AV' => ['L' => 0.395, 'A' => 0.646, 'N' => 1.0],
-            'AC' => ['H' => 0.35, 'M' => 0.61, 'L' => 0.71],
-            'Au' => ['M' => 0.45, 'S' => 0.56, 'N' => 0.704],
-            'C'  => ['N' => 0, 'P' => 0.275, 'C' => 0.660],
-            'I'  => ['N' => 0, 'P' => 0.275, 'C' => 0.660],
-            'A'  => ['N' => 0, 'P' => 0.275, 'C' => 0.660]
+            'AV' => [
+                'L' => 0.395,
+                'A' => 0.646,
+                'N' => 1.0,
+            ],
+            'AC' => [
+                'H' => 0.35,
+                'M' => 0.61,
+                'L' => 0.71,
+            ],
+            'Au' => [
+                'M' => 0.45,
+                'S' => 0.56,
+                'N' => 0.704,
+            ],
+            'C'  => [
+                'N' => 0,
+                'P' => 0.275,
+                'C' => 0.660,
+            ],
+            'I'  => [
+                'N' => 0,
+                'P' => 0.275,
+                'C' => 0.660,
+            ],
+            'A'  => [
+                'N' => 0,
+                'P' => 0.275,
+                'C' => 0.660,
+            ],
         ];
 
         $confImpact = $metricValues['C'][$vectorComponents['C']] ?? 0;
@@ -477,7 +559,7 @@ class OpenCVEBridge extends BridgeAbstract
         $vectorComponents = [];
         $parts = explode('/', $cvssVector);
 
-        if (!preg_match('/^CVSS:4\.0/', $parts[0])) {
+        if (! preg_match('/^CVSS:4\.0/', $parts[0])) {
             return 'Error: Not a valid CVSS v4.0 vector';
         }
 
@@ -489,17 +571,60 @@ class OpenCVEBridge extends BridgeAbstract
         }
 
         $readableNames = [
-            'AV' => ['N' => 'Network', 'A' => 'Adjacent', 'L' => 'Local', 'P' => 'Physical'],
-            'AC' => ['L' => 'Low', 'H' => 'High'],
-            'AT' => ['N' => 'None', 'P' => 'Present'],
-            'PR' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'UI' => ['N' => 'None', 'P' => 'Passive', 'A' => 'Active'],
-            'VC' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'VI' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'VA' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'SC' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'SI' => ['N' => 'None', 'L' => 'Low', 'H' => 'High'],
-            'SA' => ['N' => 'None', 'L' => 'Low', 'H' => 'High']
+            'AV' => [
+                'N' => 'Network',
+                'A' => 'Adjacent',
+                'L' => 'Local',
+                'P' => 'Physical',
+            ],
+            'AC' => [
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'AT' => [
+                'N' => 'None',
+                'P' => 'Present',
+            ],
+            'PR' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'UI' => [
+                'N' => 'None',
+                'P' => 'Passive',
+                'A' => 'Active',
+            ],
+            'VC' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'VI' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'VA' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'SC' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'SI' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
+            'SA' => [
+                'N' => 'None',
+                'L' => 'Low',
+                'H' => 'High',
+            ],
         ];
 
         $data = new stdClass();
@@ -546,10 +671,9 @@ class OpenCVEBridge extends BridgeAbstract
             </div>';
     }
 
-
     private function getVendors($datum): string
     {
-        if (count((array)$datum->vendors) === 0) {
+        if (count((array) $datum->vendors) === 0) {
             return '';
         }
 
@@ -558,13 +682,13 @@ class OpenCVEBridge extends BridgeAbstract
             $pieces = explode('$PRODUCT$', $vendor_str);
             if (count($pieces) === 1) {
                 $vendor = $pieces[0];
-                if (!array_key_exists($vendor, $vendor_data)) {
+                if (! array_key_exists($vendor, $vendor_data)) {
                     $vendor_data[$vendor] = [];
                 }
             } else {
                 $vendor = $pieces[0];
                 $product = $pieces[1];
-                if (!array_key_exists($vendor, $vendor_data)) {
+                if (! array_key_exists($vendor, $vendor_data)) {
                     $vendor_data[$vendor] = [];
                 }
                 $vendor_data[$vendor][] = $product;

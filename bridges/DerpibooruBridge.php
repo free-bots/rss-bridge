@@ -3,8 +3,11 @@
 class DerpibooruBridge extends BridgeAbstract
 {
     const NAME = 'Derpibooru';
+
     const URI = 'https://derpibooru.org/';
+
     const DESCRIPTION = 'Returns newest images from a Derpibooru search';
+
     const CACHE_TIMEOUT = 300; // 5min
     const MAINTAINER = 'Roliga';
 
@@ -19,17 +22,17 @@ class DerpibooruBridge extends BridgeAbstract
                     'Legacy Default' => 37431,
                     '18+ Dark' => 37429,
                     'Maximum Spoilers' => 37430,
-                    'Default' => 100073
+                    'Default' => 100073,
                 ],
-                'defaultValue' => 56027
+                'defaultValue' => 56027,
 
             ],
             'q' => [
                 'name' => 'Query',
                 'required' => true,
                 'exampleValue' => 'dog',
-            ]
-        ]
+            ],
+        ],
     ];
 
     public function detectParameters($url): ?array
@@ -55,7 +58,7 @@ class DerpibooruBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('q'))) {
+        if ($this->getInput('q') !== null) {
             return 'Derpibooru search for: '
                 . $this->getInput('q');
         }
@@ -64,7 +67,7 @@ class DerpibooruBridge extends BridgeAbstract
 
     public function getURI()
     {
-        if (!is_null($this->getInput('f')) && !is_null($this->getInput('q'))) {
+        if ($this->getInput('f') !== null && $this->getInput('q') !== null) {
             return self::URI
             . 'search?filter_id='
             . urlencode($this->getInput('f'))

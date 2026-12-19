@@ -8,18 +8,21 @@
 class IvooxBridge extends BridgeAbstract
 {
     const NAME = 'Ivoox';
+
     const URI = 'https://www.ivoox.com/';
+
     const CACHE_TIMEOUT = 10800; // 3h
     const DESCRIPTION = 'Returns the 10 newest episodes by keyword search';
+
     const MAINTAINER = 'xurxof'; // based on YoutubeBridge by mitsukarenai
     const PARAMETERS = [
         'Search result' => [
             's' => [
                 'name' => 'keyword',
                 'required' => true,
-                'exampleValue' => 'car'
-            ]
-        ]
+                'exampleValue' => 'car',
+            ],
+        ],
     ];
 
     private function ivBridgeAddItem(
@@ -28,7 +31,7 @@ class IvooxBridge extends BridgeAbstract
         $episode_title,
         $author_name,
         $episode_description,
-        $publication_date,
+        int|false $publication_date,
         $episode_duration
     ): void {
         $item = [];
@@ -49,7 +52,7 @@ class IvooxBridge extends BridgeAbstract
 
         foreach ($html->find('div.flip-container') as $flipper) {
             $linkcount = 0;
-            if (!empty($flipper->find('div.modulo-type-banner'))) {
+            if (! empty($flipper->find('div.modulo-type-banner'))) {
                 // ad
                 continue;
             }
@@ -122,7 +125,7 @@ class IvooxBridge extends BridgeAbstract
         // restore locale
 
         foreach ($originalLocales as $localeSetting) {
-            if (strpos($localeSetting, '=') !== false) {
+            if (str_contains($localeSetting, '=')) {
                 [$category, $locale] = explode('=', $localeSetting);
                 if (! defined($category)) {
                     continue;

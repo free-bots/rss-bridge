@@ -3,28 +3,33 @@
 class CNETFranceBridge extends FeedExpander
 {
     const MAINTAINER = 'leomaradan';
+
     const NAME = 'CNET France';
+
     const URI = 'https://www.cnetfrance.fr/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'CNET France RSS with filters';
+
     const PARAMETERS = [
         'filters' => [
             'title' => [
                 'name' => 'Exclude by title',
                 'required' => false,
                 'title' => 'Title term, separated by semicolon (;)',
-                'exampleValue' => 'bon plan;bons plans;au meilleur prix;des meilleures offres;Amazon Prime Day;RED by SFR ou B&You'
+                'exampleValue' => 'bon plan;bons plans;au meilleur prix;des meilleures offres;Amazon Prime Day;RED by SFR ou B&You',
             ],
             'url' => [
                 'name' => 'Exclude by url',
                 'required' => false,
                 'title' => 'URL term, separated by semicolon (;)',
-                'exampleValue' => 'bon-plan;bons-plans'
-            ]
-        ]
+                'exampleValue' => 'bon-plan;bons-plans',
+            ],
+        ],
     ];
 
     private array $bannedTitle = [];
+
     private array $bannedURL = [];
 
     public function collectData(): void

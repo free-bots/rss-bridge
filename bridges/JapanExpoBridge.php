@@ -3,15 +3,19 @@
 class JapanExpoBridge extends BridgeAbstract
 {
     const MAINTAINER = 'Ginko';
+
     const NAME = 'Japan Expo Actualités';
+
     const URI = 'https://www.japan-expo-paris.com/fr/actualites';
+
     const CACHE_TIMEOUT = 14400; // 4h
     const DESCRIPTION = 'Returns most recent entries from Japan Expo actualités.';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'mode' => [
             'name' => 'Show full contents',
             'type' => 'checkbox',
-        ]
+        ],
     ]];
 
     public function getIcon(): string
@@ -83,7 +87,7 @@ class JapanExpoBridge extends BridgeAbstract
         }
     }
 
-    private function frenchPubDateToTimestamp($date_to_parse)
+    private function frenchPubDateToTimestamp($date_to_parse): int|false
     {
         return strtotime(
             strtr(
@@ -100,7 +104,7 @@ class JapanExpoBridge extends BridgeAbstract
                     'septembre' => 'sep',
                     'octobre' => 'oct',
                     'novembre' => 'nov',
-                    'décembre' => 'dec'
+                    'décembre' => 'dec',
                 ]
             )
         );

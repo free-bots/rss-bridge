@@ -3,16 +3,20 @@
 class JustETFBridge extends BridgeAbstract
 {
     const NAME = 'justETF';
+
     const URI = 'https://www.justetf.com';
+
     const DESCRIPTION = 'Currently only supports the news feed';
+
     const MAINTAINER = 'logmanoriginal';
+
     const PARAMETERS = [
         'News' => [
             'full' => [
                 'name' => 'Full Article',
                 'type' => 'checkbox',
-                'title' => 'Enable to load full articles'
-            ]
+                'title' => 'Enable to load full articles',
+            ],
         ],
         'Profile' => [
             'isin' => [
@@ -21,18 +25,18 @@ class JustETFBridge extends BridgeAbstract
                 'required' => true,
                 'exampleValue' => 'IE00B4X9L533',
                 'pattern' => '[a-zA-Z]{2}[a-zA-Z0-9]{10}',
-                'title' => 'ISIN, consisting of 2-letter country code, 9-character identifier, check character'
+                'title' => 'ISIN, consisting of 2-letter country code, 9-character identifier, check character',
             ],
             'strategy' => [
                 'name' => 'Include Strategy',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
+                'defaultValue' => 'checked',
             ],
             'description' => [
                 'name' => 'Include Description',
                 'type' => 'checkbox',
-                'defaultValue' => 'checked'
-            ]
+                'defaultValue' => 'checked',
+            ],
         ],
         'global' => [
             'lang' => [
@@ -41,11 +45,11 @@ class JustETFBridge extends BridgeAbstract
                 'values' => [
                     'Englisch' => 'en',
                     'Deutsch'  => 'de',
-                    'Italiano' => 'it'
+                    'Italiano' => 'it',
                 ],
-                'defaultValue' => 'Englisch'
-            ]
-        ]
+                'defaultValue' => 'Englisch',
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -78,7 +82,7 @@ class JustETFBridge extends BridgeAbstract
                 break;
             case 'Profile':
                 $uri .= '/etf-profile.html?' . http_build_query([
-                    'isin' => strtoupper($this->getInput('isin'))
+                    'isin' => strtoupper($this->getInput('isin')),
                 ]);
                 break;
         }
@@ -108,7 +112,7 @@ class JustETFBridge extends BridgeAbstract
         return $name;
     }
 
-    #region Common
+    # region Common
 
     /**
      * Fixes dates depending on the choosen language:
@@ -162,9 +166,9 @@ class JustETFBridge extends BridgeAbstract
         return $images;
     }
 
-    #endregion
+    # endregion
 
-    #region News
+    # region News
 
     private function collectNews(\simple_html_dom $html): void
     {
@@ -273,9 +277,9 @@ class JustETFBridge extends BridgeAbstract
         return $element->plaintext;
     }
 
-    #endregion
+    # endregion
 
-    #region Profile
+    # region Profile
 
     private function collectProfile(\simple_html_dom $html): void
     {
@@ -357,5 +361,5 @@ class JustETFBridge extends BridgeAbstract
         return $element->plaintext;
     }
 
-    #endregion
+    # endregion
 }

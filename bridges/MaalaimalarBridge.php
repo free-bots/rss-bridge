@@ -3,10 +3,14 @@
 class MaalaimalarBridge extends BridgeAbstract
 {
     const NAME = 'Maalaimalar';
+
     const URI = 'https://www.maalaimalar.com';
+
     const DESCRIPTION = 'Retrieve news from maalaimalar.com';
+
     const CACHE_TIMEOUT = 60 * 5; // 5 minutes
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'topic' => [
@@ -81,7 +85,7 @@ class MaalaimalarBridge extends BridgeAbstract
 
         foreach ($articles as $article) {
             $titleElement = $article->find('h2.title a', 0);
-            if (!$titleElement) {
+            if (! $titleElement) {
                 continue;
             }
 

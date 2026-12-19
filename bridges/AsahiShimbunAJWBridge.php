@@ -3,10 +3,15 @@
 class AsahiShimbunAJWBridge extends BridgeAbstract
 {
     const NAME = 'Asahi Shimbun AJW';
+
     const BASE_URI = 'http://www.asahi.com';
+
     const URI = self::BASE_URI . '/ajw/';
+
     const DESCRIPTION = 'Asahi Shimbun - Asia & Japan Watch';
+
     const MAINTAINER = 'somini';
+
     const PARAMETERS = [
         [
             'section' => [
@@ -30,8 +35,8 @@ class AsahiShimbunAJWBridge extends BridgeAbstract
                     'Opinion » Vox Populi' => 'opinion/vox',
                 ],
                 'defaultValue' => 'politics',
-            ]
-        ]
+            ],
+        ],
     ];
 
     private function getSectionURI($section): string
@@ -65,7 +70,7 @@ class AsahiShimbunAJWBridge extends BridgeAbstract
             $e_video = $element->find('span.EnVideo', 0);
             if ($e_video) {
                 $e_video->outertext = '';
-                $element->innertext = "VIDEO: $element->innertext";
+                $element->innertext = "VIDEO: {$element->innertext}";
             }
             $e_title = $element->find('.title', 0);
             if ($e_title) {

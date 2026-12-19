@@ -3,10 +3,14 @@
 class HonkaiImpactSeaBridge extends BridgeAbstract
 {
     const MAINTAINER = 'hpacleb';
+
     const NAME = 'Honkai Impact SEA';
+
     const URI = 'https://honkaiimpact3.hoyoverse.com/asia/en-us/news';
+
     const CACHE_TIMEOUT = 7200; // 2h
     const DESCRIPTION = 'News from the Honkai Impact SEA website';
+
     const PARAMETERS = [
         [
             'category' => [
@@ -18,11 +22,11 @@ class HonkaiImpactSeaBridge extends BridgeAbstract
                     'Updates' => 405,
                     'Events' => 406,
                     'Guides' => 407,
-                    'Other' => 408
+                    'Other' => 408,
                 ],
-                'defaultValue' => 403
-            ]
-        ]
+                'defaultValue' => 403,
+            ],
+        ],
     ];
 
     public function collectData(): void

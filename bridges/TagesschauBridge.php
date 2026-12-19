@@ -5,10 +5,15 @@ declare(strict_types=1);
 class TagesschauBridge extends FeedExpander
 {
     const MAINTAINER = 'Schabi';
+
     const NAME = 'Tagesschau';
+
     const URI = 'https://www.tagesschau.de/';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'Shows full news from tagesschau.de.';
+
     const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed',
@@ -78,7 +83,7 @@ class TagesschauBridge extends FeedExpander
         $item['uid'] = $uid;
 
         $titleImage = '';
-        if (!empty($item['content'])) {
+        if (! empty($item['content'])) {
             $encoded = str_get_html($item['content']);
             if ($encoded) {
                 $img = $encoded->find('img', 0);
@@ -101,7 +106,7 @@ class TagesschauBridge extends FeedExpander
         }
 
         $content = $article->find('article', 0);
-        if (!$content) {
+        if (! $content) {
             return $item;
         }
 
@@ -153,7 +158,7 @@ class TagesschauBridge extends FeedExpander
                 return getSimpleHTMLDOM($url);
             } catch (HttpException $e) {
                 $location = $e->response->getHeader('location');
-                if (!in_array($e->getCode(), [301, 302, 303], true) || !$location) {
+                if (! in_array($e->getCode(), [301, 302, 303], true) || ! $location) {
                     throw $e;
                 }
                 $url = urljoin($url, $location);
@@ -173,13 +178,13 @@ class TagesschauBridge extends FeedExpander
     {
         try {
             $page = $this->getSimpleHTMLDOMFollowingRedirects($item['uri']);
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return $item;
         }
 
         $description = $page->find('meta[property=og:description]', 0) ?? $page->find('meta[name=description]', 0);
         $text = $description ? $description->content : null;
-        if (!is_string($text) || trim($text) === '') {
+        if (! is_string($text) || trim($text) === '') {
             return $item;
         }
 

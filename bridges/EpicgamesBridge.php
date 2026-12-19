@@ -3,12 +3,16 @@
 class EpicgamesBridge extends BridgeAbstract
 {
     const NAME = 'Epic Games Store News';
+
     const MAINTAINER = 'otakuf';
+
     const URI = 'https://www.epicgames.com';
+
     const DESCRIPTION = 'Returns the latest posts from epicgames.com';
+
     const CACHE_TIMEOUT = 3600; // 60min
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'postcount' => [
             'name' => 'Limit',
             'type' => 'number',
@@ -36,7 +40,7 @@ class EpicgamesBridge extends BridgeAbstract
                 'Türkçe' => 'tr',
                 '简体中文' => 'zh-CN',
                 '繁體中文' => 'zh-Hant',
-             ],
+            ],
             'title' => 'Language of blog posts',
             'defaultValue' => 'en',
         ],
@@ -65,13 +69,13 @@ class EpicgamesBridge extends BridgeAbstract
             $item['title'] = $value->title;
             $item['timestamp'] = $value->date;
             $item['author'] = 'Epic Games Store';
-            if (!empty($value->author)) {
+            if (! empty($value->author)) {
                 $item['author'] = $value->author;
             }
-            if (!empty($value->content)) {
+            if (! empty($value->content)) {
                 $item['content'] = defaultLinkTo($value->content, self::URI);
             }
-            if (!empty($value->image)) {
+            if (! empty($value->image)) {
                 $item['enclosures'][] = $value->image;
             }
             $item['uid'] = $value->_id;
@@ -81,7 +85,7 @@ class EpicgamesBridge extends BridgeAbstract
         }
 
         // Sort data
-        usort($this->items, fn(array $item1, array $item2): int => $item2['timestamp'] <=> $item1['timestamp']);
+        usort($this->items, fn (array $item1, array $item2): int => $item2['timestamp'] <=> $item1['timestamp']);
 
         // Limit data
         $this->items = array_slice($this->items, 0, $this->getInput('postcount'));

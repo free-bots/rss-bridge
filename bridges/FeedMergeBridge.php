@@ -3,8 +3,11 @@
 class FeedMergeBridge extends FeedExpander
 {
     const MAINTAINER = 'dvikan';
+
     const NAME = 'FeedMerge';
+
     const URI = 'https://github.com/RSS-Bridge/rss-bridge';
+
     const DESCRIPTION = <<<'TEXT'
         This bridge merges two or more feeds into a single feed. <br>
         Max 10 latest items are fetched from each individual feed. <br>
@@ -22,24 +25,51 @@ class FeedMergeBridge extends FeedExpander
                 'name' => 'Feed url',
                 'type' => 'text',
                 'required' => true,
-                'exampleValue' => 'https://lorem-rss.herokuapp.com/feed?unit=day'
+                'exampleValue' => 'https://lorem-rss.herokuapp.com/feed?unit=day',
             ],
-            'feed_2' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_3' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_4' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_5' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_6' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_7' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_8' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_9' => ['name' => 'Feed url', 'type' => 'text'],
-            'feed_10' => ['name' => 'Feed url', 'type' => 'text'],
+            'feed_2' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_3' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_4' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_5' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_6' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_7' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_8' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_9' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
+            'feed_10' => [
+                'name' => 'Feed url',
+                'type' => 'text',
+            ],
             'limit' => self::LIMIT,
 
             'dedup_exclude_host' => [
                 'name' => 'Exclude URL host when de-duplicating',
                 'type' => 'checkbox',
             ],
-        ]
+        ],
     ];
 
     /**
@@ -47,7 +77,7 @@ class FeedMergeBridge extends FeedExpander
      */
     public function collectData(): void
     {
-        $limit = (int)($this->getInput('limit') ?: 99);
+        $limit = (int) ($this->getInput('limit') ?: 99);
         $excludeHost = $this->getInput('dedup_exclude_host');
 
         $feeds = [
@@ -70,7 +100,7 @@ class FeedMergeBridge extends FeedExpander
             $this->collectExpandableDatas($feed, 10);
         }
 
-        if (!$this->items) {
+        if (! $this->items) {
             throw new Exception('Found zero items');
         }
 

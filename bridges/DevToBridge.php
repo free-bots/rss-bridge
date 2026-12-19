@@ -3,12 +3,17 @@
 class DevToBridge extends BridgeAbstract
 {
     const CONTEXT_BY_TAG = 'By tag';
+
     const CONTEXT_BY_USER = 'By user';
 
     const NAME = 'dev.to';
+
     const URI = 'https://dev.to';
+
     const DESCRIPTION = 'Returns feeds for tags';
+
     const MAINTAINER = 'logmanoriginal';
+
     const CACHE_TIMEOUT = 10800; // 15 min.
 
     const PARAMETERS = [
@@ -18,30 +23,30 @@ class DevToBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert your tag',
-                'exampleValue' => 'python'
+                'exampleValue' => 'python',
             ],
             'full' => [
                 'name' => 'Full article',
                 'type' => 'checkbox',
                 'required' => false,
-                'title' => 'Enable to receive the full article for each item'
-            ]
+                'title' => 'Enable to receive the full article for each item',
             ],
+        ],
         self::CONTEXT_BY_USER => [
             'user' => [
                 'name' => 'User',
                 'type' => 'text',
                 'required' => true,
                 'title' => 'Insert your username',
-                'exampleValue' => 'n3wt0n'
+                'exampleValue' => 'n3wt0n',
             ],
             'full' => [
                 'name' => 'Full article',
                 'type' => 'checkbox',
                 'required' => false,
-                'title' => 'Enable to receive the full article for each item'
-            ]
-        ]
+                'title' => 'Enable to receive the full article for each item',
+            ],
+        ],
     ];
 
     public function getURI()
@@ -112,7 +117,7 @@ EOD;
 
     public function getName()
     {
-        if (!is_null($this->getInput('tag'))) {
+        if ($this->getInput('tag') !== null) {
             return ucfirst($this->getInput('tag')) . ' - dev.to';
         }
 

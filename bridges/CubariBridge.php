@@ -3,23 +3,27 @@
 class CubariBridge extends BridgeAbstract
 {
     const NAME = 'Cubari';
+
     const URI = 'https://cubari.moe';
+
     const DESCRIPTION = 'Parses given cubari-formatted JSON file for updates.';
+
     const MAINTAINER = 'KamaleiZestri';
+
     const PARAMETERS = [[
         'gist' => [
             'name' => 'Gist/Raw Url',
             'type' => 'text',
             'required' => true,
-            'exampleValue' => 'https://raw.githubusercontent.com/kurisumx/baka/main/ikedan'
-        ]
+            'exampleValue' => 'https://raw.githubusercontent.com/kurisumx/baka/main/ikedan',
+        ],
     ]];
 
     private $mangaTitle = '';
 
     public function getName(): string
     {
-        if (!empty($this->mangaTitle)) {
+        if (! empty($this->mangaTitle)) {
             return $this->mangaTitle . ' - ' . self::NAME;
         }
         return self::NAME;

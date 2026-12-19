@@ -3,10 +3,15 @@
 class JornalNBridge extends BridgeAbstract
 {
     const NAME = 'Jornal N';
+
     const URI = 'https://www.jornaln.pt/';
+
     const DESCRIPTION = 'Returns news from the Portuguese local newspaper Jornal N';
+
     const MAINTAINER = 'rmscoelho';
+
     const CACHE_TIMEOUT = 3600;
+
     const PARAMETERS = [
         [
             'feed' => [
@@ -25,9 +30,9 @@ class JornalNBridge extends BridgeAbstract
                     'Política' => 'santa-maria-da-feira/politica',
                     'Opinião' => 'santa-maria-da-feira/opiniao',
                     'Sociedade' => 'santa-maria-da-feira/sociedade',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     const PT_MONTH_NAMES = [
@@ -69,14 +74,14 @@ class JornalNBridge extends BridgeAbstract
         $dom = getSimpleHTMLDOMCached($url);
         $domSelector = '.elementor-widget-container > .elementor-posts-container';
         $dom = $dom->find($domSelector, 0);
-        if (!$dom) {
+        if (! $dom) {
             throw new \Exception(sprintf('Unable to find css selector on `%s`', $url));
         }
         $dom = defaultLinkTo($dom, $this->getURI());
         foreach ($dom->find('article') as $article) {
-            //Get thumbnail
+            // Get thumbnail
             $image = $article->find('.elementor-post__thumbnail img', 0)->src;
-            //Timestamp
+            // Timestamp
             $date = $article->find('.elementor-post-date', 0)->plaintext;
             $date = trim($date, "\t ");
             $date = preg_replace('/ de /i', '/', $date);
@@ -91,13 +96,13 @@ class JornalNBridge extends BridgeAbstract
                 }
             }
             $timestamp = mktime(0, 0, 0, $month, $day, $year);
-            //Content
+            // Content
             $content = '<img src="' . $image . '" alt="' . $article->find('.elementor-post__title > a', 0)->plaintext . '" />';
             $this->items[] = [
                 'title' => $article->find('.elementor-post__title > a', 0)->plaintext,
                 'uri' => $article->find('a', 0)->href,
                 'content' => $content,
-                'timestamp' => $timestamp
+                'timestamp' => $timestamp,
             ];
         }
     }

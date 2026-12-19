@@ -3,9 +3,13 @@
 class CodebergBridge extends BridgeAbstract
 {
     const NAME = 'Codeberg';
+
     const URI = 'https://codeberg.org/';
+
     const DESCRIPTION = 'Returns commits, issues, pull requests or releases for a repository.';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [
         'Commits' => [
             'branch' => [
@@ -23,7 +27,7 @@ class CodebergBridge extends BridgeAbstract
                 'type' => 'text',
                 'required' => true,
                 'exampleValue' => '513',
-            ]
+            ],
         ],
         'Pull Requests' => [],
         'Releases' => [],
@@ -41,40 +45,59 @@ class CodebergBridge extends BridgeAbstract
                 'type' => 'text',
                 'exampleValue' => 'Community',
                 'required' => true,
-            ]
-        ]
+            ],
+        ],
     ];
 
     const CACHE_TIMEOUT = 1800;
 
     const TEST_DETECT_PARAMETERS = [
         'https://codeberg.org/Codeberg/Community/issues/507' => [
-            'context' => 'Issue Comments', 'username' => 'Codeberg', 'repo' => 'Community', 'issueId' => '507'
+            'context' => 'Issue Comments',
+            'username' => 'Codeberg',
+            'repo' => 'Community',
+            'issueId' => '507',
         ],
         'https://codeberg.org/Codeberg/Community/issues' => [
-            'context' => 'Issues', 'username' => 'Codeberg', 'repo' => 'Community'
+            'context' => 'Issues',
+            'username' => 'Codeberg',
+            'repo' => 'Community',
         ],
         'https://codeberg.org/Codeberg/Community/pulls' => [
-            'context' => 'Pull Requests', 'username' => 'Codeberg', 'repo' => 'Community'
+            'context' => 'Pull Requests',
+            'username' => 'Codeberg',
+            'repo' => 'Community',
         ],
         'https://codeberg.org/Codeberg/Community/releases' => [
-            'context' => 'Releases', 'username' => 'Codeberg', 'repo' => 'Community'
+            'context' => 'Releases',
+            'username' => 'Codeberg',
+            'repo' => 'Community',
         ],
         'https://codeberg.org/Codeberg/Community/commits/branch/master' => [
-            'context' => 'Commits', 'username' => 'Codeberg', 'repo' => 'Community', 'branch' => 'master'
+            'context' => 'Commits',
+            'username' => 'Codeberg',
+            'repo' => 'Community',
+            'branch' => 'master',
         ],
         'https://codeberg.org/Codeberg/Community/commits' => [
-            'context' => 'Commits', 'username' => 'Codeberg', 'repo' => 'Community'
-        ]
+            'context' => 'Commits',
+            'username' => 'Codeberg',
+            'repo' => 'Community',
+        ],
     ];
 
     private string $defaultBranch = 'main';
+
     private string $issueTitle = '';
 
     private string $urlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)(?:\/commits\/branch\/([\w]+))?/';
+
     private string $issuesUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/issues/';
+
     private string $pullsUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/pulls/';
+
     private string $releasesUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/releases/';
+
     private string $issueCommentsUrlRegex = '/codeberg\.org\/([\w]+)\/([\w]+)\/issues\/([0-9]+)/';
 
     public function collectData(): void
@@ -165,9 +188,6 @@ class CodebergBridge extends BridgeAbstract
         return $this->getInput('username') . '/' . $this->getInput('repo');
     }
 
-    /**
-     * Extract commits
-     */
     private function extractCommits($html): void
     {
         $table = $html->find('table#commits-table', 0);
@@ -200,9 +220,6 @@ class CodebergBridge extends BridgeAbstract
         }
     }
 
-    /**
-     * Extract issues
-     */
     private function extractIssues($html): void
     {
         $issueList = $html->find('div#issue-list', 0);
@@ -220,7 +237,7 @@ class CodebergBridge extends BridgeAbstract
                 $item['timestamp'] = $time->datetime;
             }
 
-            //$item['author'] = $li->find('div.desc', 0)->find('a', 1)->plaintext;
+            // $item['author'] = $li->find('div.desc', 0)->find('a', 1)->plaintext;
 
             // Fetch issue page
             $issuePage = getSimpleHTMLDOMCached($item['uri'], 3600);
@@ -236,9 +253,6 @@ class CodebergBridge extends BridgeAbstract
         }
     }
 
-    /**
-     * Extract issue comments
-     */
     private function extractIssueComments($html): void
     {
         $this->issueTitle = $html->find('span#issue-title', 0)->plaintext
@@ -270,9 +284,6 @@ class CodebergBridge extends BridgeAbstract
         }
     }
 
-    /**
-     * Extract pulls
-     */
     private function extractPulls($html): void
     {
         $div = $html->find('div#issue-list', 0);
@@ -293,8 +304,8 @@ class CodebergBridge extends BridgeAbstract
             }
 
             // Extracting the author is a bit awkward after they changed their html
-            //$desc = $li->find('div.desc', 0);
-            //$item['author'] = $desc->find('a', 1)->plaintext;
+            // $desc = $li->find('div.desc', 0);
+            // $item['author'] = $desc->find('a', 1)->plaintext;
 
             // Fetch pull request page
             $pullRequestPage = getSimpleHTMLDOMCached($item['uri'], 3600);
@@ -314,9 +325,6 @@ class CodebergBridge extends BridgeAbstract
         }
     }
 
-    /**
-     * Extract releases
-     */
     private function extractReleases($html): void
     {
         $ul = $html->find('ul#release-list', 0);

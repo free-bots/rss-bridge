@@ -3,8 +3,11 @@
 class AppleAppStoreBridge extends BridgeAbstract
 {
     const MAINTAINER = 'NohamR';
+
     const NAME = 'Apple App Store';
+
     const URI = 'https://apps.apple.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns version updates for a specific application';
 
@@ -12,7 +15,7 @@ class AppleAppStoreBridge extends BridgeAbstract
         'id' => [
             'name'  => 'Application ID',
             'required'  => true,
-            'exampleValue'  => '310633997'
+            'exampleValue'  => '310633997',
         ],
         // 'p' => [
         //     'name'  => 'Platform',
@@ -63,8 +66,8 @@ class AppleAppStoreBridge extends BridgeAbstract
         'debug' => [
             'name' => 'Debug Mode',
             'type' => 'checkbox',
-            'defaultValue' => false
-        ]
+            'defaultValue' => false,
+        ],
     ]];
 
     private $name;
@@ -154,7 +157,7 @@ class AppleAppStoreBridge extends BridgeAbstract
             throw new \Exception(sprintf('Failed to parse serialized server data: %s', $e->getMessage()), $e->getCode(), $e);
         }
 
-        if (!isset($json['data']) || empty($json['data'])) {
+        if (! isset($json['data']) || empty($json['data'])) {
             throw new \Exception('No app data found in serialized server data');
         }
 

@@ -3,24 +3,32 @@
 class FreeTelechargerBridge extends BridgeAbstract
 {
     const NAME = 'Free-Telecharger';
+
     const URI = 'https://www.free-telecharger.fun/';
+
     const ALTERNATEURI = 'https://www.free-telecharger.com/';
+
     const DESCRIPTION = 'Suivi de série sur Free-Telecharger';
-    const MAINTAINER  = 'sysadminstory';
+
+    const MAINTAINER = 'sysadminstory';
+
     const PARAMETERS = [
-            'Suivi de publication de série' => [
-                    'url' => [
-                            'name' => 'URL de la série',
-                            'type' => 'text',
-                            'required' => true,
-                            'title' => "URL d'une série sans le https://www.free-telecharger.fun/",
-                            'pattern' => 'series.*\.html',
-                            'exampleValue' => 'series-vf-hd/151432-wolf-saison-1-complete-web-dl-720p.html'
-                    ],
-            ]
+        'Suivi de publication de série' => [
+            'url' => [
+                'name' => 'URL de la série',
+                'type' => 'text',
+                'required' => true,
+                'title' => "URL d'une série sans le https://www.free-telecharger.fun/",
+                'pattern' => 'series.*\.html',
+                'exampleValue' => 'series-vf-hd/151432-wolf-saison-1-complete-web-dl-720p.html',
+            ],
+        ],
     ];
+
     const CACHE_TIMEOUT = 3600;
+
     private string $showTitle = '';
+
     private string $showTechDetails = '';
 
     public function collectData(): void
@@ -38,8 +46,6 @@ class FreeTelechargerBridge extends BridgeAbstract
         // Extract Global Show infos
         $this->showTitle = trim($infosBlock->find('div[class=titre1]', 0)->find('font', 0)->plaintext);
         $this->showTechDetails = trim($infosBlock->find('div[align=center]', 0)->find('b', 0)->plaintext);
-
-
 
         // Get Episodes names and links
         $episodes = $linksBlock->find('div[id=link]', 0)->find('font[color=#e93100]');

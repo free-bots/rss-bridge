@@ -5,18 +5,22 @@ declare(strict_types=1);
 class DjMagDotComBridge extends BridgeAbstract
 {
     const NAME = 'DJMag.com News';
+
     const URI = 'https://www.djmag.com/';
+
     const DESCRIPTION = 'News from DJMag.com';
+
     const MAINTAINER = 'skrollme';
+
     const CACHE_TIMEOUT = 60 * 60; // 1 hours
     const PARAMETERS = [[
-            'limit' => [
-                'name' => 'Limit',
-                'type' => 'number',
-                'title' => 'The number of news to get (max: 20)',
-                'defaultValue' => 10
-            ]
-        ]
+        'limit' => [
+            'name' => 'Limit',
+            'type' => 'number',
+            'title' => 'The number of news to get (max: 20)',
+            'defaultValue' => 10,
+        ],
+    ],
     ];
 
     public function getIcon(): string

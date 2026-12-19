@@ -3,9 +3,13 @@
 class EngadgetBridge extends FeedExpander
 {
     const MAINTAINER = 'IceWreck';
+
     const NAME = 'Engadget';
+
     const URI = 'https://www.engadget.com/';
+
     const CACHE_TIMEOUT = 3600;
+
     const DESCRIPTION = 'Article content for Engadget.';
 
     public function collectData(): void
@@ -18,7 +22,7 @@ class EngadgetBridge extends FeedExpander
     protected function parseItem(array $item): array
     {
         $itemUrl = trim($item['uri']);
-        if (!$itemUrl) {
+        if (! $itemUrl) {
             return $item;
         }
         // todo: remove querystring tracking

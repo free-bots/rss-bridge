@@ -6,9 +6,13 @@
 class EsquerdaNetBridge extends FeedExpander
 {
     const MAINTAINER = 'somini';
+
     const NAME = 'Esquerda.net';
+
     const URI = 'https://www.esquerda.net';
+
     const DESCRIPTION = 'Esquerda.net';
+
     const PARAMETERS = [
         [
             'feed' => [
@@ -21,9 +25,9 @@ class EsquerdaNetBridge extends FeedExpander
                     'Vídeo' => 'video',
                     'Opinião' => 'opinioes',
                     'Rádio' => 'radio',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -35,17 +39,17 @@ class EsquerdaNetBridge extends FeedExpander
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
         $content = $html->find('div#content div.content', 0);
-        ## Fix author
+        # # Fix author
         $authorHTML = $html->find('.field-name-field-op-author a', 0);
         if ($authorHTML) {
             $item['author'] = $authorHTML->innertext;
             $authorHTML->remove();
         }
-        ## Remove crap
+        # # Remove crap
         $content->find('.field-name-addtoany', 0)->remove();
-        ## Fix links
+        # # Fix links
         $content = defaultLinkTo($content, self::URI);
-        ## Fix Images
+        # # Fix Images
         foreach ($content->find('img') as $img) {
             $altSrc = $img->getAttribute('data-src');
             if ($altSrc) {

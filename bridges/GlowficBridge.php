@@ -3,10 +3,14 @@
 class GlowficBridge extends BridgeAbstract
 {
     const MAINTAINER = 'l1n';
+
     const NAME = 'Glowfic';
+
     const URI = 'https://www.glowfic.com';
+
     const CACHE_TIMEOUT = 3600; // 1 hour
     const DESCRIPTION = 'Returns the latest replies on a glowfic post.';
+
     const PARAMETERS = [
         'global' => [],
         'Thread' => [
@@ -15,14 +19,14 @@ class GlowficBridge extends BridgeAbstract
                 'title' => 'https://www.glowfic.com/posts/POST ID',
                 'required' => true,
                 'exampleValue' => '2756',
-                'type' => 'number'
+                'type' => 'number',
             ],
             'start_page' => [
                 'name' => 'Start Page',
                 'title' => 'To start from an offset page',
-                'type' => 'number'
-            ]
-        ]
+                'type' => 'number',
+            ],
+        ],
     ];
 
     public function collectData(): void
@@ -37,11 +41,11 @@ class GlowficBridge extends BridgeAbstract
         $lastPage = ceil((int) $total / (int) $perPage);
 
         if (
-            !is_null($this->getInput('start_page')) &&
+            $this->getInput('start_page') !== null &&
             $this->getInput('start_page') < 1 && $lastPage - $this->getInput('start_page') > 0
         ) {
             $first_page = $lastPage - $this->getInput('start_page');
-        } elseif (!is_null($this->getInput('start_page')) && $this->getInput('start_page') <= $lastPage) {
+        } elseif ($this->getInput('start_page') !== null && $this->getInput('start_page') <= $lastPage) {
             $first_page = $this->getInput('start_page');
         } else {
             $first_page = 1;
@@ -75,7 +79,7 @@ class GlowficBridge extends BridgeAbstract
         return parent::getURI() . '/posts/' . $this->getInput('post_id');
     }
 
-    private function getPost()
+    private function getPost(): mixed
     {
         $url = $this->getAPIURI();
         $jsonPost = getContents($url);
@@ -85,7 +89,7 @@ class GlowficBridge extends BridgeAbstract
 
     public function getName()
     {
-        if (!is_null($this->getInput('post_id'))) {
+        if ($this->getInput('post_id') !== null) {
             $post = $this->getPost();
             return $post->{'subject'} . ' - ' . parent::getName();
         }
@@ -94,7 +98,7 @@ class GlowficBridge extends BridgeAbstract
 
     public function getDescription()
     {
-        if (!is_null($this->getInput('post_id'))) {
+        if ($this->getInput('post_id') !== null) {
             $post = $this->getPost();
             return $post->{'content'};
         }

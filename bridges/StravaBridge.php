@@ -3,25 +3,29 @@
 class StravaBridge extends BridgeAbstract
 {
     const NAME = 'Strava';
+
     const DESCRIPTION = "Returns an athlete's recent activities";
+
     const URI = 'https://www.strava.com';
+
     const PARAMETERS = [
         [
             'athleteID' => [
                 'name' => 'athleteID',
-                'required' => true
-            ]
+                'required' => true,
+            ],
         ],
     ];
 
     private ?string $feedName = null;
+
     private ?string $iconURL = null;
 
     public function detectParameters($url): ?array
     {
         if (preg_match('/strava\.com\/athletes\/([\d]+)/', $url, $matches) > 0) {
             return [
-                'athleteID' => $matches[1]
+                'athleteID' => $matches[1],
             ];
         }
         return null;

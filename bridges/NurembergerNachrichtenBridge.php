@@ -3,11 +3,16 @@
 class NurembergerNachrichtenBridge extends BridgeAbstract
 {
     const MAINTAINER = 'schabi.org';
+
     const NAME = 'Nürnberger Nachrichten';
+
     const CACHE_TIMEOUT = 3600;
+
     const URI = 'https://www.nn.de';
+
     const DESCRIPTION = 'Bridge for NurembergerNachrichten news site nn.de';
-    const PARAMETERS = [ [
+
+    const PARAMETERS = [[
         'region' => [
             'name' => 'region',
             'type' => 'list',
@@ -27,21 +32,21 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
                 'Pegnitz' => 'pegnitz',
                 'Roth' => 'roth',
                 'Schwabach' => 'schwabach',
-                'Weißenburg' => 'weissenburg'
-            ]
+                'Weißenburg' => 'weissenburg',
+            ],
         ],
         'hideNNPlus' => [
             'name' => 'Hide NN+ articles',
             'type' => 'checkbox',
             'exampleValue' => 'unchecked',
-            'title' => 'Hide all paywall articles on NN'
+            'title' => 'Hide all paywall articles on NN',
         ],
     ]];
 
     public function collectData(): void
     {
         $region = $this->getInput('region');
-        if (!in_array($region, ['erlangen', 'fuerth', 'nuernberg'], true)) {
+        if (! in_array($region, ['erlangen', 'fuerth', 'nuernberg'], true)) {
             $region = 'region/' . $region;
         }
         $url = self::URI . '/' . $region;
@@ -141,8 +146,8 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
                 $content .= $this->getUseFullContent($element);
             } elseif (
                 $element->tag === 'div' &&
-                !str_contains($element->class, 'article__infobox') &&
-                !str_contains($element->class, 'authorinfo')
+                ! str_contains($element->class, 'article__infobox') &&
+                ! str_contains($element->class, 'authorinfo')
             ) {
                 $content .= $this->getUseFullContent($element);
             } elseif (
@@ -165,7 +170,7 @@ class NurembergerNachrichtenBridge extends BridgeAbstract
         $img = $picture->find('img', 0);
         if ($img) {
             $imgUrl = $img->src;
-            if (!preg_match('#/logo-.*\.png#', $imgUrl)) {
+            if (! preg_match('#/logo-.*\.png#', $imgUrl)) {
                 return '<br><img src="' . $imgUrl . '">';
             }
         }

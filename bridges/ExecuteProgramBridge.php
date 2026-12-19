@@ -3,8 +3,11 @@
 class ExecuteProgramBridge extends BridgeAbstract
 {
     const NAME = 'Execute Program Blog';
+
     const URI = 'https://www.executeprogram.com/blog';
+
     const DESCRIPTION = 'Unofficial feed for the www.executeprogram.com blog';
+
     const MAINTAINER = 'dvikan';
 
     public function collectData(): void
@@ -26,7 +29,7 @@ class ExecuteProgramBridge extends BridgeAbstract
             $this->items[] = $item;
         }
 
-        usort($this->items, fn(array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
+        usort($this->items, fn (array $a, array $b): int => $b['timestamp'] <=> $a['timestamp']);
     }
 
     public function getIcon(): string

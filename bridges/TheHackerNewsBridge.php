@@ -3,8 +3,11 @@
 class TheHackerNewsBridge extends BridgeAbstract
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'The Hacker News';
+
     const URI = 'https://thehackernews.com/';
+
     const DESCRIPTION = 'Cyber Security, Hacking, Technology News.';
 
     public function collectData(): void
@@ -41,7 +44,7 @@ class TheHackerNewsBridge extends BridgeAbstract
             // Thumbnail
             $article_thumbnail = [];
             if (is_object($element->find('img', 0))) {
-                $article_thumbnail = [ $element->find('img', 0)->src ];
+                $article_thumbnail = [$element->find('img', 0)->src];
             }
 
             // Content (truncated)
@@ -73,7 +76,7 @@ class TheHackerNewsBridge extends BridgeAbstract
             $item = [];
             $item['uri'] = $article_url;
             $item['title'] = $article_title;
-            if (!empty($article_author)) {
+            if (! empty($article_author)) {
                 $item['author'] = $article_author;
             }
             $item['enclosures'] = $article_thumbnail;

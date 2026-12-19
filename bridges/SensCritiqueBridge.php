@@ -3,33 +3,36 @@
 class SensCritiqueBridge extends BridgeAbstract
 {
     const MAINTAINER = 'kranack';
+
     const NAME = 'Sens Critique';
+
     const URI = 'https://www.senscritique.com/';
+
     const CACHE_TIMEOUT = 21600; // 6h
     const DESCRIPTION = 'Sens Critique news';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         's' => [
             'name' => 'Series',
             'type' => 'checkbox',
-            'defaultValue' => 'checked'
+            'defaultValue' => 'checked',
         ],
         'g' => [
             'name' => 'Video Games',
-            'type' => 'checkbox'
+            'type' => 'checkbox',
         ],
         'b' => [
             'name' => 'Books',
-            'type' => 'checkbox'
+            'type' => 'checkbox',
         ],
         'bd' => [
             'name' => 'BD',
-            'type' => 'checkbox'
+            'type' => 'checkbox',
         ],
         'mu' => [
             'name' => 'Music',
-            'type' => 'checkbox'
-        ]
+            'type' => 'checkbox',
+        ],
     ]];
 
     public function collectData(): void

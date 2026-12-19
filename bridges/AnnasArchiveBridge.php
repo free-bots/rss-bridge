@@ -3,9 +3,13 @@
 class AnnasArchiveBridge extends BridgeAbstract
 {
     const NAME = "Anna's Archive";
+
     const MAINTAINER = 'APT37';
+
     const URI = 'https://annas-archive.gl/';
+
     const DESCRIPTION = "Returns books from Anna's Archive";
+
     const PARAMETERS = [
         [
             'q' => [
@@ -56,7 +60,7 @@ class AnnasArchiveBridge extends BridgeAbstract
                     'png' => 'png',
                     'exe' => 'exe',
                     'ai' => 'ai',
-                ]
+                ],
             ],
             'lang' => [
                 'name' => 'Language',
@@ -163,7 +167,7 @@ class AnnasArchiveBridge extends BridgeAbstract
                     'Xhosa' => 'xh',
                     'Yiddish' => 'yi',
                     'Zulu' => 'zu',
-                ]
+                ],
             ],
             'content' => [
                 'name' => 'Type',
@@ -178,7 +182,7 @@ class AnnasArchiveBridge extends BridgeAbstract
                     'Magazine' => 'magazine',
                     'Standards document' => 'standards_document',
                     'Other' => 'other',
-                ]
+                ],
             ],
             'src' => [
                 'name' => 'Source',
@@ -196,9 +200,9 @@ class AnnasArchiveBridge extends BridgeAbstract
                     'Upload to AA' => 'upload',
                     'Z‑Library' => 'zlib',
                     'Z‑Library Chinese' => 'zlibzh',
-                ]
+                ],
             ],
-        ]
+        ],
     ];
 
     public function collectData(): void
@@ -231,7 +235,7 @@ class AnnasArchiveBridge extends BridgeAbstract
                 $item['content'] .= $item_html->find('main img', 0);
                 $item['content'] .= $item_html->find('main .mt-4', 0); // Summary
                 foreach ($item_html->find('main ul.mb-4 > li > a.js-download-link') as $file) {
-                    if (!str_contains($file->href, 'fast_download')) {
+                    if (! str_contains($file->href, 'fast_download')) {
                         $item['enclosures'][] = $file->href;
                     }
                 }
@@ -254,7 +258,8 @@ class AnnasArchiveBridge extends BridgeAbstract
 
     public function getURI(): string
     {
-        $params = array_filter([ // Filter to remove non-provided parameters
+        $params = array_filter([
+            // Filter to remove non-provided parameters
             'q' => $this->getInput('q'),
             'ext' => $this->getInput('ext'),
             'lang' => $this->getInput('lang'),

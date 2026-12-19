@@ -3,9 +3,13 @@
 class AirBreizhBridge extends BridgeAbstract
 {
     const MAINTAINER = 'fanch317';
+
     const NAME = 'Air Breizh';
+
     const URI = 'https://www.airbreizh.asso.fr/';
+
     const DESCRIPTION = 'Returns newests publications on Air Breizh';
+
     const PARAMETERS = [
         'Publications' => [
             'theme' => [
@@ -18,10 +22,10 @@ class AirBreizhBridge extends BridgeAbstract
                     'Information' => 'information',
                     'Autres documents' => 'autres-documents',
                     'Plan Régional de Surveillance de la qualité de l’air' => 'prsqa',
-                    'Transport' => 'transport'
-                ]
-            ]
-        ]
+                    'Transport' => 'transport',
+                ],
+            ],
+        ],
     ];
 
     public function getIcon(): string

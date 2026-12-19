@@ -1,10 +1,13 @@
-<?PHP
+<?php
 
 class TestFaktaBridge extends BridgeAbstract
 {
     const NAME = 'Testfakta';
+
     const URI = 'https://www.testfakta.se';
+
     const DESCRIPTION = 'Letest independent tests by Testfakta';
+
     const MAINTAINER = 'ajain-93';
 
     public function getIcon(): string
@@ -12,7 +15,7 @@ class TestFaktaBridge extends BridgeAbstract
         return self::URI . '/themes/testfakta/favicon.ico';
     }
 
-    private function parseSwedishDates(string $dateString)
+    private function parseSwedishDates(string $dateString): int|false
     {
         // Mapping of Swedish month names to English month names
         $months = [
@@ -27,13 +30,13 @@ class TestFaktaBridge extends BridgeAbstract
             'Sep' => 'Sep',
             'Okt' => 'Oct',
             'Nov' => 'Nov',
-            'Dec' => 'Dec'
+            'Dec' => 'Dec',
         ];
 
         // Replace Swedish month names with English
         $dateString = preg_replace_callback(
             '/\b(' . implode('|', array_keys($months)) . ')\b/',
-            fn($matches): string => $months[$matches[0]],
+            fn ($matches): string => $months[$matches[0]],
             $dateString
         );
 

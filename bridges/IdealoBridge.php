@@ -3,36 +3,40 @@
 class IdealoBridge extends BridgeAbstract
 {
     const NAME = 'idealo.de / idealo.fr / idealo.es';
+
     const URI = 'https://www.idealo.de';
+
     const DESCRIPTION = 'Tracks the price for a product on idealo.de / idealo.fr / idealo.es. Pricealarm if specific price is set';
+
     const MAINTAINER = 'SebLaus';
+
     const CACHE_TIMEOUT = 60 * 30; // 30 min
     const PARAMETERS = [
         [
             'Link' => [
                 'name'          => 'idealo.de / idealo.fr / idealo.es Link to productpage',
                 'required'      => true,
-                'exampleValue'  => 'https://www.idealo.de/preisvergleich/OffersOfProduct/202007367_-s7-pro-ultra-roborock.html'
+                'exampleValue'  => 'https://www.idealo.de/preisvergleich/OffersOfProduct/202007367_-s7-pro-ultra-roborock.html',
             ],
             'ExcludeNew' => [
                 'name' => 'Priceupdate: Do not track new items',
                 'type' => 'checkbox',
-                'value' => 'c'
+                'value' => 'c',
             ],
             'ExcludeUsed' => [
                 'name' => 'Priceupdate: Do not track used items',
                 'type' => 'checkbox',
-                'value' => 'uc'
+                'value' => 'uc',
             ],
             'MaxPriceNew' => [
                 'name'          => 'Pricealarm: Maximum price for new Product',
-                'type'          => 'number'
+                'type'          => 'number',
             ],
             'MaxPriceUsed' => [
                 'name'          => 'Pricealarm: Maximum price for used Product',
-                'type'          => 'number'
+                'type'          => 'number',
             ],
-        ]
+        ],
     ];
 
     /**
@@ -41,15 +45,16 @@ class IdealoBridge extends BridgeAbstract
     private array $headers = [
         'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:139.0) Gecko/20100101 Firefox/139.0',
         'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-        'Accept-Language: fr-FR,fr;q=0.8,en-US;q=0.5,en;q=0.3'
+        'Accept-Language: fr-FR,fr;q=0.8,en-US;q=0.5,en;q=0.3',
     ];
+
     /**
      * @var array<int|string>
      */
     private array $options = [
         CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
         CURLOPT_TRANSFER_ENCODING => 1,
-        CURLOPT_ACCEPT_ENCODING => 'gzip, deflate, br'
+        CURLOPT_ACCEPT_ENCODING => 'gzip, deflate, br',
     ];
 
     public function getIcon(): string
@@ -90,7 +95,6 @@ class IdealoBridge extends BridgeAbstract
 
         $title = implode(' ', $titleParts);
 
-
         return $title . ' - ' . $this::NAME;
     }
 
@@ -124,15 +128,16 @@ class IdealoBridge extends BridgeAbstract
         // In case there is no old Price, then show no trend
         if ($OldPrice === null || $OldPrice == 0) {
             $trend = '';
-        } else if ($NewPrice > $OldPrice) {
+        } elseif ($NewPrice > $OldPrice) {
             $trend = '&#x2197;';
-        } else if ($NewPrice == $OldPrice) {
+        } elseif ($NewPrice == $OldPrice) {
             $trend = '&#x27A1;';
         } else {
             $trend = '&#x2198;';
         }
         return $trend;
     }
+
     public function collectData(): void
     {
         $link = $this->getInput('Link');
@@ -167,11 +172,11 @@ class IdealoBridge extends BridgeAbstract
             $PriceNew = $ActualNewPrice->find('strong', 0)->plaintext;
             // Save current price
             $this->saveCacheValue($KeyNEW, $PriceNew);
-        } else if ($altPrice) {
+        } elseif ($altPrice) {
             // Get price from first List item if no New/used Buttons available
             $PriceNew = trim($altPrice->plaintext);
             $this->saveCacheValue($KeyNEW, $PriceNew);
-        } else if (($ActualNewPrice === null || $altPrice === null) && $ActualUsedPrice !== null) {
+        } elseif (($ActualNewPrice === null || $altPrice === null) && $ActualUsedPrice !== null) {
             // In case there is no actual New Price and a Used Price exists, then delete the previous value in the cache
             $this->cache->delete($this->getShortName() . '_' . $KeyNEW);
         }
@@ -181,13 +186,13 @@ class IdealoBridge extends BridgeAbstract
             $PriceUsed = $ActualUsedPrice->find('strong', 0)->plaintext;
             // Save current price
             $this->saveCacheValue($KeyUSED, $PriceUsed);
-        } else if ($ActualUsedPrice === null && ($ActualNewPrice !== null || $altPrice !== null)) {
+        } elseif ($ActualUsedPrice === null && ($ActualNewPrice !== null || $altPrice !== null)) {
             // In case there is no actual Used Price and a New Price exists, then delete the previous value in the cache
             $this->cache->delete($this->getShortName() . '_' . $KeyUSED);
         }
 
         // Only continue if a price has changed and there exists a New, Used or Alternative price (sometimes no new Price _and_ Used Price are shown)
-        if (!($ActualNewPrice === null && $ActualUsedPrice === null && $altPrice === null) && ($PriceNew != $OldPriceNew || $PriceUsed != $OldPriceUsed)) {
+        if (! ($ActualNewPrice === null && $ActualUsedPrice === null && $altPrice === null) && ($PriceNew != $OldPriceNew || $PriceUsed != $OldPriceUsed)) {
             // Get Product Image
             $image = $html->find('.datasheet-cover-image', 0)->src;
 
@@ -196,7 +201,7 @@ class IdealoBridge extends BridgeAbstract
             // Generate Content
             if (isset($PriceNew) && $this->convertPriceToFloat($PriceNew) > 0) {
                 $content .= sprintf('<p><b>Price New:</b><br>%s %s</p>', $PriceNew, $this->getPriceTrend($PriceNew, $OldPriceNew));
-                $content .= "<p><b>Price New before:</b><br>$OldPriceNew</p>";
+                $content .= "<p><b>Price New before:</b><br>{$OldPriceNew}</p>";
             }
 
             if ($this->getInput('MaxPriceNew') != '') {
@@ -205,15 +210,14 @@ class IdealoBridge extends BridgeAbstract
 
             if (isset($PriceUsed) && $this->convertPriceToFloat($PriceUsed) > 0) {
                 $content .= sprintf('<p><b>Price Used:</b><br>%s %s</p>', $PriceUsed, $this->getPriceTrend($PriceUsed, $OldPriceUsed));
-                $content .= "<p><b>Price Used before:</b><br>$OldPriceUsed</p>";
+                $content .= "<p><b>Price Used before:</b><br>{$OldPriceUsed}</p>";
             }
 
             if ($this->getInput('MaxPriceUsed') != '') {
                 $content .= sprintf('<p><b>Max Price Used:</b><br>%s,00 €</p>', $this->getInput('MaxPriceUsed'));
             }
 
-            $content .= "<img src=$image>";
-
+            $content .= "<img src={$image}>";
 
             $now = date('d/m/Y H:i');
 
@@ -227,7 +231,7 @@ class IdealoBridge extends BridgeAbstract
                         'title'     => $title,
                         'uri'       => $link,
                         'content'   => $content,
-                        'uid'       => md5($title)
+                        'uid'       => md5($title),
                     ];
                     $this->items[] = $item;
                 }
@@ -241,7 +245,7 @@ class IdealoBridge extends BridgeAbstract
                         'title'     => $title,
                         'uri'       => $link,
                         'content'   => $content,
-                        'uid'       => md5($title)
+                        'uid'       => md5($title),
                     ];
                     $this->items[] = $item;
                 }
@@ -251,16 +255,16 @@ class IdealoBridge extends BridgeAbstract
             if ($this->getInput('MaxPriceUsed') == '' && $this->getInput('MaxPriceNew') == '') {
                 // check if a relevant pricechange happened
                 if (
-                    (!$this->getInput('ExcludeNew') && $PriceNew != $OldPriceNew ) ||
-                    (!$this->getInput('ExcludeUsed') && $PriceUsed != $OldPriceUsed )
+                    (! $this->getInput('ExcludeNew') && $PriceNew != $OldPriceNew) ||
+                    (! $this->getInput('ExcludeUsed') && $PriceUsed != $OldPriceUsed)
                 ) {
                     $title = 'Priceupdate! ';
 
-                    if (!$this->getInput('ExcludeNew') && isset($PriceNew)) {
+                    if (! $this->getInput('ExcludeNew') && isset($PriceNew)) {
                         $title .= 'NEW' . $this->getPriceTrend($PriceNew, $OldPriceNew) . ' ';
                     }
 
-                    if (!$this->getInput('ExcludeUsed') && isset($PriceUsed)) {
+                    if (! $this->getInput('ExcludeUsed') && isset($PriceUsed)) {
                         $title .= 'USED' . $this->getPriceTrend($PriceUsed, $OldPriceUsed) . ' ';
                     }
                     $title .= $Productname;
@@ -271,7 +275,7 @@ class IdealoBridge extends BridgeAbstract
                         'title'     => $title,
                         'uri'       => $link,
                         'content'   => $content,
-                        'uid'       => md5($title)
+                        'uid'       => md5($title),
                     ];
                     $this->items[] = $item;
                 }

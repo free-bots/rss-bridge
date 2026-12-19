@@ -3,8 +3,11 @@
 class DailymotionBridge extends BridgeAbstract
 {
     const MAINTAINER = 'mitsukarenai';
+
     const NAME = 'Dailymotion';
+
     const URI = 'https://www.dailymotion.com/';
+
     const CACHE_TIMEOUT = 3600; // 1h
     const DESCRIPTION = 'Returns the 5 newest videos by username/playlist or search';
 
@@ -14,14 +17,14 @@ class DailymotionBridge extends BridgeAbstract
                 'name' => 'username',
                 'required' => true,
                 'exampleValue' => 'moviepilot',
-            ]
+            ],
         ],
         'By playlist id' => [
             'p' => [
                 'name' => 'playlist id',
                 'required' => true,
                 'exampleValue' => 'x6xyc6',
-            ]
+            ],
         ],
         'From search results' => [
             's' => [
@@ -33,13 +36,14 @@ class DailymotionBridge extends BridgeAbstract
                 'name' => 'Page',
                 'type' => 'number',
                 'defaultValue' => 1,
-            ]
-        ]
+            ],
+        ],
     ];
 
     private $feedName = '';
 
     private string $apiUrl = 'https://api.dailymotion.com';
+
     private string $apiFields = 'created_time,description,id,owner.screenname,tags,thumbnail_url,title,url';
 
     public function getIcon(): string
@@ -111,7 +115,7 @@ class DailymotionBridge extends BridgeAbstract
             case 'From search results':
                 $uri .= 'search/' . urlencode($this->getInput('s'));
 
-                if (!is_null($this->getInput('pa'))) {
+                if ($this->getInput('pa') !== null) {
                     $pa = $this->getInput('pa');
 
                     if ($this->getInput('pa') < 1) {

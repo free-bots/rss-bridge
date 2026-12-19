@@ -3,9 +3,13 @@
 class GovTrackBridge extends FeedExpander
 {
     const NAME = 'GovTrack';
+
     const MAINTAINER = 'phantop';
+
     const URI = 'https://www.govtrack.us/';
+
     const DESCRIPTION = 'Returns posts and bills from GovTrack.us';
+
     const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed to track',
@@ -18,10 +22,10 @@ class GovTrackBridge extends FeedExpander
                 'Major Legislative Activity' => 'major-bill-activity',
                 'New Bills and Resolutions' => 'introduced-bills',
                 'New Laws' => 'enacted-bills',
-                'News from Us' => 'posts'
-            ]
+                'News from Us' => 'posts',
+            ],
         ],
-        'limit' => self::LIMIT
+        'limit' => self::LIMIT,
     ]];
 
     public function collectData(): void
@@ -53,15 +57,17 @@ class GovTrackBridge extends FeedExpander
         $html = getSimpleHTMLDOMCached($uri);
         preg_match('/"csrfmiddlewaretoken" value="(.*)"/', $html, $preg);
         $header = [
-            "cookie: csrftoken=$preg[1]",
-            "x-csrftoken: $preg[1]",
+            "cookie: csrftoken={$preg[1]}",
+            "x-csrftoken: {$preg[1]}",
             'referer: ' . parent::getURI(),
         ];
         preg_match('/var selected_feed = "(.*)";/', $html, $preg);
-        $opt = [ CURLOPT_POSTFIELDS => [
-            'count' => $limit,
-            'feed' => $preg[1]
-        ]];
+        $opt = [
+            CURLOPT_POSTFIELDS => [
+                'count' => $limit,
+                'feed' => $preg[1],
+            ],
+        ];
 
         $html = getContents(parent::getURI() . 'events/_load_events', $header, $opt);
         $html = defaultLinkTo(str_get_html($html), parent::getURI());
@@ -81,7 +87,7 @@ class GovTrackBridge extends FeedExpander
             ];
 
             foreach ($event->find('.event_title, .event_type span') as $tag) {
-                if (!$tag->find('a', 0)) {
+                if (! $tag->find('a', 0)) {
                     $item['categories'][] = $tag->plaintext;
                 }
             }

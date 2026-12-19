@@ -1,11 +1,15 @@
-<?PHP
+<?php
 
 class SamsungMobileChangelogBridge extends BridgeAbstract
 {
     const NAME = 'Samsung Mobile Changelog';
+
     const URI = 'https://doc.samsungmobile.com/';
+
     const DESCRIPTION = 'Changelog of selected device from the Samsung Mobile documentation in English';
+
     const MAINTAINER = 'ajain-93';
+
     const PARAMETERS = [
         [
             'device' => [
@@ -20,15 +24,18 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
                 'required' => true,
                 'exampleValue' => 'EUX',
             ],
-        ]
+        ],
     ];
+
     private string $device_name = '';
 
     const STR_BUILD_NUMBER = 'Build Number';
-    const STR_ANDROID_VERSION = 'Android version';
-    const STR_RELEASE_DATE = 'Release Date';
-    const STR_SECURITY_PATCH_LEVEL = 'Security patch level';
 
+    const STR_ANDROID_VERSION = 'Android version';
+
+    const STR_RELEASE_DATE = 'Release Date';
+
+    const STR_SECURITY_PATCH_LEVEL = 'Security patch level';
 
     public function collectData(): void
     {
@@ -52,7 +59,7 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
                 $item = [];
                 continue;
             }
-            if (!$reachedStart) {
+            if (! $reachedStart) {
                 // Skip non-changelog elements
                 continue;
             }
@@ -85,7 +92,6 @@ class SamsungMobileChangelogBridge extends BridgeAbstract
             $this->items[] = $item;
         }
     }
-
 
     private function getBaseURL(): string
     {

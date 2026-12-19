@@ -3,11 +3,14 @@
 class DarkReadingBridge extends FeedExpander
 {
     const MAINTAINER = 'ORelio';
+
     const NAME = 'Dark Reading';
+
     const URI = 'https://www.darkreading.com/';
+
     const DESCRIPTION = 'Returns the newest articles from Dark Reading';
 
-    const PARAMETERS = [ [
+    const PARAMETERS = [[
         'feed' => [
             'name' => 'Feed (NOT IN USE)',
             'type' => 'list',
@@ -34,7 +37,7 @@ class DarkReadingBridge extends FeedExpander
                 'Advanced Threats' => '662_Advanced%20Threats',
                 'Insider Threats' => '663_Insider%20Threats',
                 'Vulnerability Management' => '664_Vulnerability%20Management',
-            ]
+            ],
         ],
         'limit' => self::LIMIT,
     ]];
@@ -50,7 +53,7 @@ class DarkReadingBridge extends FeedExpander
     {
         $article = getSimpleHTMLDOMCached($item['uri']);
         $item['content'] = $this->extractArticleContent($article);
-        $item['enclosures'] = []; //remove author profile picture
+        $item['enclosures'] = []; // remove author profile picture
         $image = $article->find('meta[property="og:image"]', 0);
         if (is_object($image)) {
             $image = $image->content;
@@ -65,10 +68,10 @@ class DarkReadingBridge extends FeedExpander
 
         foreach (
             [
-            '<div class="divsplitter',
-            '<div style="float: left; margin-right: 2px;',
-            '<div class="more-insights',
-            '<div id="more-insights',
+                '<div class="divsplitter',
+                '<div style="float: left; margin-right: 2px;',
+                '<div class="more-insights',
+                '<div id="more-insights',
             ] as $div_start
         ) {
             $content = stripRecursiveHTMLSection($content, 'div', $div_start);

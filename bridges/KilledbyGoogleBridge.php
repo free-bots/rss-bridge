@@ -3,9 +3,13 @@
 class KilledbyGoogleBridge extends BridgeAbstract
 {
     const NAME = 'Killed by Google';
+
     const URI = 'https://killedbygoogle.com';
+
     const DESCRIPTION = 'Returns list of recently discontinued Google services, products, devices, and apps.';
+
     const MAINTAINER = 'VerifiedJoseph';
+
     const PARAMETERS = [];
 
     const CACHE_TIMEOUT = 3600;
@@ -19,9 +23,6 @@ class KilledbyGoogleBridge extends BridgeAbstract
         $this->limitItems();
     }
 
-    /**
-     * Handle JSON
-     */
     private function handleJson($json): void
     {
         $graveyard = json_decode($json, true);

@@ -3,8 +3,11 @@
 class GizmodoBridge extends FeedExpander
 {
     const MAINTAINER = 'polopollo';
+
     const NAME = 'Gizmodo';
+
     const URI = 'https://gizmodo.com';
+
     const CACHE_TIMEOUT = 1800; // 30min
     const DESCRIPTION = 'Returns the newest posts from Gizmodo.';
 
@@ -21,7 +24,7 @@ class GizmodoBridge extends FeedExpander
 
         // Get categories
         $categories = explode(',', $html->find('meta[name="keywords"]', 0)->content);
-        $item['categories'] = array_map('trim', $categories);
+        $item['categories'] = array_map(trim(...), $categories);
 
         $item['enclosures'][] = $html->find('meta[property="og:image"]', 0)->content;
 

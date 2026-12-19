@@ -3,9 +3,13 @@
 class FirefoxReleaseNotesBridge extends BridgeAbstract
 {
     const NAME = 'Firefox Release Notes';
+
     const URI = 'https://www.firefox.com/en-US/firefox/';
+
     const DESCRIPTION = 'Retrieve the latest Firefox release notes.';
+
     const MAINTAINER = 'tillcash';
+
     const PARAMETERS = [
         [
             'platform' => [
@@ -18,9 +22,9 @@ class FirefoxReleaseNotesBridge extends BridgeAbstract
                     'Nightly' => 'nightly',
                     'Android' => 'android',
                     'iOS' => 'ios',
-                ]
-            ]
-        ]
+                ],
+            ],
+        ],
     ];
 
     public function getName(): string
@@ -35,11 +39,13 @@ class FirefoxReleaseNotesBridge extends BridgeAbstract
         $input = $this->getInput('platform');
         $url = self::URI . ($input ? $input . '/' : '') . 'notes/';
         try {
-            getContents($url, [], [CURLOPT_FOLLOWLOCATION => false]);
+            getContents($url, [], [
+                CURLOPT_FOLLOWLOCATION => false,
+            ]);
             throw new \Exception('Expected a redirect from ' . $url);
         } catch (HttpException $e) {
             $location = $e->response->getHeader('location');
-            if (!preg_match('#^/en-US/firefox/(android/|ios/|enterprise/)?\d+\.[\w.]+/releasenotes/$#', $location ?? '')) {
+            if (! preg_match('#^/en-US/firefox/(android/|ios/|enterprise/)?\d+\.[\w.]+/releasenotes/$#', $location ?? '')) {
                 throw $e;
             }
         }

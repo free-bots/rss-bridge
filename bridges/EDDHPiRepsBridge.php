@@ -3,11 +3,14 @@
 class EDDHPiRepsBridge extends BridgeAbstract
 {
     const NAME = 'EDDH.de PIREPs';
+
     const URI = 'https://eddh.de/info/pireps_08days.php';
+
     const DESCRIPTION = 'Erfahrungen und Tipps von Piloten für Piloten: Die Einträge der letzten 8 Tage';
+
     const MAINTAINER = 'hleskien';
-    //const PARAMETERS = [];
-    //const CACHE_TIMEOUT = 3600;
+    // const PARAMETERS = [];
+    // const CACHE_TIMEOUT = 3600;
 
     public function collectData(): void
     {
@@ -21,7 +24,7 @@ class EDDHPiRepsBridge extends BridgeAbstract
                 'title' => $this->formatItemTitle($texts),
                 'uri' => $this->formatItemUri($uri),
                 'author' => $this->formatItemAuthor($texts),
-                'content' => $this->formatItemContent($texts)
+                'content' => $this->formatItemContent($texts),
             ];
         }
     }
@@ -71,7 +74,7 @@ class EDDHPiRepsBridge extends BridgeAbstract
         return implode(' ', [$texts[1], $texts[2], $texts[3], $texts[5]]);
     }
 
-    protected function formatItemTimestamp($value)
+    protected function formatItemTimestamp($value): int|false
     {
         $value = str_replace('Eintrag vom', '', $value);
         $value = trim($value);
