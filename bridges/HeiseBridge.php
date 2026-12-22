@@ -75,6 +75,10 @@ class HeiseBridge extends FeedExpander
                 By default the cookie is 1 year valid.
                 TITLE,
         ],
+        'filter_angebote' => [
+            'name' => 'Hide heise-Angebot articles',
+            'type' => 'checkbox',
+        ],
     ]];
 
     const LIMIT = 5;
@@ -162,8 +166,13 @@ class HeiseBridge extends FeedExpander
 
         // abort on heise+ articles
         if ($sessioncookie == '' && str_starts_with($item['title'], 'heise+ |')) {
-            $item['uri'] = 'https://archive.is/' . $item['uri'];
+            $item['uri'] = 'https://archive.is/newest/' . $item['uri'];
             return $item;
+        }
+
+        // filter "heise-Angebot" articles
+        if ($this->getInput('filter_angebote') && str_starts_with($item['title'], 'heise-Angebot:')) {
+            return [];
         }
 
         $item['uri'] .= '?seite=all';
