@@ -53,7 +53,7 @@ class BlueskyBridge extends BridgeAbstract
 
     private $profile;
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->profile !== null) {
             if ($this->profile['handle'] === 'handle.invalid') {
@@ -64,7 +64,7 @@ class BlueskyBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->profile !== null) {
             if ($this->profile['handle'] === 'handle.invalid') {
@@ -75,18 +75,18 @@ class BlueskyBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if ($this->profile !== null) {
-            return $this->profile['avatar'];
+            return $this->profile['avatar'] ?? parent::getIcon();
         }
         return parent::getIcon();
     }
 
-    public function getDescription()
+    public function getDescription(): string
     {
         if ($this->profile !== null) {
-            return $this->profile['description'];
+            return $this->profile['description'] ?? parent::getDescription();
         }
         return parent::getDescription();
     }
@@ -628,7 +628,7 @@ class BlueskyBridge extends BridgeAbstract
         return $title;
     }
 
-    private function resolveHandle($handle)
+    private function resolveHandle(?string $handle)
     {
         $uri = 'https://public.api.bsky.app/xrpc/com.atproto.identity.resolveHandle?handle=' . urlencode($handle);
         $response = $this->cache->get($uri) ?? json_decode(getContents($uri), true);

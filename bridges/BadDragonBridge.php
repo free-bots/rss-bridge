@@ -130,7 +130,7 @@ class BadDragonBridge extends BridgeAbstract
      * @param string[] $outArr
      * @param array<string, mixed> $inArr
      */
-    private function setParam(array $inArr, array &$outArr, string $param, string $strFrom, $strTo = null): void
+    private function setParam(array $inArr, array &$outArr, string $param, string $strFrom, ?string $strTo = null): void
     {
         if (isset($inArr[$param]) && in_array($strFrom, $inArr[$param])) {
             $outArr[($strTo ?: $strFrom)] = 'on';
@@ -222,7 +222,7 @@ class BadDragonBridge extends BridgeAbstract
         return null;
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Sales':
@@ -234,7 +234,7 @@ class BadDragonBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Sales':

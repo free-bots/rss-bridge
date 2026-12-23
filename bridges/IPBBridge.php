@@ -40,7 +40,7 @@ class IPBBridge extends FeedExpander
 
     const TOPIC_TYPE_DIV = 'div.post_block';
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->getInput('uri') ?: parent::getURI();
     }
@@ -140,7 +140,7 @@ class IPBBridge extends FeedExpander
         }
     }
 
-    private function collectTopic(\simple_html_dom $html, $limit): void
+    private function collectTopic(\simple_html_dom $html, ?int $limit): void
     {
         // There are multiple topic designs in use (depends on version?)
         // 1 - Uses articles (based on https://invisioncommunity.com/forums)
@@ -153,7 +153,7 @@ class IPBBridge extends FeedExpander
         };
     }
 
-    private function collectTopicHistory(\simple_html_dom $html, $limit, string $callback): void
+    private function collectTopicHistory(\simple_html_dom $html, ?int $limit, string $callback): void
     {
         // Make sure the callback is valid!
         if (! method_exists($this, $callback)) {
@@ -271,7 +271,7 @@ class IPBBridge extends FeedExpander
     /**
      * Returns all images from the provide HTML DOM
      */
-    private function findImages($html): array
+    private function findImages(?simple_html_dom_node $html): array
     {
         $images = [];
 
@@ -285,7 +285,7 @@ class IPBBridge extends FeedExpander
     /**
      * Sets the maximum width and height for all images
      */
-    private function scaleImages($html, $width = 400, $height = 400)
+    private function scaleImages($html, int $width = 400, int $height = 400)
     {
         foreach ($html->find('img') as $img) {
             $img->style = "max-width: {$width}px; max-height: {$height}px;";

@@ -84,7 +84,7 @@ class KleinanzeigenBridge extends BridgeAbstract
         return 'https://www.kleinanzeigen.de/favicon.ico';
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'By profile':
@@ -153,7 +153,7 @@ class KleinanzeigenBridge extends BridgeAbstract
         return count($elements) > 0;
     }
 
-    private function addItem($element): void
+    private function addItem(simple_html_dom_node $element): void
     {
         $item = [];
 

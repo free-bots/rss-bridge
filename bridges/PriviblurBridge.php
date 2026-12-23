@@ -20,7 +20,7 @@ class PriviblurBridge extends BridgeAbstract
         ],
     ];
 
-    private $title;
+    private ?string $title = null;
 
     private string $favicon = 'https://www.tumblr.com/favicon.ico';
 
@@ -64,12 +64,12 @@ class PriviblurBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->title ?? parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->getInput('url') ?? parent::getURI();
     }

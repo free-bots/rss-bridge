@@ -202,7 +202,7 @@ class TelegramBridge extends BridgeAbstract
         return $message;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $username = $this->getInput('username');
         if ($username) {
@@ -211,7 +211,7 @@ class TelegramBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->feedName) {
             return $this->feedName . ' - Telegram';
@@ -219,7 +219,7 @@ class TelegramBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if ($this->feedIcon) {
             return $this->feedIcon;

@@ -134,7 +134,7 @@ class IndeedBridge extends BridgeAbstract
         'en-NG' => 'https://ng.indeed.com/',
     ];
 
-    private $title;
+    private ?string $title = null;
 
     public function collectData(): void
     {
@@ -169,7 +169,7 @@ class IndeedBridge extends BridgeAbstract
         } while (count($this->items) < $limit);
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if (
             $this->getInput('language')
@@ -184,7 +184,7 @@ class IndeedBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->title ?: parent::getName();
     }

@@ -24,7 +24,7 @@ class ScribdBridge extends BridgeAbstract
 
     private string $profileUrlRegex = '/scribd\.com\/(user\/[0-9]+\/[\w-]+)\/?/';
 
-    private $feedName = '';
+    private ?string $feedName = '';
 
     public function collectData(): void
     {
@@ -63,7 +63,7 @@ EOD;
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->feedName) {
             return $this->feedName . ' - Scribd';
@@ -72,7 +72,7 @@ EOD;
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('profile') !== null) {
             preg_match($this->profileUrlRegex, $this->getInput('profile'), $user) || throwServerException('Could not extract user ID and name from given profile URL.');

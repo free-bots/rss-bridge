@@ -22,7 +22,7 @@ class FirefoxAddonsBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 3600;
 
-    private $feedName = '';
+    private ?string $feedName = '';
 
     public function collectData(): void
     {
@@ -80,7 +80,7 @@ EOD;
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('id') !== null) {
             return self::URI . 'en-US/firefox/addon/' . $this->getInput('id') . '/versions/';
@@ -89,7 +89,7 @@ EOD;
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (! empty($this->feedName)) {
             return $this->feedName . ' - Firefox Add-on';
@@ -101,7 +101,7 @@ EOD;
     /**
      * Removes 'https://prod.outgoing.prod.webservices.mozgcp.net/v1/' from external links
      */
-    private function removeLinkRedirects($html)
+    private function removeLinkRedirects(?simple_html_dom_node $html)
     {
         $outgoingRegex = '/https:\/\/prod.outgoing\.prod\.webservices\.mozgcp\.net\/v1\/(?:[A-z0-9]+)\//';
         foreach ($html->find('a') as $a) {

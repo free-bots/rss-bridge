@@ -126,7 +126,7 @@ class CubariProxyBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName();
         if ($this->title !== null) {
@@ -135,7 +135,7 @@ class CubariProxyBridge extends BridgeAbstract
         return $name;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = parent::getURI();
         if ($this->getInput('service')) {

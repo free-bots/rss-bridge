@@ -52,11 +52,11 @@ class VkBridge extends BridgeAbstract
 
     protected $pageName;
 
-    protected $tz = 0;
+    protected int $tz = 0;
 
     private string $urlRegex = '/vk\.com\/([\w.]+)/';
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('u') !== null) {
             return static::URI . urlencode($this->getInput('u'));
@@ -65,7 +65,7 @@ class VkBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->pageName) {
             return $this->pageName;
@@ -491,7 +491,7 @@ class VkBridge extends BridgeAbstract
         return $result[0];
     }
 
-    private function getTime($post)
+    private function getTime(simple_html_dom_node $post)
     {
         $accurateDateElement = $post->find('span.rel_date', 0);
         if ($accurateDateElement) {

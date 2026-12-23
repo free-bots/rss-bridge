@@ -80,7 +80,7 @@ class Drive2ruBridge extends BridgeAbstract
         ],
     ];
 
-    private $title;
+    private ?string $title = null;
 
     private function getUserContent(string $url): void
     {
@@ -107,7 +107,7 @@ class Drive2ruBridge extends BridgeAbstract
         }
     }
 
-    private function getLogbooksContent($url): void
+    private function getLogbooksContent(?string $url): void
     {
         $html = getSimpleHTMLDOM($url);
         $this->title = $html->find('title', 0)->innertext;
@@ -157,7 +157,7 @@ class Drive2ruBridge extends BridgeAbstract
         }
     }
 
-    private function adjustContent($content)
+    private function adjustContent(?simple_html_dom_node $content): ?simple_html_dom_node
     {
         foreach ($content->find('div.o-group') as $node) {
             $node->outertext = '';
@@ -187,9 +187,9 @@ class Drive2ruBridge extends BridgeAbstract
         return $content . '<br><a href="' . $url . '#comments">Перейти к комментариям</a>';
     }
 
-    private function addReadMoreLink($content, $url): string
+    private function addReadMoreLink(?simple_html_dom_node $content, $url): string
     {
-        if ($content !== null) {
+        if ($content instanceof \simple_html_dom_node) {
             return preg_replace('!\s+!', ' ', str_replace('Читать дальше', '', $content->plaintext)) .
                 '<br><a href="' . $url . '">Читать далее</a>';
         }
@@ -221,7 +221,7 @@ class Drive2ruBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->title ?: parent::getName();
     }

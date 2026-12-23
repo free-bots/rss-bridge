@@ -35,7 +35,7 @@ EOF;
         ],
     ]];
 
-    private function getHostname()
+    private function getHostname(): string
     {
         $scheme = parse_url($this->getInput('url'), PHP_URL_SCHEME);
         $host = parse_url($this->getInput('url'), PHP_URL_HOST);
@@ -43,7 +43,7 @@ EOF;
         return $scheme . '://' . $host;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('url')) {
             # make sure we order by the most recently listed offers
@@ -56,7 +56,7 @@ EOF;
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         $url = $this->getInput('url');
         if (! $url) {

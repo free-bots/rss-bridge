@@ -48,7 +48,7 @@ class KununuBridge extends BridgeAbstract
 
     private $companyName = '';
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('company') !== null && $this->getInput('site') !== null) {
             $company = $this->fixCompanyName($this->getInput('company'));
@@ -60,7 +60,7 @@ class KununuBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('company') !== null) {
             $company = $this->fixCompanyName($this->getInput('company'));
@@ -116,7 +116,7 @@ class KununuBridge extends BridgeAbstract
     /*
     * Returns a fixed version of the provided company name
     */
-    private function fixCompanyName($company): ?string
+    private function fixCompanyName(?string $company): ?string
     {
         $company = trim($company);
         $company = str_replace(' ', '-', $company);

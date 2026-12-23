@@ -50,7 +50,7 @@ class VkVideoBridge extends BridgeAbstract
 
     private ?string $feedName = null;
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('u')) {
             return self::URI . '/' . $this->extractChannelHandle($this->getInput('u'));
@@ -61,12 +61,12 @@ class VkVideoBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->feedName ?: parent::getName();
     }
 
-    public function detectParameters($url)
+    public function detectParameters($url): ?array
     {
         if (preg_match(self::PLAYLIST_REGEX, $url, $matches)) {
             return [

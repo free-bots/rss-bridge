@@ -68,7 +68,7 @@ class JustETFBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = static::URI;
 
@@ -147,7 +147,7 @@ class JustETFBridge extends BridgeAbstract
         return date_format($df, 'U');
     }
 
-    private function extractImages($article): array
+    private function extractImages(?simple_html_dom_node $article): array
     {
         // Notice: We can have zero or more images (though it should mostly be 1)
         $elements = $article->find('img');
@@ -206,7 +206,7 @@ class JustETFBridge extends BridgeAbstract
         }
     }
 
-    private function extractNewsUri($article)
+    private function extractNewsUri(simple_html_dom_node $article)
     {
         $element = $article->find('a', 0)
             or throwServerException('Anchor not found!');
@@ -214,7 +214,7 @@ class JustETFBridge extends BridgeAbstract
         return $element->href;
     }
 
-    private function extractNewsDate($article): string
+    private function extractNewsDate(simple_html_dom_node $article): string
     {
         $element = $article->find('div.subheadline', 0)
             or throwServerException('Date not found!');
@@ -224,7 +224,7 @@ class JustETFBridge extends BridgeAbstract
         return $this->fixDate($date);
     }
 
-    private function extractNewsDescription($article)
+    private function extractNewsDescription(simple_html_dom_node $article): string
     {
         $element = $article->find('span.newsText', 0)
             or throwServerException('Description not found!');
@@ -234,7 +234,7 @@ class JustETFBridge extends BridgeAbstract
         return $element->innertext;
     }
 
-    private function extractNewsTitle($article)
+    private function extractNewsTitle(simple_html_dom_node $article): string
     {
         $element = $article->find('h3', 0)
             or throwServerException('Title not found!');
@@ -242,7 +242,7 @@ class JustETFBridge extends BridgeAbstract
         return $element->plaintext;
     }
 
-    private function extractFullArticleContent($article)
+    private function extractFullArticleContent(?simple_html_dom_node $article): string
     {
         $element = $article->find('div.article_body', 0)
             or throwServerException('Article body not found!');
@@ -269,7 +269,7 @@ class JustETFBridge extends BridgeAbstract
         return $element->innertext;
     }
 
-    private function extractFullArticleAuthor($article)
+    private function extractFullArticleAuthor(?simple_html_dom_node $article): string
     {
         $element = $article->find('span[itemprop=name]', 0)
             or throwServerException('Author not found!');
@@ -304,7 +304,7 @@ class JustETFBridge extends BridgeAbstract
         return $this->fixDate($date);
     }
 
-    private function extractProfileTitle(\simple_html_dom $html)
+    private function extractProfileTitle(\simple_html_dom $html): string
     {
         $element = $html->find('span.h1', 0)
             or throwServerException('Title not found!');
@@ -351,7 +351,7 @@ class JustETFBridge extends BridgeAbstract
         return $strategy_html . $description_html . $quote_html;
     }
 
-    private function extractProfileAuthor(\simple_html_dom $html)
+    private function extractProfileAuthor(\simple_html_dom $html): string
     {
         // Use ISIN + WKN as author
         // Notice: "identfier" is not a typo [sic]!

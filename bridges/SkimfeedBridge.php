@@ -424,7 +424,7 @@ class SkimfeedBridge extends BridgeAbstract
         ],
     ];
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case self::CONTEXT_NEWS_BOX:
@@ -479,7 +479,7 @@ class SkimfeedBridge extends BridgeAbstract
         return null;
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case self::CONTEXT_NEWS_BOX:
@@ -649,7 +649,7 @@ class SkimfeedBridge extends BridgeAbstract
         }
     }
 
-    private function getTarget($anchor): ?string
+    private function getTarget(?simple_html_dom_node $anchor): ?string
     {
         // Anchors are linked to Skimfeed, luckily the target URI is encoded
         // in that URI via '&u=<URI>':

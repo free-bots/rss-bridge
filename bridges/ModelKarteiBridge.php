@@ -20,7 +20,7 @@ class ModelKarteiBridge extends BridgeAbstract
 
     const LIMIT_ITEMS = 10;
 
-    private $feedName = '';
+    private ?string $feedName = '';
 
     public function collectData(): void
     {
@@ -112,7 +112,7 @@ class ModelKarteiBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (! empty($this->feedName)) {
             return $this->feedName . ' - ' . self::NAME;

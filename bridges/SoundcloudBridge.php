@@ -94,7 +94,7 @@ HTML;
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if ($this->feedIcon) {
             return $this->feedIcon;
@@ -103,7 +103,7 @@ HTML;
         return parent::getIcon();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('u')) {
             return self::URI . $this->getInput('u') . '/' . $this->getInput('t');
@@ -112,7 +112,7 @@ HTML;
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->feedTitle) {
             return $this->feedTitle . ' - ' . ucfirst($this->getInput('t')) . ' - ' . self::NAME;
@@ -166,7 +166,7 @@ HTML;
             . http_build_query($parameters);
     }
 
-    private function getUser($username): mixed
+    private function getUser(?string $username): mixed
     {
         $parameters = [
             'url' => self::URI . $username,
@@ -175,7 +175,7 @@ HTML;
         return $this->getApi('resolve', $parameters);
     }
 
-    private function getUserItems($userId, $type): mixed
+    private function getUserItems($userId, ?string $type): mixed
     {
         $parameters = [
             'limit' => 10,

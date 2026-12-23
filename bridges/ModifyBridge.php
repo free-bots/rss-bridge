@@ -151,7 +151,7 @@ class ModifyBridge extends FeedExpander
         return $item;
     }
 
-    private function buildPattern($pattern): string
+    private function buildPattern(?string $pattern): string
     {
         if (! str_contains($pattern, '#')) {
             $delimiter = '#';
@@ -168,7 +168,7 @@ class ModifyBridge extends FeedExpander
         return $regex;
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $url = $this->getInput('url');
         if ($url) {

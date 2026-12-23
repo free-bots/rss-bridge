@@ -22,7 +22,7 @@ class GitHubGistBridge extends BridgeAbstract
         ],
     ]];
 
-    private $filename;
+    private ?string $filename = null;
 
     public function getURI(): string
     {
@@ -38,7 +38,7 @@ class GitHubGistBridge extends BridgeAbstract
         return static::URI . '/' . $id;
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->filename ? $this->filename . ' - ' . static::NAME : static::NAME;
     }

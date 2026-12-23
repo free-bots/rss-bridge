@@ -21,15 +21,15 @@ class AstrophysicsDataSystemBridge extends BridgeAbstract
 
     private ?string $feedTitle = null;
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->queriedContext === 'Publications') {
-            return $this->feedTitle;
+            return $this->feedTitle ?? parent::getName();
         }
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->queriedContext === 'Publications') {
             return self::URI . '/search/?q=' . urlencode($this->getInput('query'));

@@ -106,7 +106,7 @@ EOD;
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         $uri = parent::getURI();
 
@@ -125,7 +125,7 @@ EOD;
         return $uri;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('repo')) {
             $name = $this->getRepo();
@@ -140,7 +140,7 @@ EOD;
         return parent::getName();
     }
 
-    private function getRepo()
+    private function getRepo(): ?string
     {
         if ($this->queriedContext === 'Official Image') {
             return $this->getInput('repo');

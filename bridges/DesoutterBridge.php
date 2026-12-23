@@ -95,7 +95,7 @@ class DesoutterBridge extends BridgeAbstract
 
     private ?string $title = null;
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case self::CATEGORY_NEWS:
@@ -107,7 +107,7 @@ class DesoutterBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->title !== null ? $this->title . ' - ' . parent::getName() : parent::getName();
     }
@@ -152,7 +152,7 @@ class DesoutterBridge extends BridgeAbstract
         }
     }
 
-    private function getFullNewsArticle($uri)
+    private function getFullNewsArticle($uri): ?simple_html_dom_node
     {
         $html = getSimpleHTMLDOMCached($uri);
 

@@ -143,7 +143,7 @@ class CentreFranceBridge extends BridgeAbstract
         }
     }
 
-    private function collectArticleData($uri): array
+    private function collectArticleData(string $uri): array
     {
         $html = getSimpleHTMLDOMCached($uri, 86400 * 90); // 90d
 
@@ -232,7 +232,7 @@ class CentreFranceBridge extends BridgeAbstract
         return $item;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (empty($this->getInput('newspaper'))) {
             return static::NAME;

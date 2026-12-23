@@ -344,7 +344,7 @@ HEREDOC;
      * Get the Deal data from the "data-vue2" JSON attribute
      * @return array Array containg the deal properties contained in the "data-vue2" attribute
      */
-    private function getDealJsonData($deal): mixed
+    private function getDealJsonData(simple_html_dom_node $deal): mixed
     {
         return Json::decode($deal->find('div[class=js-vue3]', 0)->getAttribute('data-vue3'));
     }
@@ -406,7 +406,7 @@ HEREDOC;
      * Get the Picture URL from a Deal if it exists
      * @return string String of the deal Picture URL
      */
-    private function getImage($deal): string
+    private function getImage(simple_html_dom_node $deal): string
     {
         // Get thread Image JSON content
         $content = Json::decode($deal->find('div[class=js-vue3]', 0)->getAttribute('data-vue3'));
@@ -420,7 +420,7 @@ HEREDOC;
      * Returns the RSS Feed title according to the parameters
      * @return string the RSS feed Tiyle
      */
-    public function getName()
+    public function getName(): string
     {
         return match ($this->queriedContext) {
             $this->i8n('context-keyword') => $this->i8n('bridge-name') . ' - ' . $this->i8n('title-keyword') . ' : ' . $this->getInput('q'),
@@ -435,7 +435,7 @@ HEREDOC;
      * Returns the RSS Feed URI according to the parameters
      * @return string the RSS feed Title
      */
-    public function getURI()
+    public function getURI(): string
     {
         return match ($this->queriedContext) {
             $this->i8n('context-keyword') => $this->getSearchURI(),

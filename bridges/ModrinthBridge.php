@@ -58,7 +58,7 @@ class ModrinthBridge extends BridgeAbstract
         ],
     ]];
 
-    public function getURI()
+    public function getURI(): string
     {
         $name = $this->getInput('name');
         $category = $this->getInput('category');
@@ -68,7 +68,7 @@ class ModrinthBridge extends BridgeAbstract
         return self::URI . $category . '/' . $name . '/versions';
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = $this->getInput('name');
         if (empty($name)) {
@@ -117,7 +117,7 @@ class ModrinthBridge extends BridgeAbstract
     }
 
     // Converts lists like `foo, bar, baz` to `["foo", "bar", "baz"]`
-    protected function parseInputList($input): ?string
+    protected function parseInputList(?string $input): ?string
     {
         if (empty($input)) {
             return null;

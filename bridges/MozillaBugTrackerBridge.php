@@ -43,7 +43,7 @@ Returns feeds for bug comments';
 
     private string $bugid = '';
 
-    private $bugdesc = '';
+    private ?string $bugdesc = '';
 
     public function getIcon(): string
     {
@@ -109,7 +109,7 @@ Returns feeds for bug comments';
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case 'Bug comments':
@@ -121,7 +121,7 @@ Returns feeds for bug comments';
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Bug comments':

@@ -111,7 +111,7 @@ class InstagramBridge extends BridgeAbstract
         return getContents($uri, $headers);
     }
 
-    protected function getInstagramUserId($username)
+    protected function getInstagramUserId(?string $username)
     {
         if (is_numeric($username)) {
             return $username;
@@ -244,7 +244,7 @@ class InstagramBridge extends BridgeAbstract
     /**
      * @return array<int, list|string>
      */
-    protected function getInstagramSidecarData($uri, $postTitle, $mediaInfo, $textContent): array
+    protected function getInstagramSidecarData($uri, $postTitle, $mediaInfo, string $textContent): array
     {
         $enclosures = [];
         $content = '';
@@ -276,7 +276,7 @@ class InstagramBridge extends BridgeAbstract
     /**
      * @return array<int, mixed[]|string>
      */
-    protected function getInstagramVideoData($uri, $mediaURI, $mediaInfo, $textContent): array
+    protected function getInstagramVideoData($uri, $mediaURI, $mediaInfo, string $textContent): array
     {
         $videoUrl = $mediaInfo->video_url ?? '';
 
@@ -370,7 +370,7 @@ class InstagramBridge extends BridgeAbstract
         return '';
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('u') !== null) {
             return $this->getInput('u') . ' - Instagram';
@@ -379,7 +379,7 @@ class InstagramBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('u') !== null) {
             return self::URI . urlencode($this->getInput('u')) . '/';

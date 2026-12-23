@@ -287,7 +287,7 @@ class IdealoBridge extends BridgeAbstract
      * Returns the RSS Feed title according to the parameters
      * @return string the RSS feed Tile
      */
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case '0':
@@ -301,7 +301,7 @@ class IdealoBridge extends BridgeAbstract
      * Returns the RSS Feed URL according to the parameters
      * @return string the RSS feed URL
      */
-    public function getURI()
+    public function getURI(): string
     {
         switch ($this->queriedContext) {
             case '0':

@@ -197,7 +197,7 @@ class SubstackProfileBridge extends BridgeAbstract
         return $body;
     }
 
-    public function getName()
+    public function getName(): string
     {
         $name = parent::getName();
         if ($this->name !== null) {
@@ -206,12 +206,12 @@ class SubstackProfileBridge extends BridgeAbstract
         return $name;
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         return $this->icon ?? parent::getIcon();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('profile') != null) {
             return parent::getURI() . '@' . $this->getInput('profile');

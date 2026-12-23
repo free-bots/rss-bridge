@@ -55,7 +55,7 @@ class Vk2Bridge extends BridgeAbstract
         ],
     ];
 
-    protected $ownerNames = [];
+    protected array $ownerNames = [];
 
     protected $pageName;
 
@@ -63,7 +63,7 @@ class Vk2Bridge extends BridgeAbstract
 
     private string $rateLimitCacheKey = 'vk2_rate_limit';
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('u') !== null) {
             return urljoin(static::URI, urlencode($this->getInput('u')));
@@ -72,7 +72,7 @@ class Vk2Bridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->pageName) {
             return $this->pageName;
@@ -335,7 +335,7 @@ class Vk2Bridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $params
      */
-    protected function api($method, array $params, $expected_error_codes = [])
+    protected function api(string $method, array $params, array $expected_error_codes = [])
     {
         $access_token = $this->getOption('access_token');
         if (! $access_token) {

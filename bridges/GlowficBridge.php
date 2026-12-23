@@ -87,7 +87,7 @@ class GlowficBridge extends BridgeAbstract
         return json_decode($jsonPost);
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('post_id') !== null) {
             $post = $this->getPost();
@@ -96,11 +96,11 @@ class GlowficBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getDescription()
+    public function getDescription(): string
     {
         if ($this->getInput('post_id') !== null) {
             $post = $this->getPost();
-            return $post->{'content'};
+            return $post->{'content'} ?? parent::getName();
         }
         return parent::getName();
     }

@@ -38,7 +38,7 @@ class RutubeBridge extends BridgeAbstract
 
     protected $title;
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('c')) {
             return self::URI . '/channel/' . strval($this->getInput('c')) . '/videos/';
@@ -57,7 +57,7 @@ class RutubeBridge extends BridgeAbstract
         return 'https://static.rutube.ru/static/favicon.ico';
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->title === null) {
             return parent::getName();
@@ -65,7 +65,7 @@ class RutubeBridge extends BridgeAbstract
         return $this->title . ' - ' . parent::getName();
     }
 
-    private function getJSONData($html): mixed
+    private function getJSONData(string $html): mixed
     {
         $jsonDataRegex = '/window.reduxState = (.*);/';
         preg_match($jsonDataRegex, $html, $matches) || throwServerException('Could not find reduxState');

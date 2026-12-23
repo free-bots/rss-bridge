@@ -137,7 +137,7 @@ class InternetArchiveBridge extends BridgeAbstract
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('username') !== null && $this->getInput('content') !== null) {
             return self::URI . '/details/' . $this->processUsername() . '&tab=' . $this->getInput('content');
@@ -146,7 +146,7 @@ class InternetArchiveBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->getInput('username') !== null && $this->getInput('content') !== null) {
             return $this->getKey('content') . ' - '
@@ -156,7 +156,7 @@ class InternetArchiveBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    private function processUsername()
+    private function processUsername(): ?string
     {
         if (! str_starts_with($this->getInput('username'), '@')) {
             return '@' . $this->getInput('username');
@@ -165,7 +165,7 @@ class InternetArchiveBridge extends BridgeAbstract
         return $this->getInput('username');
     }
 
-    private function processUpload($result): array
+    private function processUpload(simple_html_dom_node $result): array
     {
         $item = [];
 
@@ -191,7 +191,7 @@ EOD;
         return $item;
     }
 
-    private function processReview($result): array
+    private function processReview(simple_html_dom_node $result): array
     {
         $item = [];
 
@@ -213,7 +213,7 @@ EOD;
         return $item;
     }
 
-    private function processWebArchives($result): array
+    private function processWebArchives(simple_html_dom_node $result): array
     {
         $item = [];
 
@@ -230,7 +230,7 @@ EOD;
         return $item;
     }
 
-    private function processCollection($result): array
+    private function processCollection(simple_html_dom_node $result): array
     {
         $item = [];
 

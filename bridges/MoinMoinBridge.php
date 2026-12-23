@@ -149,12 +149,12 @@ class MoinMoinBridge extends BridgeAbstract
         }
     }
 
-    public function getName()
+    public function getName(): string
     {
         return $this->title ?: parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->getInput('source') ?: parent::getURI();
     }

@@ -55,13 +55,13 @@ class XenForoBridge extends BridgeAbstract
 
     const CACHE_TIMEOUT = 7200; // 10 minutes
 
-    private $title = '';
+    private ?string $title = '';
 
     private string|false $threadurl = '';
 
     private ?string $version = null; // Holds the XenForo version
 
-    public function getName()
+    public function getName(): string
     {
         if ($this->queriedContext == self::CONTEXT_THREAD) {
             return $this->title . ' - ' . static::NAME;
@@ -70,10 +70,10 @@ class XenForoBridge extends BridgeAbstract
         return parent::getName();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->queriedContext == self::CONTEXT_THREAD) {
-            return $this->threadurl;
+            return $this->threadurl ?: parent::getURI();
         }
 
         return parent::getURI();

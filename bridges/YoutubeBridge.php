@@ -634,7 +634,7 @@ class YoutubeBridge extends BridgeAbstract
         return $wrapper;
     }
 
-    private function addItem($videoId, $title, $author, $description, int|false|null $timestamp, $thumbnail = ''): void
+    private function addItem($videoId, $title, $author, $description, int|false|null $timestamp, string $thumbnail = ''): void
     {
         $description = nl2br($description);
 
@@ -660,7 +660,7 @@ class YoutubeBridge extends BridgeAbstract
         return html_entity_decode($title, ENT_QUOTES, 'UTF-8');
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if ($this->getInput('p') !== null) {
             return static::URI . '/playlist?list=' . $this->getInput('p');
@@ -672,7 +672,7 @@ class YoutubeBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'By username':
@@ -686,7 +686,7 @@ class YoutubeBridge extends BridgeAbstract
         }
     }
 
-    public function getIcon()
+    public function getIcon(): string
     {
         if (empty($this->feedIconUrl)) {
             return parent::getIcon();

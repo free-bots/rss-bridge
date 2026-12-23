@@ -98,7 +98,7 @@ class SpotifyBridge extends BridgeAbstract
 
     private $uri = '';
 
-    private $name = '';
+    private string $name = '';
 
     private $token = '';
 
@@ -343,7 +343,7 @@ class SpotifyBridge extends BridgeAbstract
         return DateTime::createFromFormat('Y-m-d', $date)->getTimestamp();
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         if (empty($this->uri)) {
             $this->getFirstEntry();
@@ -352,7 +352,7 @@ class SpotifyBridge extends BridgeAbstract
         return $this->uri;
     }
 
-    public function getName()
+    public function getName(): string
     {
         if (empty($this->name)) {
             $this->getFirstEntry();

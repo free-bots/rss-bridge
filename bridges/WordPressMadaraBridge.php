@@ -24,7 +24,7 @@ The default URI shows the Madara demo page.';
         ],
     ];
 
-    public function getName()
+    public function getName(): string
     {
         switch ($this->queriedContext) {
             case 'Manga Chapters':
@@ -35,7 +35,7 @@ The default URI shows the Madara demo page.';
         }
     }
 
-    public function getURI()
+    public function getURI(): string
     {
         return $this->getInput('url') ?? self::URI;
     }
@@ -86,7 +86,7 @@ The default URI shows the Madara demo page.';
         return $this->queryAjaxChaptersOld();
     }
 
-    protected function parseVolumes($volumes): void
+    protected function parseVolumes(simple_html_dom_node $volumes): void
     {
         foreach ($volumes->children(-1) as $volume) {
             $volume_name = trim($volume->find('a.has-child', 0)->plaintext);
@@ -94,7 +94,7 @@ The default URI shows the Madara demo page.';
         }
     }
 
-    protected function parseChapterList($chapters, $volume): void
+    protected function parseChapterList($chapters, ?string $volume): void
     {
         $mangaInfo = $this->getMangaInfo($this->getInput('url'));
         foreach ($chapters->find('li.wp-manga-chapter') as $chap) {
@@ -119,7 +119,7 @@ The default URI shows the Madara demo page.';
      *
      * @return array
      */
-    protected function getMangaInfo($url)
+    protected function getMangaInfo(?string $url)
     {
         $url_cache = 'TitleInfo_' . preg_replace('/[^\w]/', '.', rtrim($url, '/'));
         $cache = $this->loadCacheValue($url_cache);
