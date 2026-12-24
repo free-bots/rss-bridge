@@ -4,7 +4,7 @@ class PepperBridgeAbstract extends BridgeAbstract
 {
     const CACHE_TIMEOUT = 3600;
 
-    public $lang = [];
+    public array $lang = [];
 
     public function collectData(): void
     {
@@ -43,7 +43,7 @@ class PepperBridgeAbstract extends BridgeAbstract
     /**
      * Get the Deal data using the given URL
      */
-    protected function collectDeals($url): void
+    protected function collectDeals(string $url): void
     {
         $html = getSimpleHTMLDOM($url);
         $list = $html->find('article[id][class*=thread--deal]]');
@@ -201,7 +201,7 @@ HEREDOC;
     {
         $response = getContents($url, [], [], true);
         $setCookieHeaders = $response->getHeader('set-cookie', true);
-        $cookies = array_map(fn ($c): string => explode(';', $c)[0], $setCookieHeaders);
+        $cookies = array_map(fn (string $c): string => explode(';', $c)[0], $setCookieHeaders);
 
         return implode('; ', $cookies);
     }
@@ -295,7 +295,7 @@ HEREDOC;
      * Get the HTML Title code from an item
      * @return string String of the deal title
      */
-    private function getHTMLTitle($jsonDealData): string
+    private function getHTMLTitle(array $jsonDealData): string
     {
         return '<h2><a href="' . $this->getDealURI($jsonDealData) . '">'
                 . $this->getTitle($jsonDealData) . '</a></h2>';
@@ -496,7 +496,7 @@ HEREDOC;
      * Returns the RSS Feed URI for a Talk Feed
      * @return string the RSS feed URI
      */
-    private function getTalkURI()
+    private function getTalkURI(): mixed
     {
         return $this->getInput('url');
     }
@@ -504,9 +504,9 @@ HEREDOC;
     /**
      * This is some "localisation" function that returns the needed content using
      * the "$lang" class variable in the local class
-     * @return mixed the local content needed
+     * @return string|null the local content needed
      */
-    protected function i8n($key)
+    protected function i8n(string $key): ?string
     {
         if (array_key_exists($key, $this->lang)) {
             return $this->lang[$key];

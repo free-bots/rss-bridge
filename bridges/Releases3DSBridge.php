@@ -6,7 +6,7 @@ class Releases3DSBridge extends BridgeAbstract
 
     const NAME = '3DS Scene Releases';
 
-    const URI = 'http://3dsdb.com/';
+    const URI = 'https://3dsdb.com/';
 
     const CACHE_TIMEOUT = 10800; // 3h
     const DESCRIPTION = 'Returns the newest scene releases for Nintendo 3DS.';
@@ -16,7 +16,7 @@ class Releases3DSBridge extends BridgeAbstract
         $this->collectDataUrl(self::URI . 'xml.php');
     }
 
-    protected function collectDataUrl($dataUrl): void
+    protected function collectDataUrl(string $dataUrl): void
     {
         $xml = getContents($dataUrl);
         $limit = 0;

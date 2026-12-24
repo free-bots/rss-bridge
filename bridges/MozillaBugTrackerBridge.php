@@ -55,9 +55,8 @@ Returns feeds for bug comments';
         $limit = $this->getInput('limit');
         $sorting = $this->getInput('sorting');
 
-        // We use the print preview page for simplicity
         $html = getSimpleHTMLDOMCached(
-            $this->getURI() . '&format=multiple',
+            $this->getURI(),
             86400,
             null,
             null,
@@ -138,11 +137,11 @@ Returns feeds for bug comments';
     /**
      * Adds styles as attributes to tags with known classes
      *
-     * @param object $html A simplehtmldom object
-     * @return object Returns the original object with styles added as
+     * @param simple_html_dom_node $html A simplehtmldom node
+     * @return simple_html_dom_node Returns the original node with styles added as
      * attributes.
      */
-    private function inlineStyles($html)
+    private function inlineStyles(simple_html_dom_node $html): simple_html_dom_node
     {
         foreach ($html->find('.bz_closed') as $element) {
             $element->style = 'text-decoration:line-through;';

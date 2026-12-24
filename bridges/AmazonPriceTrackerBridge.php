@@ -57,7 +57,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
 
     const WHITESPACE = " \t\n\r\0\x0B\xC2\xA0";
 
-    protected $title;
+    protected ?string $title = null;
 
     /**
      * Generates domain name given a amazon TLD
@@ -109,7 +109,7 @@ class AmazonPriceTrackerBridge extends BridgeAbstract
         return $this->title ?? parent::getName();
     }
 
-    private function parseDynamicImage($attribute): int|string|null
+    private function parseDynamicImage(string|bool $attribute): int|string|null
     {
         $json = json_decode(html_entity_decode($attribute), true);
 

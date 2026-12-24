@@ -36,7 +36,7 @@ class TestFaktaBridge extends BridgeAbstract
         // Replace Swedish month names with English
         $dateString = preg_replace_callback(
             '/\b(' . implode('|', array_keys($months)) . ')\b/',
-            fn ($matches): string => $months[$matches[0]],
+            fn (array $matches): string => $months[$matches[0]],
             $dateString
         );
 
@@ -56,7 +56,7 @@ class TestFaktaBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        $NEWSURL = self::URI . '/sv';
+        $NEWSURL = self::URI . '/';
         $html = getSimpleHTMLDOMCached($NEWSURL, 18000);
 
         foreach ($html->find('.row-container') as $element) {

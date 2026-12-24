@@ -25,8 +25,8 @@ class JapanExpoBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        $convert_article_images = function ($matches) {
-            if (is_array($matches) && count($matches) > 1) {
+        $convert_article_images = function (array $matches) {
+            if (count($matches) > 1) {
                 return '<img src="' . $matches[1] . '" />';
             }
         };
@@ -87,7 +87,7 @@ class JapanExpoBridge extends BridgeAbstract
         }
     }
 
-    private function frenchPubDateToTimestamp($date_to_parse): int|false
+    private function frenchPubDateToTimestamp(?string $date_to_parse): int|false
     {
         return strtotime(
             strtr(

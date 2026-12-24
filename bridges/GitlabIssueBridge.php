@@ -210,7 +210,7 @@ class GitlabIssueBridge extends BridgeAbstract
         return $item;
     }
 
-    private function fixImgSrc($html)
+    private function fixImgSrc($html): \simple_html_dom
     {
         if (is_string($html)) {
             $html = str_get_html($html);
@@ -233,8 +233,8 @@ class GitlabIssueBridge extends BridgeAbstract
             return null;
         }
 
-        $authors = array_map(fn ($author): string => $author->plaintext, $authors);
-        $editors = array_map(fn ($author): string => $author->plaintext, $editors);
+        $authors = array_map(fn (simple_html_dom_node $author): string => $author->plaintext, $authors);
+        $editors = array_map(fn (simple_html_dom_node $author): string => $author->plaintext, $editors);
 
         $author_str = implode(' ', $authors);
         if ($editors !== []) {

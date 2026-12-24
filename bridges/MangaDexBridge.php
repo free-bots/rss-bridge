@@ -107,9 +107,9 @@ class MangaDexBridge extends BridgeAbstract
 
     protected $feedName = '';
 
-    protected $feedURI = '';
+    protected string $feedURI = '';
 
-    protected function buildArrayQuery($name, $array): string
+    protected function buildArrayQuery(string $name, array $array): string
     {
         $query = '';
         foreach ($array as $item) {

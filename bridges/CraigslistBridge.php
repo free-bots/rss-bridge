@@ -14,6 +14,7 @@ class CraigslistBridge extends BridgeAbstract
                 'name' => 'Region',
                 'title' => 'The subdomain before craigslist.org in the URL',
                 'exampleValue' => 'sfbay',
+                'pattern' => '\w+',
                 'required' => true,
             ],
             'search' => [
@@ -39,6 +40,10 @@ class CraigslistBridge extends BridgeAbstract
         'https://newyork.craigslist.org/search/sss?query=32gb+flash+drive&bundleDuplicates=1&max_price=20' => [
             'region' => 'newyork',
             'search' => 'sss?query=32gb+flash+drive&bundleDuplicates=1&max_price=20',
+        ],
+        'https://www.craigslist.org/search/city/sunnyvale-ca?cat=sya&condition=10&condition=20' => [
+            'region' => 'www',
+            'search' => 'city/sunnyvale-ca?cat=sya&condition=10&condition=20',
         ],
     ];
 
@@ -66,8 +71,7 @@ class CraigslistBridge extends BridgeAbstract
 
     public function collectData(): void
     {
-        $uri = $this->getURI();
-        $html = getSimpleHTMLDOM($uri);
+        $html = $this->getSearchPage();
 
         $results = $html->find('.cl-static-search-result');
         $queryResultsImages = $this->getQueryResultsImages($html);
@@ -91,7 +95,12 @@ class CraigslistBridge extends BridgeAbstract
             $location = $post->find('.location', 0)->plaintext ?? '';
             $item['content'] = sprintf('%s %s', $price, $location);
 
-            $images = $queryResultsImages[$i] ?? [];
+            // Craigslist's list of images has the same order but leaves some posts out, so pair by title
+            $images = [];
+            if (isset($queryResultsImages[$i]) && $queryResultsImages[$i]['title'] === $this->normalizeTitle($item['title'])) {
+                $images = $queryResultsImages[$i]['images'];
+                $i++;
+            }
             if (! empty($images)) {
                 $item['content'] .= '<br>';
                 foreach ($images as $imageUrl) {
@@ -100,9 +109,33 @@ class CraigslistBridge extends BridgeAbstract
                 }
             }
 
-            $i++;
             $this->items[] = $item;
         }
+    }
+
+    /**
+     * Craigslist redirects REGION.craigslist.org/search/... to an address on www.craigslist.org,
+     * whose form depends on the search, and short region names such as "sf" to the full name first.
+     * Redirects are not followed by default, so follow them here, staying on craigslist.org.
+     */
+    private function getSearchPage(): \simple_html_dom
+    {
+        $url = $this->getURI();
+        for ($i = 0; $i < 4; $i++) {
+            if (! preg_match('#^https://([a-z0-9-]+\.)*craigslist\.org/#i', $url)) {
+                throwServerException('Not a craigslist.org address: ' . $url);
+            }
+            try {
+                return getSimpleHTMLDOM($url);
+            } catch (HttpException $e) {
+                $location = $e->response->getHeader('location');
+                if (! in_array($e->getCode(), [301, 302, 307, 308], true) || ! $location) {
+                    throw $e;
+                }
+                $url = urljoin($url, $location);
+            }
+        }
+        throwServerException('Too many redirects for ' . $this->getURI());
     }
 
     private function getQueryResultsImages(\simple_html_dom $html): array
@@ -118,19 +151,19 @@ class CraigslistBridge extends BridgeAbstract
 
             if (isset($jsonData->itemListElement) && is_array($jsonData->itemListElement)) {
                 foreach ($jsonData->itemListElement as $item) {
-                    if (isset($item->item->image) && is_array($item->item->image) && isset($item->position)) {
-                        $productImages = [];
-                        foreach ($item->item->image as $imageUrl) {
-                            $productImages[] = $imageUrl;
-                        }
-                        if ($productImages !== []) {
-                            $images[$item->position] = $productImages;
-                        }
-                    }
+                    $images[] = [
+                        'title' => $this->normalizeTitle($item->item->name ?? ''),
+                        'images' => (array) ($item->item->image ?? []),
+                    ];
                 }
             }
         }
 
         return $images;
+    }
+
+    private function normalizeTitle(string $title): string
+    {
+        return trim(preg_replace('/\s+/u', ' ', html_entity_decode($title, ENT_QUOTES | ENT_HTML5)));
     }
 }

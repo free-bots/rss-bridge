@@ -46,7 +46,7 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
     /**
      * @return array<string, mixed>
      */
-    private function processEntry($entry): array
+    private function processEntry(simple_html_dom_node $entry): array
     {
         $h3 = $entry->find('h3.research-card-title', 0);
         $title = $h3->plaintext;
@@ -56,7 +56,7 @@ class InstituteForTheStudyOfWarBridge extends BridgeAbstract
         $date = DateTime::createFromFormat('F d, Y', trim($date_p->plaintext));
 
         $tags = array_map(
-            fn ($tag): string => html_entity_decode($tag->plaintext, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            fn (simple_html_dom_node $tag): string => html_entity_decode($tag->plaintext, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
             $entry->find('p.tag-cloud-on-cards')
         );
 

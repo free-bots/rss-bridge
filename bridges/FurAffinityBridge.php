@@ -821,7 +821,7 @@ class FurAffinityBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $data
      */
-    private function postFASimpleHTMLDOM(array $data)
+    private function postFASimpleHTMLDOM(array $data): \simple_html_dom
     {
         $opts = [
             CURLOPT_CUSTOMREQUEST => 'POST',
@@ -855,7 +855,7 @@ class FurAffinityBridge extends BridgeAbstract
         return defaultLinkTo($html, $url);
     }
 
-    private function saveLoggedInUser($html): void
+    private function saveLoggedInUser(simple_html_dom $html): void
     {
         $current_user = $html->find('#my-username', 0);
         if ($current_user !== null) {
@@ -914,7 +914,7 @@ class FurAffinityBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function itemsFromSubmissionList($html, int $limit): void
+    private function itemsFromSubmissionList(\simple_html_dom $html, int $limit): void
     {
         $cache = ($this->getInput('cache') === true);
 
@@ -980,7 +980,7 @@ class FurAffinityBridge extends BridgeAbstract
         }
     }
 
-    private function setReferrerPolicy(&$html): void
+    private function setReferrerPolicy(simple_html_dom|simple_html_dom_node &$html): void
     {
         foreach ($html->find('img') as $img) {
             /*

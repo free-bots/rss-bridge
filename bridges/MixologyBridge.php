@@ -6,7 +6,7 @@ class MixologyBridge extends BridgeAbstract
 
     const NAME = 'Mixology';
 
-    const URI = 'https://mixology.eu';
+    const URI = 'https://www.mixology.eu';
 
     const CACHE_TIMEOUT = 6 * 60 * 60; // 6h
     const DESCRIPTION = 'Get latest blog posts from Mixology';
@@ -32,7 +32,7 @@ class MixologyBridge extends BridgeAbstract
         }
     }
 
-    protected function parseTeaser($teaser): array
+    protected function parseTeaser(?simple_html_dom_node $teaser): array
     {
         $result = [];
 

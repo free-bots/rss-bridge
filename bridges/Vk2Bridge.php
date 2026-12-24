@@ -111,7 +111,7 @@ class Vk2Bridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $post
      */
-    protected function generateContentFromPost(array $post)
+    protected function generateContentFromPost(array $post): ?string
     {
         // it's what we will return
         $ret = $post['text'];
@@ -321,7 +321,7 @@ class Vk2Bridge extends BridgeAbstract
         $this->pageName = $this->ownerNames[$ownerId];
     }
 
-    protected function getTitle($content): string
+    protected function getTitle(string $content): string
     {
         $content = explode('<br>', $content)[0];
         $content = strip_tags($content);

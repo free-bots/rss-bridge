@@ -160,9 +160,8 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Internal storage for resulting feed name, automatically detected
-     * @var string
      */
-    private $feedName;
+    private ?string $feedName = null;
 
     /**
      * Internal storage for resulting feed name, automatically detected
@@ -172,9 +171,8 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Internal storage for resulting feed favicon, automatically detected
-     * @var string
      */
-    private $feedIcon;
+    private ?string $feedIcon = null;
 
     public function getName(): string
     {
@@ -323,9 +321,8 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * Should provide the source website HTML content
      * can be easily overwritten for example if special headers or auth infos are required
-     * @return string
      */
-    protected function provideWebsiteContent()
+    protected function provideWebsiteContent(): string
     {
         return getContents($this->feedUri);
     }
@@ -360,10 +357,8 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Should provide the feed's items.
-     *
-     * @return \DOMNodeList|false
      */
-    protected function provideFeedItems(\DOMXPath $xpath)
+    protected function provideFeedItems(\DOMXPath $xpath): \DOMNodeList|false
     {
         return @$xpath->query($this->getParam('item'));
     }
@@ -442,27 +437,20 @@ abstract class XPathAbstract extends BridgeAbstract
     /**
      * @return string|array|int|false|null
      */
-    protected function formatParamValue($param, $value)
+    protected function formatParamValue(string $param, $value)
     {
         $value = is_array($value) ? array_map(trim(...), $value) : trim($value);
         $value = is_array($value) ? array_map($this->fixEncoding(...), $value) : $this->fixEncoding($value);
-        switch ($param) {
-            case 'title':
-                return $this->formatItemTitle($value);
-            case 'content':
-                return $this->formatItemContent($value);
-            case 'uri':
-                return $this->formatItemUri($value);
-            case 'author':
-                return $this->formatItemAuthor($value);
-            case 'timestamp':
-                return $this->formatItemTimestamp($value);
-            case 'enclosures':
-                return $this->formatItemEnclosures($value);
-            case 'categories':
-                return $this->formatItemCategories($value);
-        }
-        return $value;
+        return match ($param) {
+            'title' => $this->formatItemTitle($value),
+            'content' => $this->formatItemContent($value),
+            'uri' => $this->formatItemUri($value),
+            'author' => $this->formatItemAuthor($value),
+            'timestamp' => $this->formatItemTimestamp($value),
+            'enclosures' => $this->formatItemEnclosures($value),
+            'categories' => $this->formatItemCategories($value),
+            default => $value,
+        };
     }
 
     /**
@@ -497,9 +485,8 @@ abstract class XPathAbstract extends BridgeAbstract
      * Can be easily overwritten for in case the value needs to be transformed into something
      * else.
      * @param string $value
-     * @return string
      */
-    protected function formatItemUri($value)
+    protected function formatItemUri($value): string
     {
         if ((string) $value === '') {
             return '';
@@ -533,9 +520,8 @@ abstract class XPathAbstract extends BridgeAbstract
      * Can be easily overwritten for example if a special format has to be expected on the
      * source website.
      * @param string $value
-     * @return false|int
      */
-    protected function formatItemTimestamp($value)
+    protected function formatItemTimestamp($value): int|float|false
     {
         return strtotime($value);
     }
@@ -559,17 +545,13 @@ abstract class XPathAbstract extends BridgeAbstract
      * Can be easily overwritten for in case the values need to be transformed into something
      * else.
      * @param string|array $value
-     * @return array
      */
-    protected function formatItemCategories($value)
+    protected function formatItemCategories($value): array
     {
         return is_array($value) ? $value : [$value];
     }
 
-    /**
-     * @return string|null
-     */
-    protected function cleanMediaUrl($mediaUrl)
+    protected function cleanMediaUrl($mediaUrl): ?string
     {
         $pattern = '~(?:http(?:s)?:)?[\/a-zA-Z0-9\-=_,\.\%]+\.(?:jpg|gif|png|jpeg|ico|mp3|webp){1}~i';
         $result = preg_match($pattern, $mediaUrl, $matches);
@@ -580,11 +562,10 @@ abstract class XPathAbstract extends BridgeAbstract
     }
 
     /**
-     * @param bool $returnXML
      * @return string
      * @throws Exception
      */
-    protected function getItemValueOrNodeValue($typedResult, $returnXML = false)
+    protected function getItemValueOrNodeValue($typedResult, bool $returnXML = false)
     {
         if ($typedResult instanceof \DOMNodeList) {
             $typedResult = $typedResult->item(0);
@@ -623,10 +604,8 @@ abstract class XPathAbstract extends BridgeAbstract
 
     /**
      * Allows overriding default mechanism determining items Uid's
-     *
-     * @return string|null
      */
-    protected function generateItemId(array $item)
+    protected function generateItemId(array $item): ?string
     {
         return null;
     }

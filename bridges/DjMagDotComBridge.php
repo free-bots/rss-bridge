@@ -6,7 +6,7 @@ class DjMagDotComBridge extends BridgeAbstract
 {
     const NAME = 'DJMag.com News';
 
-    const URI = 'https://www.djmag.com/';
+    const URI = 'https://djmag.com/';
 
     const DESCRIPTION = 'News from DJMag.com';
 
@@ -33,7 +33,7 @@ class DjMagDotComBridge extends BridgeAbstract
         return self::URI . 'news';
     }
 
-    private function parseDateString($dateString): ?int
+    private function parseDateString(?string $dateString): ?int
     {
         // Expect formats like "30 December 2025, 12:10"
         $dateString = trim($dateString);

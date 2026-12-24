@@ -23,12 +23,12 @@ class ScarletComicBridge extends FeedExpander
 
     public function collectData(): void
     {
-        $url = self::URI . '/scarlet/feed';
+        $url = self::URI . '/scarlet/feed/';
         $limit = min(5, $this->getInput('limit'));
         $this->collectExpandableDatas($url, $limit);
     }
 
-    protected function parseItem($item)
+    protected function parseItem(array $item): array
     {
         $html = getSimpleHTMLDOMCached($item['uri']);
         $comicImage = $html->find('div[id="spliced-comic"]', 0);
