@@ -597,7 +597,7 @@ EXTERNAL;
      * @param string $tweetText current Tweet text
      * @return string modified tweet text
      */
-    private function replaceTweetURLs($tweetObject, string $tweetText): ?string
+    private function replaceTweetURLs(object $tweetObject, string $tweetText): ?string
     {
         $foundUrls = false;
         // Rewrite URL links, based on URL list in tweet object
@@ -634,7 +634,7 @@ EXTERNAL;
      * @param object $tweetObject current Tweet JSON
      * @return object found User
      */
-    private function getTweetUser($tweetObject, $retweetedUsers, $includesUsers)
+    private function getTweetUser(object $tweetObject, ?array $retweetedUsers, ?array $includesUsers): object
     {
         $matchedUser = new stdClass();
         if (isset($retweetedUsers)) {
@@ -662,7 +662,7 @@ EXTERNAL;
      * @param object $tweetObject current Tweet JSON
      * @return string modified tweet text
      */
-    private function createTweetMediaHTML(object $tweetObject, $includesMedia, $retweetedMedia): string
+    private function createTweetMediaHTML(object $tweetObject, ?array $includesMedia, ?array $retweetedMedia): string
     {
         $media_html = '';
         // Match media_keys in tweet to media list from, put matches into new array

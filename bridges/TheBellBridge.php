@@ -108,7 +108,7 @@ GQL;
                 'variables' => array_filter([
                     'first'    => $limit,
                     'category' => $category ?: null,
-                ], fn ($v): bool => $v !== null),
+                ], fn (mixed $v): bool => $v !== null),
             ]),
         ];
 
@@ -142,7 +142,7 @@ GQL;
         }
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         if (preg_match('/^https?:\/\/thebell\.io\/category\/([\w-]+)/i', $url, $m)) {
             return [

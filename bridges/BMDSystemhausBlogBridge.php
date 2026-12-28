@@ -144,7 +144,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     }
 
     // -----------------------------------------------------
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         try {
             $parsedUrl = Url::fromString($url);
@@ -171,7 +171,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
 
         // if no country available, find language by browser
         if ($lang === '') {
-            $srvLanguages = explode(';', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
+            $srvLanguages = explode(';', $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '');
             $languages = explode(',', $srvLanguages[0]);
             for ($i = 0; $i < count($languages); $i++) {
                 $langDetails = explode('-', $languages[$i]);
@@ -218,7 +218,7 @@ class BMDSystemhausBlogBridge extends BridgeAbstract
     }
 
     // -----------------------------------------------------
-    private function getMetaItemPropContent(?simple_html_dom_node $elem, string $key)
+    private function getMetaItemPropContent(?simple_html_dom_node $elem, string $key): string
     {
         if ($key !== '' && $elem instanceof \simple_html_dom_node) {
             $metaElem = $elem->find('meta[itemprop=' . $key . ']', 0);

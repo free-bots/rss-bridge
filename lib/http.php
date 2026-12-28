@@ -65,7 +65,7 @@ final class CurlHttpClient implements HttpClient
     public function request(string $url, array $config = []): Response
     {
         // Remove null values
-        $config = array_filter($config, fn ($value): bool => $value !== null);
+        $config = array_filter($config, fn (mixed $value): bool => $value !== null);
 
         $ch = curl_init($url);
 
@@ -242,14 +242,14 @@ final class Request
         return $this->server[$key] ?? $default;
     }
 
-    public function withAttribute(string $name, $value = true): self
+    public function withAttribute(string $name, mixed $value = true): self
     {
         $clone = clone $this;
         $clone->attributes[$name] = $value;
         return $clone;
     }
 
-    public function getAttribute(string $key, $default = null): mixed
+    public function getAttribute(string $key, mixed $default = null): mixed
     {
         return $this->attributes[$key] ?? $default;
     }

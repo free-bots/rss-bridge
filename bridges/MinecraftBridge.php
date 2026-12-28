@@ -54,7 +54,7 @@ class MinecraftBridge extends BridgeAbstract
             $imageUrl = $article->image;
 
             /* All posts have this article-page tag. Removing it. */
-            $tags = array_filter($article->tags, fn ($value): bool => $value !== 'article-page');
+            $tags = array_filter($article->tags, fn (mixed $value): bool => $value !== 'article-page');
             $tags = array_map($this->normalizeTags(...), $tags);
 
             $this->items[] = [
@@ -73,7 +73,7 @@ class MinecraftBridge extends BridgeAbstract
     /**
      * For compatibility for tags from before 2026-02-12
      */
-    private function normalizeTags($tag): string
+    private function normalizeTags(string $tag): string
     {
         $index = strpos($tag, '/');
         if ($index !== false) {

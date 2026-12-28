@@ -281,7 +281,7 @@ class ReutersBridge extends BridgeAbstract
         return $reuters_wireitem_templates;
     }
 
-    private function getSectionEndpoint()
+    private function getSectionEndpoint(): ?string
     {
         $endpoint = $this->getInput('feed');
         if (isset(self::BACKWARD_COMPATIBILITY[$endpoint])) {
@@ -353,7 +353,7 @@ class ReutersBridge extends BridgeAbstract
         throwServerException('unsupported endpoint');
     }
 
-    private function addStories($title, $content, $timestamp, string $author, $url, array|string $category): void
+    private function addStories(?string $title, ?string $content, int|string|null $timestamp, string $author, ?string $url, array|string $category): void
     {
         $item = [];
         $item['categories'] = $category;
@@ -365,7 +365,7 @@ class ReutersBridge extends BridgeAbstract
         $this->items[] = $item;
     }
 
-    private function getArticle($feed_uri, bool $is_article_uid = false): array
+    private function getArticle(string $feed_uri, bool $is_article_uid = false): array
     {
         // Temp fix to try to avoid reuters anti-bot
         return [
@@ -447,7 +447,7 @@ class ReutersBridge extends BridgeAbstract
         return $img_placeholder;
     }
 
-    private function handleAuthorName($authors): string
+    private function handleAuthorName(array $authors): string
     {
         $author = '';
         $counter = 0;
@@ -464,7 +464,7 @@ class ReutersBridge extends BridgeAbstract
         return $author;
     }
 
-    private function handleArticleContent($contents): string
+    private function handleArticleContent(array|string|null $contents): string
     {
         $description = '';
         foreach ($contents as $content) {

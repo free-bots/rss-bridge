@@ -171,7 +171,7 @@ class MastodonBridge extends BridgeAbstract
     /**
      * @param array<string, mixed> $item
      */
-    protected function parseObject($object, array $item): array
+    protected function parseObject(array|string|null $object, array $item): array
     {
         // If object is a link to another object, fetch it
         if (is_string($object)) {
@@ -184,7 +184,7 @@ class MastodonBridge extends BridgeAbstract
         if (isset($object['name'])) {
             $item['title'] = $object['name'];
         } elseif (mb_strlen($strippedContent) > 75) {
-            $contentSubstring = mb_substr($strippedContent, 0, mb_strpos(wordwrap($strippedContent, 75), "\n"));
+            $contentSubstring = explode("\n", wordwrap($strippedContent, 75), 2)[0];
             $item['title'] .= $contentSubstring . '...';
         } else {
             $item['title'] .= $strippedContent;
@@ -267,7 +267,7 @@ class MastodonBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    protected function fetchAP($url)
+    protected function fetchAP(string $url): mixed
     {
         $d = new DateTime();
         $d->setTimezone(new DateTimeZone('GMT'));

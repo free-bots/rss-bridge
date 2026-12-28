@@ -86,7 +86,7 @@ class PixivBridge extends BridgeAbstract
     ];
 
     // Hold the username for getName()
-    private $username;
+    private ?string $username = null;
 
     public function getName(): string
     {
@@ -140,7 +140,10 @@ class PixivBridge extends BridgeAbstract
         return $uri;
     }
 
-    private function getDataFromJSON($json, string $json_key)
+    /**
+     * @param array<string, mixed> $json
+     */
+    private function getDataFromJSON(array $json, string $json_key): array
     {
         $key = $json_key;
         if (
@@ -181,7 +184,7 @@ class PixivBridge extends BridgeAbstract
         return $json;
     }
 
-    private function collectWorksArray()
+    private function collectWorksArray(): array
     {
         $content = $this->getData($this->getSearchURI(), true, true);
         if ($this->getInput('mode') == 'all') {
@@ -313,7 +316,7 @@ class PixivBridge extends BridgeAbstract
         }
     }
 
-    private function getCookie()
+    private function getCookie(): ?string
     {
         // checks if cookie is set, if not initialise it with the cookie from the config
         $value = $this->loadCacheValue('cookie');
@@ -330,7 +333,7 @@ class PixivBridge extends BridgeAbstract
     /**
      * @param array<int, mixed> $curlOptions
      */
-    private function getData(string $url, bool $cache = true, bool $getJSON = false, array $httpHeaders = [], array $curlOptions = [])
+    private function getData(string $url, bool $cache = true, bool $getJSON = false, array $httpHeaders = [], array $curlOptions = []): mixed
     {
         $cookie_str = $this->getCookie();
         if ($cookie_str) {

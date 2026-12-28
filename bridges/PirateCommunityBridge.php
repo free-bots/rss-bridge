@@ -23,7 +23,7 @@ class PirateCommunityBridge extends BridgeAbstract
 
     private ?string $feedName = '';
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $parsed_url = parse_url($url);
 
@@ -33,10 +33,10 @@ class PirateCommunityBridge extends BridgeAbstract
             return null;
         }
 
-        parse_str($parsed_url['query'], $parsed_query);
+        parse_str($parsed_url['query'] ?? '', $parsed_query);
 
         if (
-            $parsed_url['path'] === '/forum/viewtopic.php'
+            ($parsed_url['path'] ?? '') === '/forum/viewtopic.php'
             && array_key_exists('t', $parsed_query)
         ) {
             return [

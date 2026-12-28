@@ -39,7 +39,7 @@ class DauphineLibereBridge extends FeedExpander
     {
         $url = self::URI . 'rss';
 
-        if (empty($this->getInput('u'))) {
+        if (! empty($this->getInput('u'))) {
             $url = self::URI . $this->getInput('u') . '/rss';
         }
 
@@ -52,7 +52,7 @@ class DauphineLibereBridge extends FeedExpander
         return $item;
     }
 
-    private function extractContent(string $url)
+    private function extractContent(string $url): ?string
     {
         $html2 = getSimpleHTMLDOMCached($url);
         foreach ($html2->find('.noprint, link, script, iframe, .shareTool, .contentInfo') as $remove) {

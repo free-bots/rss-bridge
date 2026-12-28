@@ -51,16 +51,20 @@ class EDDHPiRepsBridge extends BridgeAbstract
         return $texts;
     }
 
-    protected function formatItemAuthor(array $texts)
+    protected function formatItemAuthor(array $texts): ?string
     {
         $pos = array_search('Name:', $texts, true);
-        return $texts[$pos + 1];
+        return $pos === false ? '' : $texts[$pos + 1];
     }
 
     protected function formatItemContent(array $texts): string
     {
         $pos1 = array_search('Bemerkungen:', $texts, true);
         $pos2 = array_search('Bewertung:', $texts, true);
+        if ($pos1 === false || $pos2 === false) {
+            return '';
+        }
+
         $content = '';
         for ($i = $pos1 + 1; $i < $pos2; $i++) {
             $content .= $texts[$i];
@@ -84,7 +88,7 @@ class EDDHPiRepsBridge extends BridgeAbstract
         return strtotime($value);
     }
 
-    protected function formatItemUri($value): string
+    protected function formatItemUri(string $value): string
     {
         return 'https://eddh.de/info/' . $value;
     }

@@ -294,7 +294,7 @@ class RedditBridge extends BridgeAbstract
                 } elseif (isset($data->media) && $data->media->type == 'youtube.com') {
                     // Youtube link
                     $item['content'] = handleYoutube($data->url);
-                } elseif (explode('.', $data->domain)[0] == 'self') {
+                } elseif (explode('.', $data->domain)[0] === 'self') {
                     // Crossposted text post
                     // TODO (optionally?) Fetch content of the original post.
                     $item['content'] = $this->createLink($this->urlEncodePathParts($data->permalink), 'Crossposted from r/' . explode('.', $data->domain)[1]);
@@ -354,17 +354,17 @@ class RedditBridge extends BridgeAbstract
         return self::NAME;
     }
 
-    private function urlEncodePathParts($link): string
+    private function urlEncodePathParts(string $link): string
     {
         return self::URI . implode('/', array_map(urlencode(...), explode('/', $link)));
     }
 
-    private function createFigureLink($href, $src, $caption): string
+    private function createFigureLink(string $href, string $src, string $caption): string
     {
         return sprintf('<a href="%s"><figure><figcaption>%s</figcaption><img src="%s"/></figure></a>', $href, $caption, $src);
     }
 
-    private function createLink($href, $text): string
+    private function createLink(string $href, string $text): string
     {
         return sprintf('<a href="%s">%s</a>', $href, $text);
     }
@@ -379,7 +379,7 @@ class RedditBridge extends BridgeAbstract
         HTML;
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         try {
             $urlObject = Url::fromString($url);
@@ -393,6 +393,10 @@ class RedditBridge extends BridgeAbstract
         $pathSegments = explode('/', $path);
 
         if ($host !== 'www.reddit.com' && $host !== 'old.reddit.com') {
+            return null;
+        }
+
+        if (($pathSegments[2] ?? '') === '') {
             return null;
         }
 

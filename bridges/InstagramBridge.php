@@ -95,7 +95,7 @@ class InstagramBridge extends BridgeAbstract
         return parent::getCacheTimeout();
     }
 
-    protected function getContents(string $uri)
+    protected function getContents(string $uri): string
     {
         $headers = [];
         $sessionId = $this->getOption('session_id');
@@ -111,7 +111,7 @@ class InstagramBridge extends BridgeAbstract
         return getContents($uri, $headers);
     }
 
-    protected function getInstagramUserId(?string $username)
+    protected function getInstagramUserId(?string $username): int|string|null
     {
         if (is_numeric($username)) {
             return $username;
@@ -122,12 +122,13 @@ class InstagramBridge extends BridgeAbstract
 
         if (! $pk) {
             $data = $this->getContents(self::URI . 'web/search/topsearch/?query=' . $username);
-            if (! $data) {
-                foreach (json_decode($data)->users as $user) {
-                    if (strtolower($user->user->username) === strtolower($username)) {
-                        $pk = $user->user->pk;
-                    }
+            foreach (json_decode($data)->users ?? [] as $user) {
+                if (strtolower($user->user->username) === strtolower($username)) {
+                    $pk = $user->user->pk;
                 }
+            }
+            if ($pk) {
+                $this->cache->set($cacheKey, $pk);
             }
         }
         return $pk;
@@ -244,7 +245,7 @@ class InstagramBridge extends BridgeAbstract
     /**
      * @return array<int, list|string>
      */
-    protected function getInstagramSidecarData(string $uri, string $postTitle, $mediaInfo, string $textContent): array
+    protected function getInstagramSidecarData(string $uri, string $postTitle, object $mediaInfo, string $textContent): array
     {
         $enclosures = [];
         $content = '';
@@ -276,7 +277,7 @@ class InstagramBridge extends BridgeAbstract
     /**
      * @return array<int, mixed[]|string>
      */
-    protected function getInstagramVideoData(string $uri, $mediaURI, $mediaInfo, string $textContent): array
+    protected function getInstagramVideoData(string $uri, ?string $mediaURI, object $mediaInfo, string $textContent): array
     {
         $videoUrl = $mediaInfo->video_url ?? '';
 
@@ -289,7 +290,7 @@ class InstagramBridge extends BridgeAbstract
         return [$content, [$videoUrl]];
     }
 
-    protected function getTextContent($media): string
+    protected function getTextContent(object $media): string
     {
         // Process the first element, that isn't in the node graph
         if (count($media->edge_media_to_caption->edges) > 0) {
@@ -298,7 +299,7 @@ class InstagramBridge extends BridgeAbstract
         return '(no text)';
     }
 
-    protected function getInstagramJSON(string $uri)
+    protected function getInstagramJSON(string $uri): ?object
     {
         // Sets fallbackMode to false
         $this->fallbackMode = false;
@@ -307,7 +308,7 @@ class InstagramBridge extends BridgeAbstract
                 $userId = $this->getInstagramUserId($this->getInput('u'));
 
                 // If the Userid is not null, try to load the data from the graphql
-                if (! $userId) {
+                if ($userId) {
                     $data = $this->getContents(self::URI .
                                 'graphql/query/?query_hash=' .
                                  self::USER_QUERY_HASH .
@@ -393,7 +394,7 @@ class InstagramBridge extends BridgeAbstract
         return parent::getURI();
     }
 
-    public function detectParameters($url): ?array
+    public function detectParameters(string $url): ?array
     {
         $params = [];
 
